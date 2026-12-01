@@ -6,9 +6,9 @@
 
 [Quick start](#quick-start) · [What you can make](#what-you-can-make) · [MCP and agent skills](#mcp-and-agent-skills) · [3D production](#3d-production) · [Quality and benchmarks](#quality-and-benchmarks)
 
-![Three Forge examples: a playable 2D relay room with impact VFX, a brass survey lantern with an amber lens, and a skinned robot biped](docs/showcase/forge-showcase.webp)
+![Four Overboard Tycoon models: Panama-hat guest, modular waterslide, Classic Cruiser, and pool deck](docs/showcase/overboard-showcase.webp)
 
-*Actual Godot captures: the playable 2D kit, a textured Blender-authored benchmark prop, and the rigged biped. These use different workflows; the lantern is not an example of the procedural renderer.*
+*Actual GLB renders from Overboard Tycoon, selected from the highest-scoring variants of each case. [Compare the other versions and open the interactive 3D previews][forge-native-complex].*
 
 ## Quick start
 
@@ -291,16 +291,16 @@ Visual means above use only models that passed in **all four variants within tha
 
 See [`docs/validacao.md`](docs/validacao.md) for setups, measurements and limits, and [`docs/referencias.md`](docs/referencias.md) for upstream versions, evidence and license checks.
 
-[forge-site]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/
-[forge-manual]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/documentacao/
-[forge-benchmarks]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/
-[forge-collection]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/colecao/
-[forge-native-first]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/native-pipelines?review=overboard-moto-blind-01
-[forge-native-complex]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/native-pipelines?review=overboard-complex-blind-final-01
-[forge-blender]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/blender-mcp
-[forge-realism]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/realismo-3d
-[forge-pipelines]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/pipelines-3d
-[forge-prompts]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/prompt-workflow
+[forge-site]: https://uaf.apertadoresdebotoes.tech/
+[forge-manual]: https://uaf.apertadoresdebotoes.tech/documentacao/
+[forge-benchmarks]: https://uaf.apertadoresdebotoes.tech/benchmarks/
+[forge-collection]: https://uaf.apertadoresdebotoes.tech/benchmarks/colecao/
+[forge-native-first]: https://uaf.apertadoresdebotoes.tech/benchmarks/native-pipelines?review=overboard-moto-blind-01
+[forge-native-complex]: https://uaf.apertadoresdebotoes.tech/benchmarks/?study=native-pipelines%2Frevisao-por-caso&review=overboard-complex-blind-final-01
+[forge-blender]: https://uaf.apertadoresdebotoes.tech/benchmarks/blender-mcp
+[forge-realism]: https://uaf.apertadoresdebotoes.tech/benchmarks/realismo-3d
+[forge-pipelines]: https://uaf.apertadoresdebotoes.tech/benchmarks/pipelines-3d
+[forge-prompts]: https://uaf.apertadoresdebotoes.tech/benchmarks/prompt-workflow
 
 ## Provenance and distribution
 

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual do Ultimate Assets Forge: receitas, contratos de entrega, integrações locais, Godot e protocolos de benchmark.">
+  <title>Documentação · Ultimate Assets Forge</title>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/documentacao/docs.css">
+</head>
+<body class="forge-docs">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="site-wrap">
+      <a class="site-brand" href="/">
+        <svg class="site-brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path d="M1 1h30v30H1z" fill="currentColor"/>
+          <path d="M6 10h20l-3 5h-4v5l4 2v2H9v-2l4-2v-5H9z" fill="var(--paper)"/>
+          <path d="M12 6h8v2h-8z" fill="#eda987"/>
+        </svg>
+        Ultimate Assets Forge
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/documentacao/" aria-current="page">Documentação</a>
+        <a href="/benchmarks/">Benchmarks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="site-wrap" tabindex="-1">
+    <header class="docs-hero">
+      <p class="docs-label">Manual de oficina</p>
+      <h1>Documentação</h1>
+      <p>Do briefing ao asset editável. Comece com uma receita local, preserve o arquivo exato que passou nas verificações e confira a entrega na engine antes de publicar.</p>
+      <p class="docs-hero-note">Este site é o manual. A galeria, a API e a ponte MCP rodam no seu computador.</p>
+    </header>
+
+    <div class="docs-layout">
+      <nav class="docs-index" aria-label="Sumário da documentação">
+        <p class="docs-label">Neste manual</p>
+        <ol>
+          <li><a href="#instalacao">Instalação</a></li>
+          <li><a href="#catalogo">Catálogo e contratos</a></li>
+          <li><a href="#receitas">Primeira receita</a></li>
+          <li><a href="#integracoes">CLI, MCP, HTTP e skills</a></li>
+          <li><a href="#producao">Produção 2D, 3D e áudio</a></li>
+          <li><a href="#comfyui">ComfyUI e checkpoints</a></li>
+          <li><a href="#qualidade">Jobs, saídas e qualidade</a></li>
+          <li><a href="#godot">Preparação, rigs e Godot</a></li>
+          <li><a href="#configuracao">Configurações e limites</a></li>
+          <li><a href="#reproducao">Reproduzir benchmarks</a></li>
+          <li><a href="#diagnosticos">Diagnósticos</a></li>
+          <li><a href="#proveniencia">Proveniência e licenças</a></li>
+        </ol>
+      </nav>
+
+      <article class="docs-article" aria-label="Manual do Ultimate Assets Forge">
+        <section id="instalacao">
+          <p class="docs-label">01 / Primeiros passos</p>
+          <h2>Instalação local</h2>
+          <p>Instale <strong>Node.js 22 ou mais recente</strong> com npm. A demonstração procedural não precisa de GPU, pesos, chave de API nem engine. Execute na raiz do checkout:</p>
+          <pre><code>git clone https://github.com/alanfrigo/ultimate-assets-forge.git
+cd ultimate-assets-forge
+npm ci
+npm run demo -- --kind animation2d
+npm start</code></pre>
+          <p>Abra a <a href="http://127.0.0.1:4317/">galeria local em 127.0.0.1:4317</a> e procure o job <code>demo-animation2d</code>. <code>npm run demo</code> sem <code>--kind</code> compila um exemplo de cada tipo. Na galeria, escolha uma categoria e carregue um exemplo no modo Receita; compare dois jobs da mesma categoria ou inspecione quadros, pivôs, eventos e áudio conforme o formato.</p>
+          <dl class="docs-list">
+            <dt>Claude Code ou Codex CLI</dt><dd>O Forge pode chamar uma CLI autenticada para escrever JSON. Confira o acesso ao modelo, a cota e os termos antes de enviar um briefing.</dd>
+            <dt>ComfyUI</dt><dd>Instale os nós e pesos dos grafos que pretende executar. Usado para referências, reconstrução 3D e pintura PBR.</dd>
+            <dt>Blender e Godot 4</dt><dd>Use Blender para preparar GLBs, skinning e retarget. Use Godot para verificar importação, jogar os laboratórios e medir a renderização nativa.</dd>
+          </dl>
+        </section>
+
+        <section id="catalogo">
+          <p class="docs-label">02 / Especificações</p>
+          <h2>Catálogo e contratos dos 12 tipos</h2>
+          <p>As chaves são literais. A tabela descreve a saída do compilador local, inclusive quando a receita é escrita por Claude ou Codex. Consulte <code>npm run forge -- schema TIPO</code> para o JSON Schema exato da receita e <a href="#mcp">o catálogo MCP</a> para exemplos e critérios de revisão.</p>
+          <div class="docs-table" tabindex="0" role="region" aria-label="Tabela de tipos e contratos nativos">
+            <table>
+              <caption>Chaves, entradas e entregáveis procedurais</caption>
+              <thead><tr><th scope="col">Tipo</th><th scope="col">Receita e contrato</th><th scope="col">Arquivos</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>sprite</code></th><td>Canvas RGBA com <code>width</code>, <code>height</code>, <code>layers</code> e pivô opcional. Preserve transparência, silhueta e ponto de ancoragem.</td><td><code>sprite.png</code> + <code>sprite.json</code></td></tr>
+                <tr><th scope="row"><code>animation2d</code></th><td>Camadas, colunas e durações em ms; trilhas por camada, poses e eventos opcionais por quadro. O JSON descreve recortes, tempos e pivô.</td><td><code>atlas.png</code> + <code>atlas.json</code></td></tr>
+                <tr><th scope="row"><code>vfx2d</code></th><td>Mesmo contrato do atlas; use origem fixa e confira antecipação, pico e dissipação sobre o fundo real do jogo.</td><td><code>atlas.png</code> + <code>atlas.json</code></td></tr>
+                <tr><th scope="row"><code>hud</code></th><td>Canvas e camadas com regiões nomeadas opcionais (retângulo, ação e camada associada quando aplicável). Teste leitura no menor tamanho de uso.</td><td><code>hud.png</code> + <code>hud.json</code></td></tr>
+                <tr><th scope="row"><code>tiles</code></th><td>Dimensões de tile e mapa, formas dos tiles e camadas de IDs em ordem de leitura. <code>0</code> é vazio, <code>1</code> é o primeiro tile. Mapa ortogonal Tiled; teste emendas e filtragem.</td><td><code>tileset.png</code> + <code>map.json</code></td></tr>
+                <tr><th scope="row"><code>scene2d</code></th><td>Canvas com planos/camadas e regiões opcionais. O PNG é a composição, não uma exportação de imagens soltas nem uma prova da contribuição visual de cada plano.</td><td><code>scene2d.png</code> + <code>scene2d.json</code></td></tr>
+                <tr><th scope="row"><code>mesh</code></th><td>Raiz, materiais PBR e nós nomeados com primitivas e transformações. GLB autocontido, sem animação neste contrato procedural.</td><td><code>asset.glb</code></td></tr>
+                <tr><th scope="row"><code>animation3d</code></th><td>Estrutura 3D com clips obrigatórios; anima translação, rotação e escala de nós rígidos, não deformação esquelética.</td><td><code>asset.glb</code></td></tr>
+                <tr><th scope="row"><code>vfx3d</code></th><td>Estrutura 3D e clips de nós visíveis. Partículas nativas, colisões e integração com gameplay são trabalho da engine.</td><td><code>asset.glb</code></td></tr>
+                <tr><th scope="row"><code>scene3d</code></th><td>Raiz e hierarquia modular, materiais e animações opcionais. Verifique escala, colocação, colisões e navegação no destino.</td><td><code>asset.glb</code></td></tr>
+                <tr><th scope="row"><code>sfx</code></th><td>Duração e eventos em segundos, oscilador/ruído e controles de voz. WAV estéreo PCM16 a 48 kHz, cues e níveis no sidecar.</td><td><code>audio.wav</code> + <code>audio.json</code></td></tr>
+                <tr><th scope="row"><code>music</code></th><td>BPM, batidas e trilhas de notas MIDI, com loop opcional. Mesmo formato de WAV, cues, níveis e, se solicitado, pontos de loop.</td><td><code>audio.wav</code> + <code>audio.json</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Um raster bruto do ComfyUI pode servir como referência, mas não entrega os metadados 2D do Forge. Com <code>delivery: "native"</code>, o ComfyUI só aceita as famílias 3D e áudio: o Forge inspeciona os GLBs ou WAVs PCM16 compatíveis selecionados na <em>última</em> etapa. Veja a <a href="#qualidade">verificação de entrega</a>.</p>
+        </section>
+
+        <section id="receitas">
+          <p class="docs-label">03 / Exercício</p>
+          <h2>Primeira receita: baliza âmbar</h2>
+          <p>Salve o objeto como <code>request.json</code> na raiz. O briefing descreve propósito e estilo; as formas e suas coordenadas é que desenham o sprite. O compilador <code>recipe</code> não interpreta o texto.</p>
+          <pre><code>{
+  "brief": {
+    "name": "baliza-ambar",
+    "kind": "sprite",
+    "style": "pixel art",
+    "seed": 42,
+    "prompt": "Baliza âmbar legível a 16 px, com fundo transparente.",
+    "artBible": {
+      "source": "Guia visual / Navegação",
+      "excerpt": "Luzes de navegação são âmbar; use verde-petróleo para o metal."
+    }
+  },
+  "provider": "recipe",
+  "delivery": "native",
+  "recipe": {
+    "width": 16,
+    "height": 16,
+    "pivot": { "x": 8, "y": 15 },
+    "layers": [{
+      "id": "body",
+      "shapes": [
+        { "type": "rect", "x": 4, "y": 5, "width": 8, "height": 10, "fill": "#183336" },
+        { "type": "rect", "x": 5, "y": 4, "width": 6, "height": 2, "fill": "#366168" },
+        { "type": "ellipse", "x": 5, "y": 6, "width": 6, "height": 5, "fill": "#DD8B31" },
+        { "type": "rect", "x": 6, "y": 7, "width": 2, "height": 1, "fill": "#FFD079" }
+      ]
+    }]
+  }
+}</code></pre>
+          <pre><code>npm run forge -- run request.json</code></pre>
+          <p>A CLI imprime a pasta do job. Abra <code>sprite.png</code> em escala de jogo, confira o pivô em <code>sprite.json</code> e guarde <code>recipe.json</code>, <code>quality.json</code> e <code>job.json</code> com o master. Para variar a paleta, edite os valores <code>fill</code> e execute de novo: o Forge cria outro job.</p>
+          <p>Use somente o excerto autorizado da bíblia visual: <code>brief.artBible.excerpt</code> é texto, e <code>source</code> é um rótulo opcional, nunca um caminho. O conteúdo é registrado; Claude/Codex o recebem como contexto e o ComfyUI precisa de um binding <code>from: "prompt"</code> para aplicá-lo.</p>
+        </section>
+
+        <section id="integracoes">
+          <p class="docs-label">04 / Interfaces locais</p>
+          <h2>CLI, MCP, HTTP e skills</h2>
+          <h3 id="cli">CLI: criar, compilar e inspecionar</h3>
+          <pre><code>npm run forge -- --help
+npm run forge -- schema animation2d
+npm run forge -- run request.json --output out
+npm run forge -- generate --provider claude --kind sprite --name baliza-ambar --style "pixel art" --seed 42 --prompt "Baliza âmbar de 64 px, fundo transparente"
+npm run forge -- generate --provider codex --kind sfx --name trinco --seed 42 --prompt "Clique seco e rangido curto de um trinco metálico"</code></pre>
+          <p><code>run</code> aceita <code>--output</code>, <code>--comfy-url</code> e <code>--timeout</code> em ms. Em <code>generate</code>, use <code>--model</code> com Claude/Codex para solicitar um modelo disponível, ou <code>--plan</code> com ComfyUI. Para enviar <code>delivery</code>, <code>maxTriangles</code> ou o excerto estruturado, use um pedido JSON com <code>run</code>, HTTP ou MCP; não são flags de <code>generate</code>. Veja também <a href="#comfyui">a CLI de checkpoints</a> e <a href="#godot">os comandos de preparação 3D</a>.</p>
+          <p>Um agente também pode escrever a receita do lado do cliente e entregar o JSON como <code>provider: "recipe"</code>. Nas chamadas internas, o Forge pede dados estruturados em uma área temporária, desabilita ferramentas do Claude e pede sandbox somente leitura ao Codex. O compilador não executa código escrito pelo modelo e não troca de provedor silenciosamente. Uma receita de agente que falhou na compilação pode receber uma única correção, se restar tempo no mesmo prazo.</p>
+
+          <h3 id="mcp">MCP: descoberta, submissão e acompanhamento</h3>
+          <p>Com <code>npm start</code> em execução, registre a ponte <strong>stdio</strong> no cliente. Troque o exemplo de caminho pelo caminho absoluto até <code>src/mcp.mjs</code>; em JSON, escape as barras invertidas no Windows ou utilize barras normais. Use o mesmo <code>FORGE_PORT</code> no servidor e na ponte.</p>
+          <pre><code>{
+  "mcpServers": {
+    "ultimate-assets-forge": {
+      "command": "node",
+      "args": ["/caminho/absoluto/ultimate-assets-forge/src/mcp.mjs"],
+      "env": { "FORGE_PORT": "4317" }
+    }
+  }
+}</code></pre>
+          <p><code>npm run mcp --silent</code> também inicia a ponte a partir do checkout, sem misturar o banner do npm com o protocolo. Versões MCP: <code>2025-06-18</code> e <code>2025-11-25</code>. Galeria e MCP compartilham histórico e admissão da GPU. A resposta traz metadados e URLs locais dos artefatos, não arquivos binários embutidos.</p>
+          <dl class="docs-list">
+            <dt><code>forge_catalog</code> e <code>forge_schema</code></dt><dd>Chame com <code>{"kind":"sprite"}</code> para ver exemplo e contrato da categoria e seu schema. No catálogo, omita <code>kind</code> para listar os tipos.</dd>
+            <dt><code>forge_submit</code>, <code>forge_job</code> e <code>forge_jobs</code></dt><dd>Passe o objeto <a href="#receitas">do exemplo</a> diretamente ao submit. Guarde o <code>id</code>, consulte <code>forge_job({"id":"…"})</code> até <code>ready</code> ou <code>failed</code> e use <code>forge_jobs({})</code> para localizar jobs recentes.</dd>
+            <dt><code>forge_3d_create</code> e <code>forge_3d_get</code></dt><dd>Crie com <code>prompt</code> e, opcionalmente, <code>id</code>, <code>name</code> e <code>seed</code>; leia o item pelo <code>id</code>. A criação não aciona a GPU.</dd>
+            <dt><code>forge_3d_generate</code> e <code>forge_3d_review</code></dt><dd>Gere com <code>id</code> e <code>stage</code> (<code>reference</code>, <code>mesh</code> ou <code>paint</code>); até quatro <code>seeds</code> por chamada de referência. Envie <code>id</code>, <code>sha256</code> e <code>decision</code> (<code>approve</code> ou <code>reject</code>) para revisar o PNG exato. <a href="#checkpoints">Veja a sequência de trabalho</a>.</dd>
+          </dl>
+
+          <h3 id="http">HTTP: usar a mesma galeria por API</h3>
+          <p>Os caminhos abaixo pertencem ao servidor <strong>local</strong>, não a este site. Envie objetos com <code>Content-Type: application/json</code>. Ao submeter um job, o <code>202</code> devolve <code>id</code> e <code>status</code>; consulte o job para obter as URLs dos artefatos. A lista inclui até 64 jobs recentes, mas um job anterior continua consultável por ID se estiver no disco.</p>
+          <div class="docs-table" tabindex="0" role="region" aria-label="Rotas da API HTTP local">
+            <table>
+              <thead><tr><th scope="col">Método e caminho</th><th scope="col">Uso</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>GET /api/examples</code></th><td>Coleções de receitas de exemplo.</td></tr>
+                <tr><th scope="row"><code>GET /api/agent/catalog[?kind=sprite]</code><br><code>GET /api/agent/schema?kind=sprite</code></th><td>Descobrir contratos e obter o schema de um tipo.</td></tr>
+                <tr><th scope="row"><code>POST /api/jobs</code><br><code>GET /api/jobs</code><br><code>GET /api/jobs/:id</code><br><code>GET /api/jobs/:id/files/:name</code></th><td>Submeter, listar, acompanhar e baixar artefatos.</td></tr>
+                <tr><th scope="row"><code>GET /api/staged-3d</code><br><code>GET /api/staged-3d/:id</code><br><code>POST /api/staged-3d</code></th><td>Listar, consultar ou criar item 3D com <code>prompt</code> e campos opcionais <code>id</code>, <code>name</code>, <code>seed</code>.</td></tr>
+                <tr><th scope="row"><code>POST /api/staged-3d/:id/reference</code><br><code>POST /api/staged-3d/:id/mesh</code><br><code>POST /api/staged-3d/:id/paint</code><br><code>POST /api/staged-3d/:id/review</code></th><td>Executar etapa com <code>{}</code> (referência aceita <code>seeds</code> opcionais) ou registrar <code>{"sha256":"…","decision":"approve"}</code>. A chamada de etapa aguarda seu resultado.</td></tr>
+                <tr><th scope="row"><code>GET /api/staged-3d/:id/candidates/:sha256</code><br><code>GET /api/staged-3d/:id/assets/mesh</code><br><code>GET /api/staged-3d/:id/assets/paint</code></th><td>Ler a candidata ou baixar o GLB da etapa correspondente.</td></tr>
+                <tr><th scope="row"><code>GET /api/benchmarks</code><br><code>GET /api/benchmarks/parallel-3d?run=ID</code><br><code>GET /api/benchmarks/native-pipelines?review=ID</code></th><td>Consultar o catálogo local, uma rodada paralela ou uma revisão nativa. Os IDs selecionam laudos já produzidos, não iniciam benchmarks.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code>curl -H "Content-Type: application/json" --data-binary "@request.json" http://127.0.0.1:4317/api/jobs</code></pre>
+          <p>No PowerShell, use <code>curl.exe</code> se <code>curl</code> for um alias. Depois, substitua <code>ID</code> pelo identificador devolvido:</p>
+          <pre><code>curl http://127.0.0.1:4317/api/jobs/ID</code></pre>
+
+          <h3 id="skills">Skills: direção de arte e produção 3D</h3>
+          <p>Copie o <strong>diretório completo</strong> da skill, não só o <code>SKILL.md</code>, para o diretório que seu agente carrega (por exemplo, <code>.claude/skills/</code> ou <code>.agents/skills/</code>). Configure a ponte para que o agente possa executar o fluxo local.</p>
+          <ul>
+            <li><a href="https://github.com/alanfrigo/ultimate-assets-forge/tree/main/skills/forge-art-direction"><code>forge-art-direction</code></a>: transforme a bíblia de arte em critérios observáveis, escolha a rota, compare variantes no tamanho de jogo e indique os arquivos exatos na entrega.</li>
+            <li><a href="https://github.com/alanfrigo/ultimate-assets-forge/tree/main/skills/forge-3d-production"><code>forge-3d-production</code></a>: aprove a referência pelo hash, mantenha malha e pintura separadas, prepare o rig e reúna evidências na engine de destino.</li>
+          </ul>
+        </section>
+
+        <section id="producao">
+          <p class="docs-label">05 / Escolher a rota</p>
+          <h2>Produção 2D, 3D e áudio</h2>
+          <h3 id="producao-2d">2D: camadas, pivô e tempo de quadro</h3>
+          <p>Use <code>rect</code>, <code>ellipse</code> e <code>polygon</code> com cor <code>#RRGGBB</code> ou <code>#RRGGBBAA</code>. As camadas são identificadas por <code>id</code> e aceitam <code>opacity</code> e pivô próprios. Em <code>animation2d</code> e <code>vfx2d</code>, <code>durations</code> marca o tempo de cada quadro; <code>tracks[].keys[]</code> transforma a camada e <code>events</code> nomeia instantes pelo índice de quadro, começando em zero. O <code>spread</code> é um deslocamento fixo da camada sorteado com a seed, não uma nova amostra por quadro.</p>
+          <p>Bloqueie poses e contato antes de interpolar. No HUD, confira estados e regiões; em tiles, teste o mapa composto na engine; em cenas, preserve o contraste da área jogável. Abra as <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/visual.json">receitas 2D</a>. O <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/README.md#from-glb-to-pixel-art">estudo GLB → pixel art</a> usou projeção ortográfica fixa e rampas discretas no Three.js; foi um experimento separado, não um comando de exportação genérico do Forge.</p>
+          <h3 id="producao-3d">3D: geometria declarativa, autoria ou reconstrução</h3>
+          <p>Uma <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/spatial.json">receita 3D</a> descreve <code>root</code>, <code>materials</code> e <code>nodes</code>. Construa em metros, com Y para cima, transformações locais XYZ, ângulos de Euler em graus e <code>baseColor</code> em RGBA linear. As primitivas são <code>box</code>, <code>sphere</code>, <code>cylinder</code>, <code>cone</code>, <code>torus</code> e <code>plane</code>. Para baixa contagem, reduza <code>segments</code> e, no toro, <code>tubeSegments</code>; uma caixa usa 12 triângulos e um plano usa dois. Defina <code>brief.maxTriangles</code> para impor um teto às receitas 3D.</p>
+          <p>Clips usam segundos, chaves crescentes a partir de zero e interpolação <code>LINEAR</code> ou <code>STEP</code>. Em loop, deixe o compilador fechar a pose ou escreva uma chave final compatível com a inicial. Divida giros contínuos em intervalos menores que 180°. Use receitas para geometria declarativa, Blender para controle fino de medidas e materiais, ou <a href="#checkpoints">reconstrução com referência aprovada</a> quando a forma justificar. Um rótulo de estilo não transforma primitivas em um modelo fotorrealista.</p>
+          <h3 id="producao-audio">Áudio: síntese, cues e costura</h3>
+          <p><code>sfx</code> aceita ondas <code>sine</code>, <code>triangle</code>, <code>saw</code>, <code>square</code> e <code>noise</code>. Para ondas afinadas, use <code>frequency</code> ou <code>midi</code>; para um glide, <code>endFrequency</code> ou <code>endMidi</code>. Não indique altura para ruído. Em <code>music</code>, <code>tracks[].notes</code> usa início e duração em batidas, nota MIDI e velocidade opcional. Ajuste ganho, panorama, ataque, release e filtro passa-baixas conforme a voz.</p>
+          <p>O WAV inclui marcadores <code>cue</code> e, em música com <code>loop: true</code>, também <code>smpl</code>. No JSON, <code>endFrame</code> de loop é exclusivo. Confira o ataque e a cauda no mix de jogo e ouça a transição em repetição: pico e RMS não asseguram volume percebido nem ausência de estalos. Veja as <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/audio.json">receitas de áudio</a>.</p>
+        </section>
+
+        <section id="comfyui">
+          <p class="docs-label">06 / Grafos e checkpoints</p>
+          <h2>ComfyUI local</h2>
+          <p>Inicie o ComfyUI no mesmo host, normalmente em <code>http://127.0.0.1:8188</code>. A origem pode ser ajustada por <code>FORGE_COMFY_URL</code> ou <code>--comfy-url</code>. Use apenas grafos e custom nodes confiáveis: validar artefatos não isola a execução dos nós. O MCP bloqueia planos customizados de jobs até o operador definir <code>FORGE_MCP_ALLOW_CUSTOM_COMFY=1</code>; o fluxo 3D padrão por etapas não precisa dessa variável.</p>
+          <pre><code>npm run forge -- generate --provider comfy --kind mesh --name baliza-3d --seed 42 --prompt "Baliza de metal verde-petróleo com lente âmbar" --plan examples/comfy-triposg.json</code></pre>
+          <ul>
+            <li><a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/comfy-sdxl.json"><code>comfy-sdxl.json</code></a>: referência SDXL, não sprite nativo transparente.</li>
+            <li><a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/comfy-triposg.json"><code>comfy-triposg.json</code></a>: SDXL, máscara BiRefNet e GLB de geometria TripoSG.</li>
+            <li><a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/comfy-triposg-paint.json"><code>comfy-triposg-paint.json</code></a>: acrescenta pintura Hunyuan3D Paint; preserve a malha base mesmo se a etapa de material não puder executar.</li>
+          </ul>
+          <h3 id="planos">Montar um plano</h3>
+          <ol>
+            <li>Exporte o grafo no formato de <strong>API de prompt</strong>, não o JSON de layout do editor. Cada entrada em <code>stages[]</code> tem <code>id</code> único, <code>workflow</code> (nós com <code>class_type</code> e <code>inputs</code>) e <code>outputs[]</code>.</li>
+            <li>Para cada saída, indique <code>node</code> (ID do nó como string), <code>key</code> (chave do histórico, como <code>images</code>) e <code>label</code> (único na etapa). <code>kind</code> (<code>image</code>, <code>audio</code>, <code>mesh</code>) e <code>extension</code> são filtros opcionais.</li>
+            <li>Em <code>bindings[]</code>, indique <code>node</code> e <code>input</code> existentes e use <code>from: "prompt"</code> ou <code>from: "seed"</code>. Prompt em branco sem excerto preserva a entrada do grafo. Para <code>from: "image"</code>, indique a <code>stage</code> anterior e o <code>label</code> que seleciona exatamente um arquivo de imagem para upload.</li>
+          </ol>
+          <p>O job guarda <code>comfy.plan.json</code> e os grafos efetivamente enviados em <code>comfy.ETAPA.workflow.json</code>. Sem a exigência de entrega nativa, sucesso indica mídia do tipo esperado, não equivalência a uma receita do Forge.</p>
+          <h3 id="checkpoints">Referência → malha → pintura</h3>
+          <ol>
+            <li><strong>Referência.</strong> Crie um item, gere candidatas e confira silhueta, proporção e leitura na escala alvo. Aprovação identifica o PNG por SHA-256, não por posição ou seed.</li>
+            <li><strong>Malha.</strong> Reconstrua a partir dessa imagem aprovada. Avalie escala, pivô, silhueta e topologia antes de investir na pintura.</li>
+            <li><strong>Pintura.</strong> Parte dos arquivos arquivados e mantém os dois GLBs. Abra sob luz neutra e confira UVs, canais PBR e dimensões efetivas de textura: resolução solicitada não é medição da entrega.</li>
+          </ol>
+          <pre><code>npm run staged:3d -- create baliza --prompt "Baliza de serviço verde-petróleo com lente âmbar" --seed 42
+npm run staged:3d -- reference baliza --seed 42 --seed 43
+npm run staged:3d -- status baliza
+npm run staged:3d -- approve baliza SHA256_DO_PNG
+npm run staged:3d -- mesh baliza
+npm run staged:3d -- paint baliza</code></pre>
+          <p>Substitua <code>SHA256_DO_PNG</code> pelo hash real depois de abrir a candidata. Use <code>reject</code> para registrar rejeição e <code>list</code> para listar itens. Use <code>--output</code> para mudar a raiz; por padrão, o manifesto fica em <code>out/staged-3d/ID/checkpoint.json</code>. Após uma interrupção, consulte o status e retome a mesma etapa, mesmas seeds e origem registrada. Arquivos concluídos são conferidos pelo hash; origem divergente durante a retomada entra em conflito, em vez de iniciar outra execução silenciosamente.</p>
+          <p>Apenas a CLI de etapas aceita <code>create … --plan PLANO.json</code> para personalizar esse fluxo. O plano precisa de <code>reference</code>, <code>mesh</code> e <code>paint</code> nessa ordem, com um seletor de saída por etapa (PNG, GLB, GLB). Use bindings <code>from: "artifact"</code> com <code>label: "reference"</code> na malha e <code>reference</code> e <code>mesh</code> na pintura. A etapa de referência não recebe artefatos. O <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/src/staged3d.mjs">validador de checkpoints</a> também confere as dependências do seletor no grafo.</p>
+        </section>
+
+        <section id="qualidade">
+          <p class="docs-label">07 / Evidências de entrega</p>
+          <h2>Jobs, saídas e qualidade</h2>
+          <p>Por padrão, cada job escreve em <code>out/&lt;job-id&gt;/</code> sem substituir masters prévios. <code>job.json</code> registra brief, provedor, estado, horários e a lista de artefatos com tamanho e SHA-256. Converse sobre a versão pelo hash, não só pelo nome. Os arquivos de compilação podem incluir uma receita de tentativa anterior e a final; planos ComfyUI registram os grafos enviados e os identificadores de execução. Uma falha pode deixar intermediários: não os trate como entregáveis aprovados.</p>
+          <div class="docs-callout">
+            <h3>São três verificações diferentes</h3>
+            <ol>
+              <li><strong>Gate nativo:</strong> <code>delivery: "native"</code> gera <code>quality.json</code> na verificação da saída. O laudo vincula os checks aos hashes do master e do sidecar aplicável. <code>fail</code> bloqueia a entrega; <code>partial</code> indica critério não medido, não aprovação total. Uma falha que ocorre antes da inspeção pode não produzir o laudo.</li>
+              <li><strong>Engine:</strong> importe e instancie esse mesmo arquivo. Teste âncoras depois de translação e rotação, materiais, limites e comportamento em movimento ou colisão. Qualquer alteração de bytes pede uma nova verificação.</li>
+              <li><strong>Arte:</strong> compare variantes com o mesmo brief, enquadramento, escala e playback. Escute o áudio no mix e julgue poses, contato e emendas. Mantenha o checkpoint anterior se a revisão empatar, regredir ou falhar em requisito. O gate não mede mérito artístico nem concede licença.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="godot">
+          <p class="docs-label">08 / Handoff de engine</p>
+          <h2>Preparar GLB, criar rig e verificar no Godot</h2>
+          <h3 id="preparacao-glb">Pivô, redução, topologia e texturas</h3>
+          <p>Substitua <code>prop.glb</code> pelo seu arquivo. As saídas devem ser novas; preserve o GLB mestre e o <code>.report.json</code> da preparação. Se o Blender não estiver no PATH, indique <code>FORGE_BLENDER</code> ou <code>--blender</code>.</p>
+          <pre><code>npm run forge -- pivot3d prop.glb --output out/prop-centrado.glb
+npm run forge -- prepare3d prop.glb --output out/prop-reparado.glb --repair-topology
+npm run forge -- prepare3d prop.glb --output out/prop-8k.glb --triangles 8000 --max-drift 0.08
+npm run forge -- prepare3d prop.glb --output out/prop-texturas.glb --texture-max-edge 512</code></pre>
+          <ul>
+            <li><code>pivot3d</code> leva o centro da base dos bounds da cena ativa à origem glTF, sem reexportar o binário de malhas ou texturas. Não se aplica a rigs, animações, morphs ou âncoras de gameplay intencionais.</li>
+            <li><code>--triangles</code> é orçamento de cena, não por malha; <code>--max-drift</code> é fração da diagonal dos bounds originais. Compare silhueta e costuras de UV. <code>--repair-topology</code> opera em GLB estático triangulado, em preparação separada de <code>--triangles</code> ou <code>--rig</code>; o laudo reporta defeitos restantes.</li>
+            <li>O modo exclusivamente de textura não reabre a cena no Blender. Confira no laudo dimensões desconhecidas e texturas protegidas que ficaram acima de <code>--texture-max-edge</code>.</li>
+          </ul>
+          <h3 id="rig-retarget">Skinning, clips e retarget explícito</h3>
+          <p>Use a <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/biped.json">receita do bípede</a> ou a <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/scout.json">do Scout</a> como referência para os masters sem rig. Os argumentos <code>biped.glb</code> e <code>scout.glb</code> abaixo são os GLBs de entrada preparados por você. Os rigs declaram juntas e hierarquia em metros, glTF Y-up; o skin usa até quatro influências normalizadas. Os clips são separados da malha.</p>
+          <pre><code>npm run forge -- prepare3d biped.glb --output out/biped-skinned.glb --rig examples/biped-rig.json --clips examples/biped-clips.json --batch-rig
+npm run forge -- prepare3d scout.glb --output out/scout-retarget.glb --rig examples/scout-rig.json --clips examples/biped-clips.json --source-rig examples/biped-rig.json --joint-map examples/scout-map.json</code></pre>
+          <p>Reduza a geometria antes do skinning. <code>--batch-rig</code> exige <code>--rig</code> e reúne partes skinned compatíveis por material, reduzindo superfícies sem simplificar um rig finalizado. Evite se o jogo precisa manipular as partes como nós separados. O retarget aplica o clip de origem ao rig alvo com o mapa explícito; não infere correspondências nem transfere pesos de skin. Verifique eixos, poses extremas, deformação e contato dos pés.</p>
+          <h3 id="laboratorios-godot">Labs e perfil de importação</h3>
+          <p>Defina <code>GODOT</code> para o executável absoluto de Godot 4 ou use <code>--godot</code>. No Windows, prefira o executável <code>*_console.exe</code> para obter relatórios. Para os labs 3D, configure Blender (ou forneça <code>--blender</code>). Retire <code>--capture</code> para abrir interativamente.</p>
+          <pre><code>npm run preview:2d -- --capture
+npm run preview:locomotion -- --terrain --capture
+npm run preview:controller3d -- --capture
+npm run test:godot -- --rigged out/biped-skinned.glb --mesh out/prop-8k.glb</code></pre>
+          <dl class="docs-list">
+            <dt>Sala 2D</dt><dd>WASD ou setas para mover, Espaço para emitir pulso. O <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/playable2d.json">kit jogável</a> testa colisão, atlas, HUD, efeitos e áudio acionado por eventos. Consulte <code>playable-report.json</code> em capturas.</dd>
+            <dt>Locomoção</dt><dd>Compare FK, IK de pé e retarget. Use <kbd>1</kbd> para marcha, <kbd>2</kbd> para corrida, Espaço para pausa, <kbd>M</kbd> para marcadores e <kbd>R</kbd> para reiniciar. <code>--terrain</code> acrescenta rampa, plataforma e degrau; as sondas de contato não provam colisões arbitrárias. Consulte <code>visual-report.json</code>.</dd>
+            <dt>Controlador 3D</dt><dd><kbd>1</kbd> parado, <kbd>2</kbd> marcha, <kbd>3</kbd> corrida; <kbd>Q</kbd>/<kbd>E</kbd> giram. O controlador aplica root motion extraído ao personagem físico em vez de mover apenas o nó visual. Um clip <code>-loop</code> pode declarar <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/biped-root-motion.json">delta de raiz</a>. Consulte <code>physics-report.json</code> e o <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/godot/locomotion/root_driver.gd">driver Godot</a>.</dd>
+          </dl>
+          <pre><code>npm run prepare:godot -- --asset prop=out/prop-8k.glb --output out/prop-godot
+npm run prepare:godot -- --asset prop=out/prop-8k.glb --output out/benchmark/prop-perfil --benchmark --texture-asset prop</code></pre>
+          <p><code>prepare:godot</code> cria um projeto separado e <code>godot-profile-report.json</code>, sem modificar o master. Perfil padrão: <code>--lods on</code>, <code>--lod-threshold 1</code> pixel projetado (não é distância fixa) e <code>--textures vram</code> para desktop. Use <code>--lods off</code> ou <code>--textures lossless</code> se o destino justificar; meça a renderização real. Menos triângulos ou texturas menores não garantem maior FPS.</p>
+        </section>
+
+        <section id="configuracao">
+          <p class="docs-label">09 / Operação local</p>
+          <h2>Configurações e limites</h2>
+          <dl class="docs-list">
+            <dt><code>FORGE_OUTPUT</code></dt><dd>Raiz dos jobs, itens 3D e laudos lidos pelo painel; padrão <code>out</code>. Passe <code>--output</code> quando o comando declarar a opção. Alguns harnesses usam caminhos próprios, descritos em <a href="#reproducao">reprodução</a>.</dd>
+            <dt><code>FORGE_PORT</code></dt><dd>Porta TCP de 1 a 65535, padrão 4317. O servidor escuta em <code>127.0.0.1</code> e aceita o Host local; o MCP se conecta por loopback. Não exponha a API a redes externas.</dd>
+            <dt><code>FORGE_COMFY_URL</code></dt><dd>Origem HTTP(S) de loopback literal, <code>127.x.x.x</code> ou <code>[::1]</code>. Não use nome de host, credenciais, caminho ou parâmetros.</dd>
+            <dt><code>FORGE_MCP_ALLOW_CUSTOM_COMFY</code></dt><dd>Defina <code>1</code> no processo da ponte apenas para clientes e planos confiáveis; padrão desligado.</dd>
+            <dt><code>FORGE_BLENDER</code> / <code>GODOT</code></dt><dd>Executáveis para preparação e labs. Alguns auditores experimentais usam <code>BLENDER</code> em vez de <code>FORGE_BLENDER</code>; siga o comando do estudo.</dd>
+          </dl>
+          <ul>
+            <li><strong>Admissão:</strong> até dois jobs/operações ativos na aplicação HTTP e no máximo um job ComfyUI ou estágio 3D com GPU por vez. Corpo JSON HTTP: até 2 MiB. Com <code>429</code>, consulte o histórico antes de reenviar. Invocações diretas de ferramentas no terminal não passam pela admissão HTTP.</li>
+            <li><strong>Brief:</strong> <code>name</code> com 1–64 caracteres ASCII minúsculos, dígitos ou hífen, iniciando em letra ou dígito; <code>style</code> até 120, <code>prompt</code> até 6.000, excerto até 4.000 e rótulo da fonte até 200 caracteres. Seed inteira de 0 a 4.294.967.295; controla a amostragem local onde suportada, não a geração remota. <code>maxTriangles</code> de 1 a 1.000.000 em receitas 3D, não no ComfyUI.</li>
+            <li><strong>Receitas:</strong> canvas 2D de até 1.024 px por lado; quadros de até 512 px por lado, 2–120 quadros por atlas, com limites adicionais de duração e tamanho total. A estrutura 3D admite até 32 nós de receita, 12 materiais e quatro clips onde suportados. SFX até 30 s; música até 120 s no BPM informado. Consulte o schema para limites por campo; o compilador também valida relações entre campos.</li>
+            <li><strong>Preparação:</strong> <code>--triangles</code> aceita 1–20.000.000, <code>--max-drift</code> de 0 a 1 (padrão 0,08), <code>--texture-max-edge</code> de 16 a 8.192 px. <code>--lod-threshold</code> no Godot aceita 0,01 a 32 px.</li>
+            <li><strong>Prazos:</strong> a chamada interna de agente usa 180 s por padrão; ComfyUI regular e cada execução de referência/malha, 360 s; pintura, 1.200 s. A ponte aguarda até 25 min por chamada de etapa 3D. Na CLI <code>forge</code>, <code>--timeout</code> é em milissegundos (1–3.600.000 onde suportado); <code>prepare3d</code> tem padrão de 120 s para o Blender. Vencer o prazo do cliente não cancela necessariamente o trabalho.</li>
+          </ul>
+        </section>
+
+        <section id="reproducao">
+          <p class="docs-label">10 / Caderno de ensaios</p>
+          <h2>Reproduzir os benchmarks</h2>
+          <p>Veja as famílias no <a href="/benchmarks/">explorador de benchmarks</a>. Em uma instalação local, <code>npm start</code> serve o painel em <code>http://127.0.0.1:4317/benchmarks</code>, com laudos no subdiretório <code>benchmark/</code> de <code>FORGE_OUTPUT</code> (padrão <code>out</code>). Um checkout limpo não inclui laudos e capturas gerados. Use uma pasta nova por rodada; mantenha versões de ferramentas, hardware, renderer, dimensões, seed, câmera e critérios alinhados. Registre ausências como não medidas.</p>
+          <p>Os comandos dos pilotos paralelo e nativo abaixo são referência para quem tem o checkout local de pesquisa com os runners correspondentes. A edição do site publicada separadamente não inclui esses runners, as distribuições de terceiros nem os arquivos pesados. Consulte os resultados, a origem de cada entrega e suas limitações no laboratório hospedado.</p>
+          <ul class="docs-jump" aria-label="Famílias de benchmark">
+            <li><a href="#bench-provedores">Provedores e consumo</a></li>
+            <li><a href="#bench-qualidade">Qualidade</a></li>
+            <li><a href="#bench-engine">Render e jogabilidade</a></li>
+            <li><a href="#bench-pipelines-3d">Pipelines 3D</a></li>
+            <li><a href="#bench-pareado">BlenderMCP e realismo</a></li>
+            <li><a href="#bench-prompts">Prompts e workflows</a></li>
+            <li><a href="#bench-paralelo">3D paralelo</a></li>
+            <li><a href="#bench-nativos">Pipelines nativos</a></li>
+          </ul>
+
+          <h3 id="bench-provedores">Geração, provedores e consumo do ComfyUI</h3>
+          <pre><code>npm run bench:forge -- run --output out/benchmark/provider-local --repeat 2
+npm run bench:forge -- summarize --run out/benchmark/provider-local
+npm run bench:comfy -- --stats out/benchmark/comfy-local.resources.json -- --output out/benchmark/comfy-local --task sprite --task mesh --licenses examples/benchmark-comfy-licenses.json</code></pre>
+          <p>O primeiro comando é local, com receitas das 12 categorias. Compare provedor com <code>--provider</code> repetível (<code>recipe</code>, <code>claude</code>, <code>codex</code>, <code>comfy</code>) e delimite casos com <code>--task</code>. Claude/Codex exigem <code>--claude-model</code> ou <code>--codex-model</code> conforme o provedor. ComfyUI tem planos padrão para sprite e mesh; forneça outro com <code>--comfy-plan TIPO=PLANO.json</code>. Em <code>bench:comfy</code>, o segundo <code>--</code> separa as opções de amostragem das opções da geração. Picos amostrados de RAM do host e VRAM do dispositivo não são contabilidade precisa por processo. Para revisão cega, use somente <code>review/</code> e passe avaliações a <code>summarize --ratings ARQUIVO.json</code>; recibos da rodada identificam os provedores.</p>
+
+          <h3 id="bench-qualidade">Qualidade técnica e arte por estilo</h3>
+          <pre><code>npm run bench:quality -- --output out/benchmark/quality-local --strict
+npm run bench:quality -- --suite examples/quality-subjects.json --output out/benchmark/quality-sujeitos
+npm run bench:quality -- rate --output out/benchmark/quality-local --ratings ratings.json</code></pre>
+          <p>A <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/quality-benchmark.json">matriz de referência</a> aceita receita de exemplo, receita inline ou master local. Caminhos na matriz são relativos ao arquivo da suíte. Cases de masters locais precisam dos arquivos indicados. Para comparar, mantenha <code>group</code>, brief e perfil de inspeção. <code>--strict</code> sai com código 2 para falhas técnicas e preserva o relatório. Para avaliar arte, copie <code>quality-ratings-template.json</code>, identifique o avaliador, complete apenas o que inspecionou e publique com <code>rate</code>; os hashes são conferidos.</p>
+
+          <h3 id="bench-engine">Godot: render, custo de cena, LOD e jogabilidade</h3>
+          <pre><code>npm run bench:engine -- --asset prop=out/prop-8k.glb --budgets examples/engine-budgets.json --output out/benchmark/engine-local
+npm run bench:engine -- --asset original=biped-original.glb --asset batched=out/biped-skinned.glb --clip walk-loop --instances 12 --pose-time 0.30 --output out/benchmark/biped-local
+npm run bench:crowd-lod -- --asset out/biped-skinned.glb --output out/benchmark/biped-lod-local --capture</code></pre>
+          <p>No primeiro comando, ajuste o arquivo de orçamentos para as chaves de <code>--asset</code>; <code>--fail-on-budget</code> devolve código 2 após salvar o laudo se um teto medido falhar. O teste animado exige dois GLBs com o mesmo clip importado e captura a pose e a câmera comuns. Importe em headless, mas use um renderer gráfico para medir: tempo de quadro é ponta a ponta, não só tempo de GPU. Multidão compara LOD desligado e dois limiares de tamanho projetado; use <code>--counts</code>, <code>--frames</code>, <code>--warmup</code> e <code>--repeats</code> para controlar a rodada. Para comparar LOD/importação e VRAM/lossless do mesmo GLB, execute <a href="#laboratorios-godot"><code>prepare:godot -- --benchmark --texture-asset NOME</code></a> com <code>--asset</code> e <code>--output</code>. Para evidência jogável, capture os três labs do Godot acima: colisões, IK/retarget e física de root motion são verificações diferentes das medições de render.</p>
+
+          <h3 id="bench-pipelines-3d">Comparativo de pipelines 3D e refinamento ComfyUI</h3>
+          <pre><code>npm run bench:3d-pipelines
+node tools/comfy-checkpoint-audit.mjs --phase draft --input lanterna.glb
+node tools/publish-checkpoint-study.mjs --study comfy</code></pre>
+          <p><code>bench:3d-pipelines</code> lê laudos existentes em <code>benchmark/pipelines-3d</code> e gera diagnósticos de GLBs selecionados; <code>--root</code> substitui a raiz Forge. Ele <strong>não</strong> gera todas as autorias históricas. Para reconstruir uma rota, siga os materiais, entradas e critérios do <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/docs/validacao.md#reparo-das-falhas-e-compara%C3%A7%C3%A3o-de-pipelines-3d">protocolo de pipelines</a>: autoria Blender e ComfyUI com checkpoints aprovados, preparo em cópias e importação independente. Separe malha crua, versão pintada e master preparado, com auditorias de topologia, textura, pivô e capturas comuns. A comparação não é um ranking causal entre modelos.</p>
+          <p>No estudo de refinamento da lanterna, audite os GLBs de <code>draft</code>, <code>review-1</code> e <code>review-2</code> com <code>--input</code> e, quando houver, <code>--receipt</code>. Use a ferramenta de revisão cega abaixo com <code>--comfy-loop</code> no lugar de <code>--realism</code>. A publicação lê checkpoints e revisões já arquivados; os workflows históricos efetivos e o <code>reproduction.json</code> da autoria não são gerados pela publicação. Para uma cadeia nova, consulte <code>node tools/promote-checkpoint.mjs --help</code>. Só existe <code>best.glb</code> quando há candidato elegível: a promoção vincula linhagem, verificação do arquivo e os mesmos dois pareceristas, mantendo o melhor anterior se não for superado.</p>
+
+          <h3 id="bench-pareado">BlenderMCP pareado e revisões realistas</h3>
+          <pre><code>node tools/blender-mcp-pairs.mjs --help
+node tools/blender-mcp-pairs.mjs --case lanterna-realista --provider claude --repeat 1 --port 45010
+node tools/blender-mcp-pairs.mjs --case lanterna-realista --provider codex --repeat 1 --port 45011
+node tools/blender-mcp-witness.mjs --case lanterna-realista --repeat 1
+node tools/blender-mcp-blind.mjs prepare --packet out/prepared/revisao-pares
+node tools/blender-mcp-blind.mjs merge --packet out/prepared/revisao-pares --review parecer-a.json --review parecer-b.json</code></pre>
+          <p>Replique os provedores e repetições da <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/blender-mcp-pairs.json">matriz pareada</a>. Prepare Blender, Claude Code e Codex autenticados e o runtime BlenderMCP fixado pelo <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/tools/blender-mcp-pairs.mjs">harness</a>: o diretório de <code>--stock</code> deve conter a wheel <code>mcp_for_blender-2.4.0-py3-none-any.whl</code>, o <code>addon.py</code> da revisão registrada e <code>venv/Scripts/python.exe</code> com a ponte instalada. O harness confere os hashes da wheel e do addon. Use portas loopback distintas e <code>--blender</code> para selecionar o Blender; a testemunha usa <code>BLENDER</code> e <code>GODOT</code>. O exemplo é um par para começar, não a matriz completa. O laudo de importação é independente das três vistas usadas na revisão.</p>
+          <p>Nas <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/blender-mcp-realism.json">revisões realistas</a>, execute a mesma ferramenta autoral com <code>--output out/benchmark/pipelines-3d/mcp-realism</code>, <code>--phase draft</code> e <code>--author-seconds 780</code>. Para cada fase, rode <code>node tools/blender-mcp-realism-audit.mjs --case ID --provider CLI --repeat N --phase FASE</code> para medir o GLB e gerar as vistas. Se o antecessor não tiver checkpoint aceito e testemunha visual, não avance.</p>
+          <p>Use <code>blender-mcp-blind.mjs prepare</code> com <code>--realism</code>, <code>--phase</code> e <code>--packet</code> para preparar vistas anônimas do passe. Para feedback, entregue <code>{rows: [{id, actions}]}</code>, com uma ou duas ações observáveis por amostra, a <code>blender-mcp-blind.mjs feedback --realism --packet DIR --review ACOES.json</code>. O comando escreve um feedback de texto por caso e acrescenta falhas medidas. Na autoria de <code>review-1</code> e <code>review-2</code>, use <code>--author-seconds 420</code>, <code>--checkpoint</code> apontando para o <code>checkpoint.blend</code> aceito da fase anterior e <code>--review</code> apontando para o feedback em texto. Após a revisão cega final, use <code>merge</code> com os dois pareceres e <code>--realism</code>, então publique com <code>node tools/publish-checkpoint-study.mjs --study realism</code>. O efeito do feedback não está separado do tempo adicional.</p>
+
+          <h3 id="bench-prompts">Prompt simples × aprimorado e generalista × especialistas</h3>
+          <pre><code>node tools/prompt-benchmark.mjs claude codex
+node tools/comfy-prompt-benchmark.mjs
+node tools/prompt-crew-benchmark.mjs
+node tools/audit-prompt-benchmark.mjs --missing-only
+node tools/review-prompt-benchmark.mjs prepare --packet out/prepared/prompt-benchmark/revisao --native-only
+node tools/review-prompt-benchmark.mjs merge --packet out/prepared/prompt-benchmark/revisao --review parecer-a.json --review parecer-b.json</code></pre>
+          <p>Use um checkout com saídas novas para os scripts com destinos fixos, sem misturar slots históricos. A <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/prompt-benchmark.json">especificação</a> fixa brief, estilo e seed por tipo. No braço aprimorado, acrescenta-se orientação da categoria sem chamada de expansão extra; no ComfyUI, compare o mesmo grafo. Neste estudo, <code>comfy-prompt-benchmark.mjs</code> usa <code>http://127.0.0.1:8190</code> e aceita tipos como argumentos posicionais para rodar só parte da matriz; não usa a porta 8188 do fluxo padrão. O teste de workflow usa processos efêmeros: generalista recebe histórico, especialistas recebem handoff. Não é uma retomada de sessão Fast. Configure as CLIs, pesos e Blender/Godot para os casos que dependem deles. Separe referências e formatos nativos; marque critérios não observáveis com <code>null</code> na revisão, sem tratá-los como notas zero.</p>
+
+          <h3 id="bench-paralelo">Piloto paralelo e Overboard Tycoon</h3>
+          <pre><code>npm run bench:parallel-3d -- --suite overboard --atlas --repeat 2 --revision-seconds 0 --plan-only
+npm run bench:parallel-3d -- --suite overboard --atlas --repeat 2 --revision-seconds 0 --output out/benchmark/parallel-3d/overboard-local
+node tools/review-parallel-3d.mjs prepare --run out/benchmark/parallel-3d/overboard-local --packet out/prepared/revisao-paralela</code></pre>
+          <p>Consulte a <a href="/benchmarks/parallel-3d">bancada do protocolo paralelo</a> para os casos, gates e comparações publicados. A reprodução exige as ferramentas do estudo: CLIs/modelos, Blender, Godot e runtime BlenderMCP fixado (<code>--stock</code>). O piloto padrão pode ser planejado só com <code>--plan-only</code>; <code>--case</code> seleciona casos e <code>--workers</code> e <code>--port-base</code> organizam a concorrência. As execuções repetidas são independentes. Mantenha os arquivos bruto e preparado, a câmera fixa e o protocolo de escala. O perfil Overboard pode aplicar o atlas Cartaz; braços ComfyUI e Three.js têm dependências próprias. Use <code>--arms</code> ou <code>--extend RODADA_CONCLUIDA --arms NOVAS</code> e <code>merge</code> na ferramenta de revisão com <code>--run</code>, <code>--packet</code> e <code>--review</code>. O gate técnico não substitui a comparação visual.</p>
+
+          <h3 id="bench-nativos">Pipelines nativos e Overboard complexo</h3>
+          <pre><code>npm run bench:native-pipelines -- --run native-01 --workers 4 --plan-only
+npm run bench:native-pipelines -- --run native-01 --workers 4
+npm run bench:native-pipelines -- --run overboard-complex-01 --suite overboard-complex --workers 8
+npm run bench:native-review -- prepare --packet out/prepared/revisao-nativa --run native-01
+npm run bench:native-review -- merge --packet out/prepared/revisao-nativa --id revisao-01 --review parecer-a.json --review parecer-b.json</code></pre>
+          <p>Requer as distribuições originais em <code>.reference/</code>, conector Mixar local no Windows com MCP ativo e acesso autenticado aos modelos exatos de Claude Code e Codex. Não usa ComfyUI. Os braços Mixar com e sem referência usam o MCP de modelagem; a imagem é anexada à CLI, não enviada a um job pago de geração Mixar. Use <code>--reference ARQUIVO.png</code> para selecionar a referência ou <code>--case ID</code> para recortar a matriz. A rodada complexa avalia o hóspede de chapéu-panamá, o toboágua modular, o Cruzeiro Clássico e o deck de piscina com limites comuns de dimensões e triângulos por caso. As vistas estáticas não certificam animação, colisão ou montagem. Compare as entregas 2D e 3D separadamente.</p>
+          <p>O pacote cego só inclui entregas elegíveis. Repita <code>--run</code> para rodadas complementares sem amostras duplicadas. Os dois revisores usam <code>briefs.json</code>; cada parecer deve cobrir toda amostra no formato <code>{schemaVersion: 1, packetId, label, rows: [{id, scores, notes}]}</code>. O merge não substitui a coleção técnica e não deve publicar a chave privada de anonimização.</p>
+        </section>
+
+        <section id="diagnosticos">
+          <p class="docs-label">11 / Bancada de diagnóstico</p>
+          <h2>Quando uma etapa não fecha</h2>
+          <dl class="docs-list">
+            <dt>Galeria vazia, arquivo não encontrado ou erro de origem</dt><dd>Use <code>127.0.0.1</code> com a porta do servidor, alinhe <code>FORGE_PORT</code> da ponte e confira se CLI e servidor usam a mesma raiz de saída. Laudos históricos ausentes não são falhas de medição. Rode a família desejada ou consulte <a href="/benchmarks/">os resultados publicados</a>.</dd>
+            <dt>Receita inválida ou orçamento excedido</dt><dd>Leia a mensagem e o caminho do campo em <code>job.json</code>, consulte o schema do tipo e compare com o exemplo versionado. Corrija o JSON ou reduza a tesselação e envie um novo job, sem editar a evidência antiga.</dd>
+            <dt>CLI de agente sem acesso, com cota ou fora do prazo</dt><dd>Verifique instalação, autenticação e acesso ao modelo solicitado. Use <code>--timeout</code> para uma execução CLI mais longa ou escreva a receita no cliente e envie como <code>recipe</code>. Não suponha que um modelo solicitado foi efetivamente reportado pelo provedor.</dd>
+            <dt>GPU ocupada, timeout ou cliente desconectado</dt><dd>Consulte jobs, item 3D e histórico/fila do ComfyUI antes de repetir. Verifique a origem literal, nós e pesos; compare os seletores do plano com as chaves do histórico. Para checkpoint interrompido, retome na mesma origem após conferir o estado.</dd>
+            <dt>GLB não importa, pivô deslocado ou textura diferente</dt><dd>Confira a versão e o executável de Blender/Godot, o hash do GLB e o laudo de preparação. Reproduza com o mesmo renderer e material, valide dimensões reais e confira a colocação após rotação e translação. Uma correção de pivô em cópia não corrige defeitos de topologia ou arte.</dd>
+            <dt><code>ready</code> sem prova suficiente</dt><dd>Leia <code>quality.json</code> se houver; sem gate, sucesso do job só atesta a saída daquela rota. Trate evidência parcial, referência sem sidecar nativo e master não importado como estados diferentes.</dd>
+          </dl>
+          <p>Para diagnosticar a ponte, a entrega nativa e a recuperação de checkpoints sem inferência ou GPU, use os testes focados:</p>
+          <pre><code>node --test test/mcp.test.mjs test/delivery.test.mjs test/staged-3d.test.mjs</code></pre>
+        </section>
+
+        <section id="proveniencia">
+          <p class="docs-label">12 / Distribuição</p>
+          <h2>Proveniência e licenças</h2>
+          <p>Arquive a revisão do Forge, briefing e referências autorizadas, seed efetiva, receita ou workflow enviado, versões de ferramentas, hash do master/sidecar e laudos da engine. Diferencie modelo solicitado, modelo reportado e modelo sem identificação observada. Guarde os pareceres vinculados aos hashes; mantenha recibos privados, credenciais, logs e chaves de anonimização fora da publicação.</p>
+          <p>Antes de redistribuir, verifique os direitos da bíblia de arte e imagens de entrada, os termos da conta de inferência e as licenças de modelos, pesos e nós. Instalação local e licença do código não dão direito automático a todos os pesos e saídas. Os <a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md">termos do SDXL</a> diferem dos do <a href="https://github.com/tencent-hunyuan/Hunyuan3D-2.1/blob/main/LICENSE">Hunyuan3D 2.1</a>, que têm restrições territoriais. Consulte o <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/examples/benchmark-comfy-licenses.json">registro de licenças da rodada ComfyUI</a>.</p>
+          <p>Leia o <a href="https://github.com/alanfrigo/ultimate-assets-forge">repositório fonte</a>, as <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/docs/validacao.md">notas de validação</a> e a <a href="https://github.com/alanfrigo/ultimate-assets-forge/blob/main/docs/referencias.md">auditoria de referências</a> para as condições e os limites das evidências históricas.</p>
+          <p><a href="#conteudo">Voltar ao início da documentação ↑</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap">
+      <span>Ultimate Assets Forge</span>
+      <a href="https://github.com/alanfrigo/ultimate-assets-forge">Código-fonte no GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

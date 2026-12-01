@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oficina local para criar e revisar sprites, modelos 3D e áudio de jogo sem perder a receita nem o histórico de cada versão.">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>Ultimate Assets Forge — Oficina de assets para jogos</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="site-wrap">
+      <a class="site-brand" href="/">
+        <svg class="site-brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <path d="M1 1h30v30H1z" fill="currentColor"/>
+          <path d="M6 10h20l-3 5h-4v5l4 2v2H9v-2l4-2v-5H9z" fill="var(--paper)"/>
+          <path d="M12 6h8v2h-8z" fill="#eda987"/>
+        </svg>
+        Ultimate Assets Forge
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="/" aria-current="page">Início</a>
+        <a href="/documentacao/">Documentação</a>
+        <a href="/benchmarks/">Benchmarks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-wrap" id="conteudo" tabindex="-1">
+    <section class="forge-hero" aria-labelledby="hero-title">
+      <p class="forge-label">Oficina local <span aria-hidden="true">/</span> 2D, 3D e áudio</p>
+      <div class="forge-hero-intro">
+        <h1 id="hero-title">Assets de jogo,<br class="forge-hero-break"> <em>com a receita junto.</em></h1>
+        <div class="forge-hero-copy">
+          <p>Gere sprites, modelos e sons para o seu jogo. Revise na galeria e guarde os arquivos, as instruções que os geraram e o histórico de cada versão.</p>
+          <div class="forge-actions">
+            <a class="forge-button" href="#instalacao">Rodar a demo local <span aria-hidden="true">↓</span></a>
+            <a class="forge-text-link" href="/documentacao/">Ler a documentação</a>
+          </div>
+        </div>
+      </div>
+      <figure class="forge-showcase">
+        <div class="forge-showcase-heading" aria-hidden="true"><span>Na bancada</span><span>Capturas no Godot</span></div>
+        <img src="/media/forge-showcase.webp" width="1280" height="484" fetchpriority="high" alt="Sala de jogo 2D em pixel art com um pulso de impacto, lanterna de latão com lente âmbar e robô bípede branco e amarelo em movimento.">
+        <figcaption><strong>Três resultados, rotas diferentes.</strong> Kit 2D jogável, lanterna texturizada modelada no Blender (não pelo renderizador procedural) e bípede com rig.</figcaption>
+      </figure>
+    </section>
+
+    <section class="forge-section" aria-labelledby="entregas-title">
+      <div class="forge-section-head">
+        <p class="forge-label">01 / Entregáveis</p>
+        <h2 id="entregas-title">Arquivos para inspecionar e testar</h2>
+      </div>
+      <div class="forge-deliverables">
+        <article class="forge-card">
+          <p class="forge-format">PNG + JSON</p>
+          <h3>Sprites, atlas e mapas</h3>
+          <p>Crie HUDs, sprites com transparência, animações e efeitos 2D. O atlas registra quadros, pivô, durações e eventos. Tiles vêm com mapa para o Tiled.</p>
+        </article>
+        <article class="forge-card">
+          <p class="forge-format">GLB</p>
+          <h3>Malhas, cenas e movimento</h3>
+          <p>A receita exporta nós nomeados, materiais PBR e animação de nós rígidos. Rigs e animação de esqueletos têm um fluxo separado de preparação com Blender.</p>
+        </article>
+        <article class="forge-card">
+          <p class="forge-format">WAV · PCM16 · 48 kHz</p>
+          <h3>Efeitos sonoros e música</h3>
+          <p>Gere WAV estéreo com marcadores e medições de nível. A música pode incluir metadados de loop para conferir a emenda antes de levar ao jogo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="forge-section forge-routes" aria-labelledby="rotas-title">
+      <div class="forge-section-head">
+        <p class="forge-label">02 / Rotas de autoria</p>
+        <h2 id="rotas-title">Quem faz o quê?</h2>
+      </div>
+      <dl class="forge-route-list">
+        <div>
+          <dt>Receita local</dt>
+          <dd>Escreva ou adapte um JSON com formas, materiais, movimento ou síntese. O Forge compila a receita sem GPU, pesos de modelos ou chave de API.</dd>
+        </div>
+        <div>
+          <dt>Agente + receita</dt>
+          <dd>Um agente pode escrever o JSON e enviar via MCP, ou o Forge pode chamar o Claude Code ou o Codex CLI autenticado. A autoria pode usar inferência remota; a compilação da receita continua local.</dd>
+        </div>
+        <div>
+          <dt>ComfyUI</dt>
+          <dd>Execute um workflow confiável, com os nós e pesos exigidos, para criar referências, reconstruir uma malha de uma imagem aprovada e pintá-la. Uma imagem de referência não substitui um atlas, um HUD nem um mapa de tiles.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="forge-section" aria-labelledby="fluxo-title">
+      <div class="forge-section-head">
+        <p class="forge-label">03 / Fluxo de trabalho</p>
+        <h2 id="fluxo-title">Do brief à versão que você testou</h2>
+      </div>
+      <ol class="forge-steps" role="list">
+        <li>
+          <span class="forge-step-number" aria-hidden="true">01</span>
+          <h3>Defina a entrega</h3>
+          <p>Descreva o que precisa ser legível na escala do jogo e fixe formato, pivô e outros limites relevantes. Escolha a rota de acordo com a entrega.</p>
+        </li>
+        <li>
+          <span class="forge-step-number" aria-hidden="true">02</span>
+          <h3>Gere e compare</h3>
+          <p>Veja os quadros do atlas, ouça o áudio ou compare duas versões na galeria. Cada execução salva as entradas e registra os hashes dos arquivos em <code>out/&lt;job-id&gt;/</code>.</p>
+        </li>
+        <li>
+          <span class="forge-step-number" aria-hidden="true">03</span>
+          <h3>Valide no destino</h3>
+          <p>Confira o laudo técnico da entrega nativa e teste o arquivo exato na engine. Passar nas checagens não aprova a arte, as licenças ou o comportamento em jogo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="forge-install" id="instalacao" aria-labelledby="instalacao-title">
+      <div>
+        <p class="forge-label">04 / Instalação</p>
+        <h2 id="instalacao-title">Rode a primeira animação.</h2>
+        <p>Com Node.js 22 ou superior, npm e Git, você compila a demo procedural sem GPU nem conta de IA. Depois dos comandos, abra a galeria no navegador.</p>
+        <a class="forge-button" href="http://127.0.0.1:4317/">Abrir galeria local <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="forge-terminal">
+        <p class="forge-terminal-label">Terminal <span aria-hidden="true">/</span> Demo 2D</p>
+        <pre><code>git clone https://github.com/alanfrigo/ultimate-assets-forge.git
+cd ultimate-assets-forge
+npm ci
+npm run demo -- --kind animation2d
+npm start</code></pre>
+      </div>
+    </section>
+
+    <section class="forge-lab" aria-labelledby="lab-title">
+      <div>
+        <p class="forge-label">Laboratório</p>
+        <h2 id="lab-title">Compare rotas, não só resultados.</h2>
+        <p>Veja os briefs, as capturas e as condições dos ensaios. Sucesso técnico, revisão visual e custo respondem a perguntas diferentes.</p>
+      </div>
+      <a class="forge-button forge-button-outline" href="/benchmarks/">Explorar benchmarks <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap">
+      <span>Ultimate Assets Forge</span>
+      <a href="https://github.com/alanfrigo/ultimate-assets-forge">Código-fonte no GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

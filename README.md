@@ -2,7 +2,7 @@
 
 **A local toolkit for turning game-art briefs into editable assets.** Author a JSON recipe yourself, let an agent write one, or run a trusted ComfyUI workflow. Generate sprites, atlases, tiles, GLBs and WAVs; review them in the browser; keep the recipe, the exact files and the checks that went with them.
 
-**Website:** [Project overview][forge-site] · [Documentation in Portuguese][forge-manual] · [Benchmarks and results][forge-benchmarks]. The hosted site is read-only; asset generation and MCP run on your machine.
+**Website:** [Project overview][forge-site] · [Documentation in Portuguese][forge-manual] · [Pipeline walkthroughs and asset examples][forge-pipeline-guide] · [Benchmarks and results][forge-benchmarks]. The hosted site is read-only; asset generation and MCP run on your machine.
 
 [Quick start](#quick-start) · [What you can make](#what-you-can-make) · [MCP and agent skills](#mcp-and-agent-skills) · [3D production](#3d-production) · [Quality and benchmarks](#quality-and-benchmarks)
 
@@ -293,6 +293,7 @@ See [`docs/validacao.md`](docs/validacao.md) for setups, measurements and limits
 
 [forge-site]: https://uaf.apertadoresdebotoes.tech/
 [forge-manual]: https://uaf.apertadoresdebotoes.tech/documentacao/
+[forge-pipeline-guide]: https://uaf.apertadoresdebotoes.tech/documentacao/pipelines/
 [forge-benchmarks]: https://uaf.apertadoresdebotoes.tech/benchmarks/
 [forge-collection]: https://uaf.apertadoresdebotoes.tech/benchmarks/colecao/
 [forge-native-first]: https://uaf.apertadoresdebotoes.tech/benchmarks/native-pipelines?review=overboard-moto-blind-01

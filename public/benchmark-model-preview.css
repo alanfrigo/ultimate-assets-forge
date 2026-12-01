@@ -1,0 +1,33 @@
+.benchmark-asset-open, .benchmark-asset-dialog button {
+  min-height: 2.5rem;
+  padding: .35rem .8rem;
+  border: 1px solid var(--line, #c7c0af);
+  border-radius: .25rem;
+  background: var(--surface, #fffaf0);
+  color: var(--ink, #152f34);
+  font: 700 .875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.benchmark-asset-open:hover, .benchmark-asset-dialog button:hover { border-color: var(--accent, #963e28); }
+.benchmark-asset-open:focus-visible, .benchmark-asset-dialog :focus-visible { outline: 2px solid var(--accent, #963e28); outline-offset: 3px; }
+.bench-media figure > .benchmark-asset-open { margin: 0 .65rem .55rem; }
+.lane > .benchmark-asset-open { justify-self: start; margin: .65rem 1rem 0; }
+.benchmark-asset-dialog {
+  box-sizing: border-box;
+  width: min(48rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--line, #c7c0af);
+  border-radius: .5rem;
+  background: var(--surface, #fffaf0);
+  color: var(--ink, #152f34);
+}
+.benchmark-asset-dialog::backdrop { background: rgb(13 30 34 / 75%); }
+.benchmark-asset-dialog header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .7rem; }
+.benchmark-asset-dialog h2 { margin: 0; font-size: clamp(1.05rem, 3vw, 1.5rem); line-height: 1.2; overflow-wrap: anywhere; }
+.benchmark-asset-stage { height: clamp(12rem, 57dvh, 34rem); border-radius: .35rem; overflow: hidden; background: #e3e8e5; }
+.benchmark-asset-stage model-viewer { display: block; width: 100%; height: 100%; }
+.benchmark-asset-dialog p { margin: .65rem 0 .35rem; font-size: .9rem; }
+.benchmark-asset-dialog a { color: inherit; text-underline-offset: .15em; }
+.benchmark-asset-play { margin-right: .75rem; }

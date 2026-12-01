@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Passo a passo, pedidos e entregas reais das pipelines testadas no Ultimate Assets Forge: 2D, 3D, efeitos, animação e áudio.">
+  <title>Pipelines testadas · Ultimate Assets Forge</title>
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/benchmark-model-preview.css?v=clips">
+  <link rel="stylesheet" href="/documentacao/pipelines/pipelines.css?v=1">
+  <script type="module" src="/documentacao/pipelines/pipelines.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="site-wrap">
+      <a class="site-brand" href="/">Ultimate Assets Forge</a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="/">Início</a><a href="/documentacao/">Documentação</a><a href="/documentacao/pipelines/" aria-current="page">Pipelines</a><a href="/benchmarks/">Benchmarks</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="site-wrap field-guide" tabindex="-1">
+    <header class="guide-hero">
+      <div>
+        <p class="guide-kicker">Documentação / Caderno de pipelines</p>
+        <h1>Do pedido<br>ao <em>asset entregue.</em></h1>
+        <p>Veja o que foi pedido, como cada pipeline trabalhou e o que de fato saiu dela. Abra a imagem, ouça o WAV ou gire o GLB sem sair da página.</p>
+        <nav class="guide-jump" aria-label="Atalhos da página">
+          <a href="#tipos">Exemplos por tipo</a><a href="#fluxos">Passo a passo das pipelines</a>
+        </nav>
+      </div>
+      <aside aria-labelledby="scope-title" class="guide-scope">
+        <p class="guide-kicker">Como ler a evidência</p>
+        <h2 id="scope-title">Gerar não é aprovar.</h2>
+        <dl>
+          <div><dt>Entrega nativa</dt><dd>Formato inspecionável para a categoria. Não implica aprovação visual ou no jogo.</dd></div>
+          <div><dt>Referência ou parcial</dt><dd>Imagem de apoio ou resultado com requisito faltando. O laudo explica o limite.</dd></div>
+          <div><dt>Preparo ou variante</dt><dd>Transformação, verificação ou mudança de protocolo; não um novo gerador.</dd></div>
+        </dl>
+      </aside>
+    </header>
+    <section id="tipos" class="guide-section" aria-labelledby="tipos-title">
+      <p class="guide-kicker">01 / O que foi gerado</p>
+      <h2 id="tipos-title">Exemplos por tipo de asset</h2>
+      <p class="guide-description">Doze tipos, cada um com seu pedido e uma entrega já executada. Use o exemplo para entender o formato, não como ranking de pipelines.</p>
+      <nav id="asset-index" class="guide-index" aria-label="Tipos de asset"></nav>
+      <div id="asset-examples" class="guide-examples"></div>
+    </section>
+    <section id="fluxos" class="guide-section" aria-labelledby="fluxos-title">
+      <p class="guide-kicker">02 / Como foi feito</p>
+      <h2 id="fluxos-title">Pipelines testadas</h2>
+      <p class="guide-description">Use o filtro de asset para ver as rotas aplicáveis. Cada ficha preserva o contexto do ensaio, a sequência e a evidência que a acompanha.</p>
+      <form class="guide-filters" id="guide-filters" role="search" aria-label="Filtrar pipelines">
+        <label for="guide-search">Buscar por pipeline ou pedido<input id="guide-search" type="search" placeholder="Ex.: Mixar, Deck, SDXL" autocomplete="off"></label>
+        <label for="guide-category">Tipo de asset<select id="guide-category"><option value="">Todos os tipos</option></select></label>
+        <label for="guide-mode">Etapa<select id="guide-mode"><option value="">Todas as etapas</option><option value="geracao">Geração</option><option value="variante">Variante de ensaio</option><option value="preparo">Preparo e validação</option></select></label>
+      </form>
+      <p id="guide-status" class="guide-status" role="status">Carregando o caderno…</p>
+      <div id="guide-list" class="guide-list" aria-busy="true"></div>
+      <noscript><p>Ative JavaScript para filtrar as fichas ou consulte diretamente a <a href="/benchmarks/colecao/">coleção de laudos e entregas</a>.</p></noscript>
+    </section>
+    <section class="guide-tail" aria-label="Onde comparar resultados">
+      <div><p class="guide-kicker">Próximo passo</p><h2>Compare nas mesmas condições.</h2><p>No explorador, escolha o mesmo caso e modelo antes de comparar nota, tempo ou aprovação.</p></div>
+      <a href="/benchmarks/">Abrir benchmarks e resultados <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="site-wrap"><strong>Ultimate Assets Forge</strong><a href="/documentacao/">Manual de uso e reprodução</a></div></footer>
+</body>
+</html>

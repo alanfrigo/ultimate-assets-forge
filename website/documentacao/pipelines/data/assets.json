@@ -1,0 +1,200 @@
+[
+  {
+    "id": "sprite",
+    "title": "Sprite",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A small frog courier with an orange satchel."
+    },
+    "example": {
+      "title": "Sapo correio · Claude Code, prompt aprimorado",
+      "details": "A bolsa laranja se destaca na silhueta frontal do sapo. Os dois pareceres deram 8/8 pela rubrica visual; a auditoria técnica verificou separadamente a integridade do arquivo e a presença de pixels visíveis.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/sprite/enhanced/sprite.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-sprite-enhanced"
+    },
+    "deliverables": "Sprite PNG de 64 × 64 px com transparência e receita JSON."
+  },
+  {
+    "id": "hud",
+    "title": "Interface e HUD",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A compact exploration HUD with a battery gauge and a compass."
+    },
+    "example": {
+      "title": "HUD do explorador · Claude Code, prompt aprimorado",
+      "details": "A bateria é segmentada e a forma da agulha indica a direção sem depender da cor. A geometria das regiões passou na auditoria, mas faltaram pares de cores ou coordenadas de amostra para medir o contraste. A auditoria ficou inconclusiva, apesar dos dois pareceres de 8/8.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/hud/enhanced/hud.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-hud-enhanced"
+    },
+    "deliverables": "HUD composto em PNG de 160 × 64 px e hud.json com cinco camadas declaradas e cinco regiões de layout."
+  },
+  {
+    "id": "scene2d",
+    "title": "Cena 2D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A flooded subway station with one lit route above the water."
+    },
+    "example": {
+      "title": "Estação submersa · Codex, prompt simples",
+      "details": "Uma passarela acima da água, marcada por balizadores, leva à saída iluminada. O PNG achatado mostra o conjunto, mas não permite isolar a contribuição de cada camada. Por isso a auditoria ficou inconclusiva; o parecer visual da composição foi 8/8.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/codex/scene2d/simple/scene2d.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-scene2d-simple"
+    },
+    "deliverables": "Composição PNG de 640 × 384 px e scene2d.json com sete camadas ordenadas e uma região."
+  },
+  {
+    "id": "animation2d",
+    "title": "Animação 2D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A teal spring robot crouches, jumps and lands in a loop."
+    },
+    "example": {
+      "title": "Robô de mola · Codex, prompt simples",
+      "details": "A folha separa compressão da mola, salto e aterrissagem. A auditoria aprovou o atlas, os pivôs, a duração de cada quadro e os eventos; a folha permite inspecionar as poses, não a fluidez do ciclo em reprodução.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/codex/animation2d/simple/atlas.png",
+      "atlas": "/benchmarks/files/benchmark/prompt-workflow/codex/animation2d/simple/atlas.json",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-animation2d-simple"
+    },
+    "deliverables": "Atlas PNG de 384 × 128 px e atlas.json com 12 quadros em 740 ms, pivôs e dois eventos."
+  },
+  {
+    "id": "vfx2d",
+    "title": "Efeito visual 2D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "An icy blue impact burst with sharp shards."
+    },
+    "example": {
+      "title": "Explosão de gelo · Claude Code, prompt aprimorado",
+      "details": "O clarão central se abre em lascas azuis. O atlas passou na auditoria e termina com um quadro transparente. Os pareceres deram 7/8: ainda há lascas brilhantes no último quadro com conteúdo.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx2d/enhanced/atlas.png",
+      "atlas": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx2d/enhanced/atlas.json",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-vfx2d-enhanced"
+    },
+    "deliverables": "Atlas PNG transparente de 256 × 128 px e atlas.json com oito quadros em 550 ms e quatro eventos."
+  },
+  {
+    "id": "tiles",
+    "title": "Tiles e mapas",
+    "brief": {
+      "label": "Pedido original",
+      "text": "Top-down mossy stone ruins: floor, wall and a corner."
+    },
+    "example": {
+      "title": "Ruínas com musgo · Claude Code, prompt aprimorado",
+      "details": "Lajes claras, parede escura e canto em L se distinguem na folha. A auditoria confirmou que as células preenchidas do mapa apontam para posições válidas do atlas; isso não garante encaixes visualmente imperceptíveis.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/tiles/enhanced/tileset.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-tiles-enhanced"
+    },
+    "deliverables": "Tileset PNG de 64 × 32 px com células de 16 × 16 px e map.json de 8 × 6 células com camadas de chão e decoração."
+  },
+  {
+    "id": "mesh",
+    "title": "Malha 3D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A portable brass beacon with an amber lens and three short feet."
+    },
+    "example": {
+      "title": "Farol portátil · Codex, prompt simples",
+      "details": "A folha mostra os três pés na vista frontal. O GLB passou nas verificações de geometria, importação e instanciação no Godot. Já os pareceres visuais deram 7/8: a lente ficou mais pêssego que âmbar, e o acabamento claro pouco lembra latão.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/codex/mesh/simple/review.png",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/codex/mesh/simple/asset.glb",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-mesh-simple"
+    },
+    "deliverables": "GLB autocontido com cinco materiais, 1.752 triângulos na cena ativa e folha de revisão com três vistas."
+  },
+  {
+    "id": "scene3d",
+    "title": "Cena 3D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A desert courtyard with an arch, a well and a clear path between them."
+    },
+    "example": {
+      "title": "Pátio no deserto · Codex, prompt simples",
+      "details": "A vista oblíqua expõe a faixa de lajes entre o poço e o arco. A cena foi importada e instanciada no Godot, e os dois pareceres deram 8/8 nas vistas renderizadas; o laudo não testa a travessia por um personagem.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/codex/scene3d/simple/review.png",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/codex/scene3d/simple/asset.glb",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-scene3d-simple"
+    },
+    "deliverables": "GLB autocontido com 32 nós com malha na cena ativa e folha de revisão com três vistas."
+  },
+  {
+    "id": "animation3d",
+    "title": "Animação 3D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A small orange drone banks left, recenters and returns to its starting hover."
+    },
+    "example": {
+      "title": "Drone em patrulha · Claude Code, prompt simples",
+      "details": "O Godot importou o clipe de inclinação e retorno. A comparação técnica das poses inicial e final não encontrou trilhas com emenda aberta. A folha mostra o deslocamento e a volta ao ponto inicial, mas não confirma a aceleração entre as poses amostradas.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/animation3d/simple/review.png",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/claude/animation3d/simple/asset.glb",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-animation3d-simple"
+    },
+    "deliverables": "GLB autocontido com o clipe em loop bank_left_return, de 3 s e sete trilhas animadas, mais folha com quatro poses em três vistas."
+  },
+  {
+    "id": "vfx3d",
+    "title": "Efeito visual 3D",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A purple magic shockwave expands as a ring and dissipates."
+    },
+    "example": {
+      "title": "Onda de choque arcana · Claude Code, prompt simples",
+      "details": "O efeito usa nós animados no GLB, com trilhas de escala e translação. O Godot instanciou a cena e importou o clipe. A folha amostra a expansão do anel; não há nota visual publicada para a dissipação.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx3d/simple/review.png",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx3d/simple/asset.glb",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-claude-vfx3d-simple"
+    },
+    "deliverables": "GLB autocontido com o clipe shockwave, de 1,2 s e 15 trilhas animadas, mais folha de revisão por poses."
+  },
+  {
+    "id": "sfx",
+    "title": "Efeito sonoro",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A metal click followed by a short pneumatic hiss for a game hatch."
+    },
+    "example": {
+      "title": "Escotilha pneumática · Codex, prompt simples",
+      "details": "A receita sobrepõe ataques curtos para o clique e inicia o ruído do chiado depois de 59 ms. A auditoria confirmou sinal variável e margem digital; ouça o WAV para julgar o timbre e a cauda, critérios que o laudo não avalia por escuta.",
+      "status": "nativo",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/codex/sfx/simple/audio.wav",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-sfx-simple"
+    },
+    "deliverables": "WAV estéreo PCM de 16 bits a 48 kHz, com 386 ms, e receita JSON de síntese."
+  },
+  {
+    "id": "music",
+    "title": "Música",
+    "brief": {
+      "label": "Pedido original",
+      "text": "A quiet looping exploration cue for a crystal cave."
+    },
+    "example": {
+      "title": "Caverna cristalina · Codex, prompt simples",
+      "details": "A receita usa quatro trilhas de síntese ao longo de 32 batidas a 72 BPM. A auditoria encontrou um loop declarado, sem salto de amplitude nem mudança de inclinação na emenda medida. Esse teste não substitui ouvir o fim passar para o início.",
+      "status": "nativo",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/codex/music/simple/audio.wav",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results/prompt-workflow-codex-music-simple"
+    },
+    "deliverables": "WAV estéreo PCM de 16 bits a 48 kHz, com 26,67 s e pontos de loop no bloco smpl, mais receita JSON."
+  }
+]

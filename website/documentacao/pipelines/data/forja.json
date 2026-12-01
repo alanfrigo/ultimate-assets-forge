@@ -1,0 +1,319 @@
+[
+  {
+    "id": "forge-receita-procedural",
+    "title": "Receita Forge → asset procedural",
+    "type": "geracao",
+    "categories": ["sprite", "animation2d", "vfx2d", "hud", "tiles", "scene2d", "mesh", "animation3d", "vfx3d", "scene3d", "sfx", "music"],
+    "summary": "Uma receita JSON já autorada descreve como construir o asset. O Forge compila esses dados localmente, sem pedir que um modelo interprete o briefing.",
+    "steps": [
+      "Escolha o tipo e consulte seu esquema com npm run forge -- schema TIPO. Declare formas, camadas e poses em 2D; nós, materiais e transformações em 3D; ou eventos e notas para áudio.",
+      "Envie o briefing, a receita e a seed no modo Receita. O compilador rasteriza PNGs, escreve GLBs ou sintetiza WAV estéreo PCM16 a 48 kHz conforme o tipo.",
+      "Confira também os metadados do formato: pivô, quadros e eventos do atlas; regiões de HUD; mapa Tiled; ou os pontos de loop quando previstos no áudio."
+    ],
+    "brief": {
+      "label": "Critério de entrada",
+      "text": "Para a amostra de HUD: partir da receita de exemplo com transparência e medir contraste entre o indicador e o fundo especificados na matriz.",
+      "source": "/benchmarks/files/benchmark/quality-after-repair/quality-suite.json"
+    },
+    "example": {
+      "title": "HUD de blindagem",
+      "details": "O PNG tem 144 × 56 px. Os metadados declaram quatro camadas e três regiões. O par de pixels escolhido para o teste teve contraste de 10,77:1, acima do mínimo de 3:1 daquele caso.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/quality-after-repair/quality-assets/hud-sci-fi/asset.png",
+      "report": "/benchmarks/files/benchmark/quality-after-repair/quality-report.json"
+    },
+    "limits": "O compilador não inventa a receita a partir do texto. Regiões declaradas e contraste amostrado não comprovam interação ou legibilidade geral. Os clips 3D procedurais animam nós rígidos; não incluem deformação esquelética."
+  },
+  {
+    "id": "forge-claude-receita",
+    "title": "Claude Code: briefing → receita JSON",
+    "type": "geracao",
+    "categories": ["sprite", "animation2d", "vfx2d", "hud", "tiles", "scene2d", "mesh", "animation3d", "vfx3d", "scene3d", "sfx", "music"],
+    "summary": "O Claude Code autenticado escreve dados para o tipo escolhido. A saída da CLI é uma receita editável, não a mídia; o Forge valida e compila a entrega localmente.",
+    "steps": [
+      "Informe categoria, estilo e função no jogo. Para SFX, descreva a ordem das ações sonoras, a duração pretendida e como deve terminar a cauda.",
+      "A CLI recebe o briefing e o esquema da categoria e devolve JSON estruturado, com ferramentas desativadas. Neste exemplo, a receita define a sequência de eventos que será sintetizada.",
+      "Compile a receita no Forge. Confira canais, taxa de amostragem, pico e cauda no laudo, e ouça o WAV para avaliar timbre e a ordem dos sons."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Para a escotilha de um jogo, um clique metálico seguido de um chiado pneumático curto.",
+      "source": "/benchmarks/files/benchmark/prompt-workflow/claude/sfx/enhanced/run.json"
+    },
+    "example": {
+      "title": "Escotilha pneumática · WAV de 0,75 s",
+      "details": "A execução reportou claude-sonnet-5-5 e publicou a receita e o WAV. A auditoria passou: estéreo a 48 kHz, pico de 0,367 FS e nenhuma amostra nos limites do PCM.",
+      "status": "nativo",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/claude/sfx/enhanced/audio.wav",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/claude/sfx/enhanced/audit.json"
+    },
+    "limits": "A CLI local pode enviar o briefing e o esquema à Anthropic; autenticação, cota e termos da conta se aplicam. As medidas do WAV não comprovam que o clique soe metálico ou seja legível no mix do jogo."
+  },
+  {
+    "id": "forge-codex-receita",
+    "title": "Codex CLI: briefing → receita JSON",
+    "type": "geracao",
+    "categories": ["sprite", "animation2d", "vfx2d", "hud", "tiles", "scene2d", "mesh", "animation3d", "vfx3d", "scene3d", "sfx", "music"],
+    "summary": "O Forge chama o Codex autenticado com um esquema de saída e compila o JSON devolvido. Para animação 3D procedural, o Codex descreve a hierarquia e as chaves; não opera o Blender.",
+    "steps": [
+      "Especifique o tipo e o que o asset precisa fazer. Num clip rígido, descreva a sequência de poses e o estado em que o movimento deve terminar.",
+      "O Codex recebe o esquema por arquivo e devolve uma receita. Quando um campo opcional não aceita nulo no contrato Forge, o adaptador trata um null da CLI como omissão.",
+      "Compile no Forge e verifique o GLB. Para verificar a entrega em engine, importe a hierarquia e confira as trilhas e a duração do clip no Godot."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Um drone laranja pequeno inclina à esquerda, se endireita e volta à posição inicial de voo pairado.",
+      "source": "/benchmarks/files/benchmark/prompt-workflow/codex/animation3d/simple/run.json"
+    },
+    "example": {
+      "title": "Drone em patrulha · left_bank_hover",
+      "details": "O Godot instanciou a hierarquia e importou um clip de 2,4 s com seis trilhas. A imagem de revisão amostra poses; o GLB contém a animação.",
+      "status": "nativo",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/codex/animation3d/simple/asset.glb",
+      "poster": "/benchmarks/files/benchmark/prompt-workflow/codex/animation3d/simple/review.png",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/codex/animation3d/simple/audit.json"
+    },
+    "limits": "A autoria pode usar inferência remota. gpt-6.2-sol foi solicitado, mas o recibo não atesta o modelo efetivo. A importação comprova a presença do clip no Godot, não sua qualidade visual ou compatibilidade com outras engines."
+  },
+  {
+    "id": "forge-prompt-simples",
+    "title": "Prompt simples · braço de controle",
+    "type": "variante",
+    "categories": ["sprite", "animation2d", "vfx2d", "hud", "tiles", "scene2d", "mesh", "animation3d", "vfx3d", "scene3d", "sfx", "music"],
+    "summary": "O braço simples usa a descrição original sem o bloco de orientações extras. Ainda recebe o esquema na rota de receita ou o condicionamento fixo na rota ComfyUI.",
+    "steps": [
+      "Fixe caso, estilo, seed, modelo solicitado e rota. Passe o pedido sem as orientações adicionais da categoria.",
+      "No Claude Code e no Codex, deixe o esquema da receita e as instruções-base da CLI intactos. No ComfyUI, condicione o mesmo grafo do par com a descrição original, preservando as instruções fixas do grafo.",
+      "Classifique separadamente os formatos nativos, as referências e as falhas. Compare a entrega com o braço aprimorado do mesmo fornecedor."
+    ],
+    "brief": {
+      "label": "Pedido original",
+      "text": "Top-down mossy stone ruins: floor, wall and a corner.",
+      "source": "/benchmarks/files/benchmark/prompt-workflow/claude/tiles/simple/run.json"
+    },
+    "example": {
+      "title": "Ruínas com musgo · tiles do Claude Code",
+      "details": "O tileset de 64 × 16 px veio com mapa Tiled. A auditoria contou quatro IDs de tile usados em 90 células não vazias; isso não equivale a uma inspeção visual de costuras.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/tiles/simple/tileset.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results%2Fprompt-workflow-claude-tiles-simple"
+    },
+    "limits": "O braço simples é uma linha de base, não uma execução sem instruções. Houve uma geração por braço e caso; a seed do projeto não fixa a amostragem remota das CLIs. Os braços de áudio do ComfyUI não executaram."
+  },
+  {
+    "id": "forge-prompt-aprimorado",
+    "title": "Prompt aprimorado · orientações por tipo",
+    "type": "variante",
+    "categories": ["sprite", "animation2d", "vfx2d", "hud", "tiles", "scene2d", "mesh", "animation3d", "vfx3d", "scene3d", "sfx", "music"],
+    "summary": "Acrescenta orientações fixas da categoria ao pedido, sem outra chamada a um modelo. O objetivo é testar se explicitar critérios muda a entrega, não aumentar o orçamento de autoria.",
+    "steps": [
+      "Anexe as orientações ao mesmo briefing. Em VFX 2D, por exemplo, peça origem fixa, margem por quadro, estilhaços legíveis e dissipação até a transparência.",
+      "Mantenha estilo, seed, modelo solicitado e esquema iguais aos do braço simples. No ComfyUI só muda o texto do condicionamento positivo: não troque nós, pesos ou parâmetros de amostragem para esse par.",
+      "Compare a auditoria técnica e os pareceres cegos separadamente. Entre os 16 pares com duas notas completas, quatro melhoraram, sete empataram e cinco pioraram."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Uma explosão de impacto azul-gelo com estilhaços afiados.",
+      "source": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx2d/simple/run.json"
+    },
+    "example": {
+      "title": "Explosão de gelo · atlas do Claude Code",
+      "details": "O atlas aprimorado tem oito quadros em 550 ms, quatro eventos e termina com um quadro totalmente transparente. A nota cega deste par passou de 4 para 7 de 8.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/claude/vfx2d/enhanced/atlas.png",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results%2Fprompt-workflow-claude-vfx2d-enhanced"
+    },
+    "limits": "Orientações melhores no papel não garantem melhora: no sprite do ComfyUI, a nota cega caiu de 5,5 para 3,5 mantendo o grafo. Pedir atlas, layout ou clip no texto não muda o formato que os nós exportam."
+  },
+  {
+    "id": "forge-workflow-generalista",
+    "title": "Generalista · histórico explícito entre fases",
+    "type": "variante",
+    "categories": ["sprite", "sfx"],
+    "summary": "Um papel generalista planeja, escreve a receita e faz o QA em três chamadas efêmeras ao Codex. Cada chamada posterior recebe o histórico das trocas anteriores, não uma sessão retomada.",
+    "steps": [
+      "Abra um braço independente com o mesmo prompt aprimorado, estilo, seed e modelo solicitado que o braço de especialistas. Faça três chamadas: plano, autoria e revisão.",
+      "Passe ao autor a troca do plano. Compile a receita e aplique o mesmo gate técnico dos especialistas: PNG com alfa para sprite, ou WAV com canais e taxa esperados para SFX.",
+      "Envie ao revisor o histórico de plano e autoria com as métricas. A decisão de manter reaproveita o candidato; uma substituição passa pelo mesmo gate antes de ser entregue."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Criar o clique metálico inicial e o sopro breve de uma escotilha pneumática."
+    },
+    "example": {
+      "title": "Escotilha pneumática · braço generalista",
+      "details": "O QA manteve a primeira receita, que marcava o clique a 0 ms e o sopro a 40 ms. O WAV passou pelo gate; não houve escuta cega neste ensaio.",
+      "status": "nativo",
+      "asset": "/benchmarks/files/benchmark/prompt-workflow/solo/sfx/workflow/asset.wav",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/solo/sfx/workflow/run.json"
+    },
+    "limits": "O QA recebeu receita e métricas, não a mídia. O ensaio não reproduz uma sessão Fast retomada e não separa o efeito do papel do efeito de passar mais contexto."
+  },
+  {
+    "id": "forge-workflow-especialistas",
+    "title": "Especialistas · handoff por função",
+    "type": "variante",
+    "categories": ["sprite", "sfx"],
+    "summary": "Diretor, Autor e Revisor QA são três papéis do mesmo Codex, com uma chamada efêmera por fase. Cada transferência leva a entrega da fase anterior, sem repassar o histórico completo.",
+    "steps": [
+      "Comece sem aproveitar a receita do generalista. Mantenha as mesmas entradas, o modelo solicitado e o orçamento de três chamadas; o Diretor devolve intenção, plano de construção e checagens.",
+      "O Autor recebe o plano e entrega a receita com um handoff curto. Compile e use o mesmo gate do generalista: PNG com alfa para sprite, ou WAV com canais e taxa esperados para SFX.",
+      "O Revisor recebe a entrega do Autor e o laudo técnico. Pode manter, rejeitar ou propor uma receita completa substituta, compilada e verificada pelo mesmo gate."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Um sapo carteiro pequeno com uma bolsa laranja legível na silhueta."
+    },
+    "example": {
+      "title": "Sapo correio · braço de especialistas",
+      "details": "O PNG de 32 × 32 px passou no gate com margem transparente nos quatro lados. O QA manteve a primeira receita e a revisão cega deu 7,5/8, a mesma nota do generalista no sprite.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/crew/sprite/workflow/asset.png",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/crew/sprite/workflow/run.json"
+    },
+    "limits": "Houve uma execução por tarefa e braço. Os quatro QAs automatizados mantiveram a primeira entrega; isso não prova que handoffs melhorem a qualidade nem que sejam dispensáveis em outros trabalhos."
+  },
+  {
+    "id": "forge-comfy-sdxl-referencia-2d",
+    "title": "ComfyUI + SDXL · referência 2D estática",
+    "type": "geracao",
+    "categories": ["sprite", "hud", "tiles", "scene2d"],
+    "summary": "Use SDXL para explorar silhueta, paleta ou composição. O resultado é um raster; o grafo não descreve a estrutura editável de um asset Forge.",
+    "steps": [
+      "Escolha uma composição e as dimensões correspondentes. O benchmark codifica o texto e o estilo no SDXL, com um prompt negativo fixo por tipo.",
+      "Amostre a imagem com a seed do caso, decodifique e exporte PNG. O grafo de sprite ou HUD usa BiRefNet para a máscara; a referência de cenário do exemplo é exportada como composição plana.",
+      "Revise a imagem à escala de uso. Se for aprovada como referência, construa em uma etapa separada o atlas com recortes, pivô e eventos, o HUD com regiões ou o tileset com mapa Tiled."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Uma estação de metrô alagada com uma rota iluminada acima da água."
+    },
+    "example": {
+      "title": "Estação submersa · PNG de composição",
+      "details": "O braço simples de SDXL publicou um PNG de 320 × 192 px, sem planos separados, colisões ou regiões de jogo.",
+      "status": "referencia",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/comfy/scene2d/simple/reference.png",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/comfy/scene2d/simple/run.json"
+    },
+    "limits": "Imagem solta não demonstrou entrega nativa de atlas, HUD ou tiles. Mesmo um sprite raster aprovado pelo gate de imagem não ganha automaticamente pivô ou os demais metadados do Forge."
+  },
+  {
+    "id": "forge-comfy-wan-referencia-movimento",
+    "title": "ComfyUI + Wan 2.2 · referência em movimento",
+    "type": "geracao",
+    "categories": ["animation2d", "vfx2d"],
+    "summary": "O grafo de vídeo Wan 2.2 Fun Control gera uma amostra animada. É uma rota distinta da geração de quadro único com SDXL.",
+    "steps": [
+      "Peça uma ação curta com câmera fixa. Na animação de personagem, preserve o enquadramento e a linha do chão; no efeito, dê margem e mantenha o centro da ação fixo.",
+      "Condicione o grafo Wan 2.2 Fun Control 5B com o texto e amostre uma sequência de 33 quadros de 320 × 320 px, registrada em WebP animado a 16 fps.",
+      "Use a referência para inspecionar poses ou fases do efeito. Para uso em jogo, construa e valide um atlas com transparência, pivô, tempos e eventos próprios."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Um robô de mola turquesa se agacha, pula e aterrissa em ciclo."
+    },
+    "example": {
+      "title": "Robô de mola · WebP animado",
+      "details": "A referência do braço aprimorado é reproduzível em navegador; seu recibo registra 33 quadros a 16 fps. A publicação não inclui atlas, pivô ou eventos de jogo.",
+      "status": "referencia",
+      "preview": "/benchmarks/files/benchmark/prompt-workflow/comfy/animation2d/enhanced/reference.webp",
+      "report": "/benchmarks/files/benchmark/prompt-workflow/comfy/animation2d/enhanced/run.json"
+    },
+    "limits": "A cadência do WebP não especifica a duração de cada pose no jogo. A mídia não comprova fechamento do loop, isolamento por alfa nem sincronização de eventos."
+  },
+  {
+    "id": "forge-comfy-audio-bloqueado",
+    "title": "ComfyUI · SFX e música bloqueados no ensaio",
+    "type": "geracao",
+    "categories": ["sfx", "music"],
+    "summary": "Os loaders da instalação avaliada não enumeraram pesos de geração de áudio. Sem essa dependência, o estudo não enviou o pedido a um grafo de áudio.",
+    "steps": [
+      "Confira se a instalação oferece nós locais e pesos compatíveis antes de agendar uma execução de áudio.",
+      "Registre a indisponibilidade quando a dependência estiver ausente, sem usar um serviço remoto como substituto silencioso.",
+      "Separe esse estado de um WAV reprovado: nenhum dos dois prompts gerou mídia para SFX ou música nesta rota."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Gerar o clique de metal e o chiado de uma escotilha. O caso musical da mesma matriz pede um loop calmo de exploração para uma caverna de cristais.",
+      "source": "/benchmarks/files/benchmark/prompt-workflow/comfy/sfx/simple/run.json"
+    },
+    "example": {
+      "title": "Escotilha pneumática · sem execução no ComfyUI",
+      "details": "Os quatro braços de SFX e música ficaram sem rota local. Não há WAV, tempo de geração nem nota de escuta do ComfyUI para esses casos.",
+      "status": "nao-executado",
+      "report": "/benchmarks/prompt-workflow#benchmark-report-prompt-enhancement-results%2Fprompt-benchmark-protocol"
+    },
+    "limits": "O bloqueio é da configuração medida, não um veredito sobre outros grafos ou instalações do ComfyUI. Os WAVs da rota por receita são um resultado separado."
+  },
+  {
+    "id": "forge-kit-2d-godot",
+    "title": "Forge → Godot · sala 2D jogável",
+    "type": "preparo",
+    "categories": ["animation2d", "vfx2d", "hud", "tiles", "sfx", "music"],
+    "summary": "Integra as entregas nativas do Forge em um projeto Godot. A evidência é a execução da sala, não uma composição estática dos arquivos.",
+    "steps": [
+      "Prepare as receitas do mapa com colisões, dos clips do personagem, do HUD, do impacto e do áudio. Monte os arquivos e metadados no projeto com npm run preview:2d -- --capture, apontando GODOT para o executável do Godot 4.",
+      "Importe os arquivos e acione movimento e ataque no runtime. Verifique que as paredes barram o personagem e que o evento do atlas dispara VFX e SFX sem disparos repetidos ao segurar a tecla.",
+      "Termine o percurso pelos três relés até a saída. Cruze a captura com o laudo de colisão, sequência de eventos, estado do HUD e reprodução do loop musical."
+    ],
+    "brief": {
+      "label": "Critério de entrada",
+      "text": "Sala com tiles sólidos, atlas com evento de impacto, efeitos, HUD e música em loop. Cada relé deve aceitar um pulso discreto e a saída só abre quando os três forem ativados."
+    },
+    "example": {
+      "title": "Sala de relés · vitória 03/03",
+      "details": "No Godot 4.7.2, o laudo registrou um pulso por relé e entrada na saída liberada. O evento de impacto do atlas, aos 195 ms da autoria, iniciou VFX e SFX no mesmo tick; o laudo também registrou a volta do loop musical no mixer WASAPI.",
+      "status": "processo",
+      "preview": "/benchmarks/files/playable2d/objective-kit/captures/victory.png",
+      "report": "/benchmarks/files/playable2d/objective-kit/captures/playable-report.json"
+    },
+    "limits": "A prova vale para esta sala no Godot. A atividade do mixer não mede latência até os alto-falantes nem a qualidade percebida da emenda musical."
+  },
+  {
+    "id": "forge-threejs-glb-pixel",
+    "title": "GLB → sprite com Three.js ortográfico",
+    "type": "geracao",
+    "categories": ["sprite", "animation2d"],
+    "summary": "Transforma a geometria 3D em sprites com câmera, densidade de pixels e rampas de cor fixas.",
+    "steps": [
+      "Modele a roda de cinco raios e a araucária como GLBs independentes; guarde seus masters 3D.",
+      "Renderize em Three.js com câmera ortográfica fixa a 50 pixels por metro. Use rampas discretas de material e alfa binário.",
+      "Capture quatro fases da roda com o mesmo contorno e uma vista da árvore. Compare os pixels decodificados em dois processos Chromium independentes."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Estudo de bíblia de arte à beira da estrada: roda de cinco raios com contorno estável nas fases de giro e uma araucária legível em pixel art."
+    },
+    "example": {
+      "title": "Roda em quatro fases e araucária",
+      "details": "Roda de 32 × 32 px por fase; araucária de 76 × 86 px e seis cores. Os pixels decodificados coincidiram nos dois processos do ensaio.",
+      "status": "nativo",
+      "preview": "/media/glb-to-pixel.gif",
+      "report": "https://github.com/alanfrigo/ultimate-assets-forge/blob/main/README.md#from-glb-to-pixel-art"
+    },
+    "limits": "Conversão experimental de dois assets, não um comando genérico da CLI. Não prova estabilidade temporal ou direção de arte para outros masters."
+  },
+  {
+    "id": "forge-studio-original-provas",
+    "title": "Animated Shorts Studio original · provas isoladas",
+    "type": "preparo",
+    "categories": ["sprite", "animation2d", "scene3d", "sfx"],
+    "summary": "Referência técnica testada em partes: desenho pixel/flat, projeção de sólidos e síntese de áudio.",
+    "steps": [
+      "Execute as funções de pintura original para os caminhos pixel e flat; repita o mesmo quadro e varie a pose para comparar a saída.",
+      "Projete uma caixa com Solid3D e compare as faces visíveis em quadros distintos.",
+      "Gere o trecho de áudio em uma cópia temporária do Studio e confira formato, duração e canais com FFprobe."
+    ],
+    "brief": {
+      "label": "Critério de entrada",
+      "text": "Verificar repetibilidade no mesmo quadro, diferença ao mover a pose ou câmera e emissão de WAV PCM estéreo a 48 kHz."
+    },
+    "example": {
+      "title": "Pixel/flat, caixa projetada e WAV com dois cues",
+      "details": "O caminho pixel produziu seis paths, o flat um node; a caixa projetou três faces e o script de áudio gerou 20 segundos com dois cues. O relatório registra os ensaios, mas nenhum master completo do Studio foi publicado.",
+      "status": "processo",
+      "report": "https://github.com/alanfrigo/ultimate-assets-forge/blob/main/docs/validacao.md#prompt-simples--aprimorado-generalista--especialistas"
+    },
+    "limits": "Não houve render ponta a ponta em Remotion nem chamada de um agente no Studio original. Os testes generalista/especialistas do Forge são resultados separados."
+  }
+]

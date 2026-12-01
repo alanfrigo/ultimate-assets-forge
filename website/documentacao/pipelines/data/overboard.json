@@ -1,0 +1,281 @@
+[
+  {
+    "id": "mixar-mcp-texto",
+    "title": "Mixar MCP · somente texto",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "O agente modela localmente no Mixar 5.3 pelo conector oficial. O pedido escrito é a única referência; não há geração hospedada.",
+    "steps": [
+      "Envie o brief à CLI e abra uma aba exclusiva pelo MCP. Use scene_overview para confirmar a cena de trabalho.",
+      "Modele as peças com execute_bpy_script e confira os objetos e a contagem triangulada com get_object_details.",
+      "Use render_viewport para revisar a pose e a silhueta. Exporte só as malhas do asset com export_asset, sem câmera, luz ou piso.",
+      "Confirme o recibo oficial e confira o tamanho e o hash do GLB com o manifesto. A coorte mede separadamente a geometria entregue e os limites do caso."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Modele um hóspede aposentado de corpo-pílula, chapéu-panamá de aba larga, mãos à nuca, cotovelos abertos e ambos os pés no chão. Entregue um GLB estático de 1,60 ± 0,10 m com até 1.200 triângulos."
+    },
+    "example": {
+      "title": "Hóspede de chapéu-panamá · GPT 6.2 ASTRA",
+      "details": "O GLB passou no gate da coorte: 1.190 triângulos e 1,584 m de altura. Os dois pareceres cegos de IA reconheceram o chapéu e a pose, mas apontaram recortes na barra da camisa.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-hospede-panama/mixar-text/gpt-6.2-astra/preview.png",
+      "asset": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-hospede-panama/mixar-text/gpt-6.2-astra/asset.glb",
+      "report": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-hospede-panama/mixar-text/gpt-6.2-astra/slot.json"
+    },
+    "limits": "O recibo registra zero créditos Mixar nesta execução, não custo zero da CLI. O teste não mede a geração hospedada nem certifica rig ou deformação."
+  },
+  {
+    "id": "mixar-mcp-imagem",
+    "title": "Mixar MCP · texto e imagem anexada",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "A CLI recebe uma prancha de conceito junto com o brief. O mesmo MCP modela o GLB em uma aba local; a imagem orienta o agente, não alimenta um gerador de malha hospedado.",
+    "steps": [
+      "Anexe o PNG à CLI e explicite o que aproveitar da prancha e o que deve obedecer ao texto. No cruzeiro, use a silhueta e os terraços, não o cenário ou as atrações.",
+      "Modele com execute_bpy_script na aba exclusiva. Use get_object_details e render_viewport para conferir o conjunto de vários ângulos antes de exportar.",
+      "Exporte pelo conector oficial e compare o recibo com os bytes do GLB. Só marque aprovação se o arquivo também passar na inspeção geométrica da coorte."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Modele o Cruzeiro Clássico: casco de 64 × 16 m, cinco níveis, calçadão aberto e duas chaminés elípticas inclinadas. O cartão-postal de dia orienta o estilo; o texto prevalece nas divergências. Alvo de 18 ± 2 m e teto de 30.000 triângulos.",
+      "source": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-cruzeiro-classico/mixar-image/claude-fable-5-2/reference.png"
+    },
+    "example": {
+      "title": "Cruzeiro Clássico · GPT 6.2 SOL · GLB reprovado",
+      "details": "O pacote Mixar foi verificado e o GLB foi publicado: 24.316 triângulos, 64 × 16 m de pegada e 18,848 m de altura. O gate comum reprovou a entrega por degenerescência geométrica, apesar de ela caber no orçamento. A prancha vinculada tem o mesmo hash do anexo deste slot.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-cruzeiro-classico/mixar-image/gpt-6.2-sol/preview.png",
+      "asset": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-cruzeiro-classico/mixar-image/gpt-6.2-sol/asset.glb",
+      "report": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-mixar-01-cruzeiro-classico/mixar-image/gpt-6.2-sol/slot.json"
+    },
+    "limits": "A reprovação é deste slot, não do braço todo: Claude Fable 5.2 passou no mesmo caso com 9.280 triângulos. O anexo não garante integridade geométrica e uma entrega aprovada não prova o benefício da imagem."
+  },
+  {
+    "id": "noct-3d",
+    "title": "Noct 3D · receitas Blockbench",
+    "type": "geracao",
+    "categories": ["mesh", "scene3d"],
+    "summary": "Receitas Python reproduzem a geometria BBModel, as UVs e a textura. A coleta refaz a cadeia a partir das fontes, sem depender de edições manuais no modelo intermediário.",
+    "steps": [
+      "Modele grupos e peças com ModelBuilder. Converta a altura pretendida sabendo que o exportador usa 1/16 m por unidade.",
+      "Rode model, inspect e preview sem referência para revisar volumes. Aplique UVs e textura com uv e texture; se necessário, escreva uma receita própria de UV.",
+      "Valide novamente com inspect, revise a folha de várias vistas em capture e exporte um GLB autossuficiente.",
+      "O coletor repete as etapas, confere o GLB e publica a imagem e o laudo. No Cruzeiro, o gate comum também mede altura e pegada."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Faça o Cruzeiro Clássico em estilo Streamline: proa inclinada, popa curva, cinco níveis, calçadão central sem cobertura e duas chaminés ovais. Preserve a pegada de 64 × 16 m e o teto de 30.000 triângulos."
+    },
+    "example": {
+      "title": "Cruzeiro Clássico · GPT 6.2 ASTRA",
+      "details": "A entrega refeita das receitas passou com 10.584 triângulos, 18 m de altura e pegada de 64 × 16 m. A revisão cega não identificou com clareza o calçadão aberto e apontou um casco mais próximo de uma cápsula do que de uma gota.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-noct-01-cruzeiro-classico/noct-3d/gpt-6.2-astra/preview.png",
+      "asset": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-noct-01-cruzeiro-classico/noct-3d/gpt-6.2-astra/asset.glb",
+      "report": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-noct-01-cruzeiro-classico/noct-3d/gpt-6.2-astra/native-report.json"
+    },
+    "limits": "Foi a única aprovação nas quatro execuções Noct 3D do Cruzeiro; as outras três excederam o tempo de autoria. A aprovação não certifica a circulação pelos decks nem a integração no jogo."
+  },
+  {
+    "id": "noct-2d",
+    "title": "Noct 2D · PixelCanvas",
+    "type": "geracao",
+    "categories": ["sprite"],
+    "summary": "Um sprite é desenhado em TypeScript com PixelCanvas e exportado na resolução nativa. O PNG final, não a captura ampliada, é o objeto que passa pela inspeção.",
+    "steps": [
+      "Autore o sprite e o tema em TypeScript. Trabalhe em 128 × 96 px e construa rodas, tanque e motor no perfil solicitado, sem antialiasing.",
+      "Rode check e export na cópia de trabalho. Preserve um único quadro RGBA sem atlas.",
+      "Rode inspect no PNG exportado. Confira as bordas, o alfa binário, a largura opaca e a linha de chão. Faça a leitura visual a 1× e compare a ampliação sem interpolação."
+    ],
+    "brief": {
+      "label": "Pedido original",
+      "text": "FERRO & ASFALTO / MOTO IDLE — estudo estático de uma moto standard/naked S2, sem piloto nem cenário.\nBíblia §§3, 4, 8, 10–12: sprite ortográfico de perfil voltado à direita, mostra o lado direito (motor/escape/pedal). Célula 128×96, comprimento opaco 104–110 px, rodas redondas Ø32, ponto de contato y=90, banco reto a 40px do chão e manopla 12px acima; tanque alto angular e motor exposto em bloco, escapamento angular. Pixel 1:1 sem antialiasing, alfa binário, sem preto absoluto ou magenta-chave. Use contorno seletivo escuro, rampas de material com matiz e pintura de alto croma localizada, destaque de chave vindo da esquerda. Entregue o PNG RGBA 8 bits, não screenshot ampliado. Uma única pose e direção: sem animação, mapa emissivo, recolor, motor do jogo ou peças separadas nesta rodada de sprite."
+    },
+    "example": {
+      "title": "Moto S2 · Claude Fable 5.2",
+      "details": "O sprite aprovado tem 128 × 96 px, 108 px de largura opaca, 16 cores opacas e toca a linha y=90. As quatro entregas Noct 2D desta revisão passaram no gate; esta recebeu média de 1,875/2 em dois pareceres cegos de IA.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/native-pipelines/overboard-moto-native-02/noct-2d/claude-fable-5-2/asset.png",
+      "report": "/benchmarks/files/benchmark/native-pipelines/overboard-moto-native-02/noct-2d/claude-fable-5-2/native-report.json"
+    },
+    "limits": "A rodada inspecionou um quadro e uma direção. Não testa sequência de animação, mapas emissivos, paletas alternativas nem a renderização no jogo."
+  },
+  {
+    "id": "gamejam",
+    "title": "Gamejam · Asset Kit",
+    "type": "geracao",
+    "categories": ["mesh", "scene3d"],
+    "summary": "O kit recebe um módulo com build(context) e entrega um arquivo GLB. O ensaio usa o registro fixo do kit e suas próprias etapas check e verify, não o executor Three.js do Parallel 3D.",
+    "steps": [
+      "Use o registro do asset com o teto do caso. Escreva build(context) e reúna piso, piscina, amuradas e mobiliário em um único THREE.Group.",
+      "Execute check e verify do Asset Kit. Abra a prévia do kit e corrija a composição no módulo de origem, sem ajustar o GLB à mão.",
+      "O coletor repete os dois comandos e compara as contagens do relatório com a cena ativa do GLB. O gate da coorte ainda mede a pegada e a altura do deck."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Monte um deck de piscina de 12 × 8 m, com piscina rebaixada, duas ilhas de mobiliário, amuradas só nas laterais e pontas abertas e niveladas para encaixe. Reserve uma passagem contínua entre as pontas e use até 5.000 triângulos."
+    },
+    "example": {
+      "title": "Deck de piscina modular · GPT 6.2 ASTRA",
+      "details": "O GLB passou com 4.240 triângulos, 12 × 8 m de pegada, 2,35 m de altura e zero avisos glTF no kit. Os pareceres reconheceram as pontas abertas, mas o rebaixo da piscina ficou pouco legível.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-gamejam-01-deck-piscina-modular/gamejam/gpt-6.2-astra/preview.png",
+      "asset": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-gamejam-01-deck-piscina-modular/gamejam/gpt-6.2-astra/asset.glb",
+      "report": "/benchmarks/files/benchmark/native-pipelines/overboard-complex-gamejam-01-deck-piscina-modular/gamejam/gpt-6.2-astra/native-report.json"
+    },
+    "limits": "Dois dos quatro slots Gamejam desse deck passaram. O kit não prova que dois módulos encaixem sem emenda no jogo ou que a faixa de passagem funcione para personagens."
+  },
+  {
+    "id": "parallel-3d-baseline",
+    "title": "Parallel 3D · Forge com orçamento (baseline)",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "Controle da rodada Overboard Quatro 01: a CLI escreve uma receita JSON de primitivas, o Forge exporta o GLB e o benchmark audita a cópia preparada. São três casos, quatro modelos e duas repetições independentes por braço.",
+    "steps": [
+      "Passe à CLI o brief, a paleta, o alvo de altura, o teto de triângulos e a seed local. A receita descreve primitivas, transformações e materiais.",
+      "Com --forge-budget, mostre o custo das primitivas e permita ajustar segments e tubeSegments. Acima do teto, devolva uma vez os nós mais caros para correção.",
+      "Compile a receita e audite o master. Em cópia, centralize o pivô na base e aplique o atlas Cartaz de 256 × 256, sem mesclar malhas. Audite novamente, inclusive a instanciação no Godot."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Hóspede de corpo-pílula, panamá de aba larga, camisa coral, bermuda marinho e mãos na nuca. Altura de 1,60 ± 0,10 m incluindo o chapéu, com até 1.200 triângulos."
+    },
+    "example": {
+      "title": "Hóspede de chapéu-panamá · GPT 6.2 ASTRA · geração 1",
+      "details": "O GLB bruto tinha 1.172 triângulos e reprovou por pivô fora do centro da base. A versão preparada preservou a contagem e passou no gate, com 1,598 m de altura e um material com atlas.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/baseline/1796132216810-680338d5-9489-470a-b14f-14834be09b32/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/baseline/1796132216810-680338d5-9489-470a-b14f-14834be09b32/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/baseline/1796132216810-680338d5-9489-470a-b14f-14834be09b32/prepared/witness.json"
+    },
+    "limits": "14/24 passaram; as 14 receitas entregues já couberam no teto na primeira tentativa. As outras dez expiraram sem entrega. A rodada não mede quanto a correção automática ajudaria quando acionada."
+  },
+  {
+    "id": "parallel-3d-experimental",
+    "title": "Parallel 3D · Blender via MCP (experimental)",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "Braço de autoria direta: o agente opera um Blender isolado e entrega um checkpoint de projeto e um GLB. O benchmark verifica a reexportação antes de aplicar o mesmo preparo do controle Forge.",
+    "steps": [
+      "Abra uma instância Blender e uma porta reservada ao slot. Pelo MCP restrito, faça o blockout a partir do brief e refine as peças no orçamento.",
+      "Salve o checkpoint .blend, exporte o GLB e verifique a equivalência com uma reexportação local. Um checkpoint intermediário só serve se puder ser verificado.",
+      "Audite o rascunho, aplique o preparo comum de pivô e atlas e reimporte no Godot. A revisão técnica automática que pode partir do checkpoint ficou desligada na rodada Quatro 01."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Faça um toboágua de calha aberta: largada elevada, reta, curva de 90°, descida e splash. Una o trajeto com quatro colares, sem obstruções, e inclua a escada, o guarda-corpo e os apoios. Alvo de 3,80 ± 0,25 m, teto de 2.800 triângulos."
+    },
+    "example": {
+      "title": "Toboágua · GPT 6.2 ASTRA · checkpoint intermediário verificado",
+      "details": "A autoria chegou ao limite de tempo, mas deixou um checkpoint reexportável. O GLB desse checkpoint passou no gate bruto e após o atlas, com 2.672 triângulos e 3,806 m de altura. A aprovação técnica é do arquivo verificado, não do término da sessão de autoria.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/toboagua-costura-de-brinquedo/gpt-6.2-astra/r1/experimental/toboagua-costura-de-brinquedo/codex/r1/draft/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/toboagua-costura-de-brinquedo/gpt-6.2-astra/r1/experimental/toboagua-costura-de-brinquedo/codex/r1/draft/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/toboagua-costura-de-brinquedo/gpt-6.2-astra/r1/experimental/toboagua-costura-de-brinquedo/codex/r1/draft/prepared/witness.json"
+    },
+    "limits": "17/24 passaram. Os sete slots sem entrega expiraram. Esta comparação mede o fluxo inteiro, não o efeito isolado do Blender ou de uma revisão; o GLB estático não foi testado jogando."
+  },
+  {
+    "id": "parallel-3d-threejs",
+    "title": "Parallel 3D · Three.js a partir de texto",
+    "type": "geracao",
+    "categories": ["mesh", "scene3d"],
+    "summary": "O agente escreve um gerador de geometria, em vez de preencher uma receita de primitivas. Um executor Three.js r183 roda o código e devolve medidas por peça para orientar a iteração.",
+    "steps": [
+      "A partir do brief e da paleta, escreva um gerador que monte as peças do GLB. Envie-o à única ferramenta MCP, run_threejs_generator, em até 14 chamadas.",
+      "Execute o gerador em Node com permissões restritas. Use o retorno de triângulos por peça, altura, base e peças soltas para ajustar o código. A ferramenta exige teto e paleta.",
+      "Exporte o candidato sem triângulos de área zero, inclusive nos polos das cápsulas e no eixo das formas de revolução. Aplique o preparo comum e confira a instância no Godot."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Monte a casa de máquinas aberta de 3 × 2 m: gerador ortogonal, tubos aparentes, grelha e limiar listrado. Preserve o vão da porta e a faixa de manutenção. Altura de 1,50 ± 0,15 m, teto de 1.400 triângulos."
+    },
+    "example": {
+      "title": "Casa de máquinas em corte · GPT 6.2 ASTRA · geração 1",
+      "details": "A versão sem imagens passou no gate com 1.296 triângulos, 1,4985 m de altura e 62 superfícies. No mesmo caso, modelo e repetição, a nota cega foi 6/8 sem referências e 5,5/8 com referências.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs/prepared/witness.json"
+    },
+    "limits": "20/24 passaram. As 62 superfícies são uma contagem do asset, não uma medida de draw calls, FPS ou da passagem de um personagem pela sala."
+  },
+  {
+    "id": "parallel-3d-comfy",
+    "title": "Parallel 3D · ComfyUI de vista única",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "Reconstrução de uma única imagem frontal, com normalização e paleta do protocolo Overboard. O que se mede é o GLB preparado, não a qualidade da imagem que entrou no reconstrutor.",
+    "steps": [
+      "Use o modelo do slot para escrever a direção de arte. Gere a vista frontal com Z-Image Turbo e reconstrua a malha texturizada com TRELLIS.2.",
+      "Normalize a altura em metros e o número de triângulos para o caso. Preserve separadamente a referência 2D e o GLB anterior ao preparo comum.",
+      "Centralize o pivô, quantize a textura por triângulo nos pigmentos permitidos e aplique o atlas Cartaz. Audite o GLB com atlas e teste a instanciação no Godot."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "O hóspede aposentado precisa de cabeça esférica, panamá de aba larga, duas massas de roupa e mãos junto à nuca. O GLB fica em até 1.200 triângulos e deve manter a leitura da pose de vários ângulos."
+    },
+    "example": {
+      "title": "Hóspede de chapéu-panamá · GPT 6.2 ASTRA · vista única",
+      "details": "O GLB preparado passou com 1.088 triângulos e 1,60 m de altura. Na revisão cega, recebeu 2/8: os pareceres apontaram malha fragmentada, gesto ilegível e roupa pouco distinguível da pele.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy/prepared/witness.json"
+    },
+    "limits": "22/24 passaram tecnicamente, mas a média visual foi 0,93/8 nas 22 entregas. Uma frontal convincente não assegura pose, contorno ou continuidade da malha pelas costas."
+  },
+  {
+    "id": "parallel-3d-comfy-mv",
+    "title": "Parallel 3D · ComfyUI multivista",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "A extensão multivista usa frente, laterais e costas para reconstruir a malha. Direção de arte, revisão das costas e imagens finais são compartilhadas com Three.js com referência por caso, modelo e repetição.",
+    "steps": [
+      "Gere a frente com Z-Image Turbo e as laterais e costas com Qwen-Image-Edit 2511 em modo multivista, a partir da frente.",
+      "Mostre as quatro vistas ao modelo do slot. Se ele pedir uma correção nas costas, regenere só essa vista a partir da frontal, uma vez. Verifique os hashes antes de compartilhar as imagens.",
+      "Enquadre as quatro vistas com suas máscaras e reconstrua com Pixal3D e TRELLIS.2. Normalize a altura e os triângulos; só então quantize a textura e aplique o atlas para a auditoria comum."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Faça o hóspede com panamá e mãos na nuca, legível de costas e de frente. As quatro imagens são insumos produzidos no ensaio: a geometria e a pose ainda precisam obedecer ao brief de 1.200 triângulos.",
+      "source": "/benchmarks/parallel-3d?run=overboard-quatro-01"
+    },
+    "example": {
+      "title": "Hóspede de chapéu-panamá · GPT 6.2 ASTRA · costas regeneradas",
+      "details": "O slot pediu novas costas e entregou um GLB preparado de 1.014 triângulos que passou no gate, a 1,60 m de altura. A nota cega ficou em 2/8, igual à vista única nesse par; os braços ficaram abertos em vez de pousar na nuca.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy-mv/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy-mv/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/hospede-panama/gpt-6.2-astra/r1/comfy-mv/prepared/witness.json"
+    },
+    "limits": "24/24 passaram no gate, com média visual de 0,90/8. Nos 22 pares completos com vista única, a diferença ficou em +0,05/8 para a multivista; o ensaio não mostra ganho visual relevante nem isola o efeito das costas."
+  },
+  {
+    "id": "parallel-3d-threejs-ref",
+    "title": "Parallel 3D · Three.js com quatro vistas",
+    "type": "variante",
+    "categories": ["mesh", "scene3d"],
+    "summary": "Recebe as mesmas vistas do braço multivista, mas o agente escreve código para montar as peças. As imagens orientam a autoria; não são reconstruídas em malha nem convertidas em textura.",
+    "steps": [
+      "Reaproveite as quatro vistas do mesmo caso, modelo e repetição, incluindo as costas após revisão. Confira os hashes e anexe as imagens à CLI.",
+      "O agente usa run_threejs_generator para iterar o código. Cada chamada acrescenta ao relatório uma prévia rasterizada em quatro vistas e informa o tempo restante.",
+      "Exporte a versão que satisfaz teto e paleta, aplique pivô e atlas pelo protocolo comum e audite o GLB. Compare com Three.js só com texto pelo mesmo caso, modelo e repetição."
+    ],
+    "brief": {
+      "label": "Resumo do pedido",
+      "text": "Construa a casa de máquinas em corte, com motor, alternador, acoplamento e tubos conectados, sem bloquear a passagem. A paleta e o teto de 1.400 triângulos continuam valendo mesmo que as vistas geradas sugiram outros detalhes.",
+      "source": "/benchmarks/parallel-3d?run=overboard-quatro-01"
+    },
+    "example": {
+      "title": "Casa de máquinas em corte · GPT 6.2 ASTRA · com referência",
+      "details": "Com as mesmas quatro imagens do braço multivista desse slot, o gerador entregou 1.340 triângulos e 1,468 m de altura. Passou no gate após o atlas, mas marcou 5,5/8 no parecer cego, contra 6/8 do par só em texto.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs-ref/prepared/review.png",
+      "asset": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs-ref/prepared/asset.glb",
+      "report": "/benchmarks/files/benchmark/parallel-3d/overboard-quatro-01/casa-de-maquinas-em-corte/gpt-6.2-astra/r1/threejs-ref/prepared/witness.json"
+    },
+    "limits": "22/24 passaram. Nos 19 pares completos, a variante com referência ficou 0,50/8 abaixo da versão só em texto. O contraste envolve anexos, prompt, prévia e relatório; não mede o efeito das vistas isoladamente."
+  }
+]

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "estudo-sdxl-birefnet-triposg",
+    "title": "SDXL → BiRefNet → TripoSG: geometria sem pintura",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "Aprova-se primeiro a imagem que condiciona a reconstrução. A saída desta etapa é um GLB de geometria, não um modelo texturizado ou pronto para animação.",
+    "steps": [
+      "No estudo comparativo, usar SDXL img2img com uma guia de classe e rejeitar candidatas que não atendam ao pedido antes da etapa 3D.",
+      "Registrar os bytes da PNG aprovada e seu SHA-256; usar BiRefNet para separar o objeto do fundo.",
+      "Reconstruir a forma com TripoSG e guardar o GLB bruto separado da eventual versão pintada."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Lanterna portátil antiga de agrimensor: alça arqueada, lente circular e base de ferro integrada, sem pedestal." },
+    "example": {
+      "title": "Lanterna bruta do TripoSG",
+      "details": "O GLB publicado tem 451.072 triângulos, zero imagens de textura e nenhum clip. A vista do Godot mostra a forma, não a aparência dos materiais do pedido.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/captures/comfy-triposg-bruto-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/comfy/prop/raw.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/comfy/prop/report.json"
+    },
+    "limits": "A imagem aceita não revela sozinha o verso nem garante topologia de produção. Reutilize a PNG real: num ensaio anterior, os mesmos prompt, seed e grafo produziram pixels e malhas diferentes."
+  },
+  {
+    "id": "estudo-hunyuan-paint",
+    "title": "Hunyuan3D Paint sobre a malha TripoSG",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "A pintura usa uma forma já reconstruída e acrescenta material PBR. Preserve o GLB bruto e trate a versão pintada como um arquivo novo, com geometria e texturas a medir.",
+    "steps": [
+      "Recarregar a malha TripoSG e a imagem aprovada em vez de gerar de novo a forma ou a referência.",
+      "Executar Hunyuan3D 2.1 Paint e exportar o GLB à parte, preservando o identificador da execução se for necessário retomar a consulta.",
+      "Inspecionar os canais, as dimensões decodificadas dos mapas e a contagem de triângulos da exportação."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "PNG aprovada e GLB bruto da mesma lanterna; o material precisa distinguir latão gasto, lente âmbar e ferro escuro." },
+    "example": {
+      "title": "Lanterna pintada, antes do preparo para engine",
+      "details": "A saída PBR tem 40.000 triângulos e dois PNGs de 1.024 × 1.024 incorporados: cor de base e metálico/rugosidade. O grafo pedia 2.048 × 2.048; vale o que o arquivo contém.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/captures/comfy-prop-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/comfy/prop/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/comfy/prop/report.json"
+    },
+    "limits": "O GLB continua acima do orçamento de 16 mil triângulos da lanterna; não há rig. Verifique a licença dos pesos Hunyuan antes de redistribuir."
+  },
+  {
+    "id": "estudo-trellis-2",
+    "title": "TRELLIS.2: reconstrução alternativa da mesma referência",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "O controle troca o reconstrutor, usando a mesma PNG aprovada da lanterna e a máscara BiRefNet já em cache. Ele compara rotas de reconstrução; não isola o efeito da pintura.",
+    "steps": [
+      "Conferir o SHA-256 da referência e recuperar a máscara usada como condicionamento.",
+      "Reconstruir estrutura esparsa e forma no perfil 512; arquivar a visualização da estrutura como diagnóstico, não como malha final.",
+      "Texturizar, exportar com UV0 e conferir a incidência de arestas por posição exata."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Mesma imagem aprovada da lanterna usada no braço TripoSG, com a máscara BiRefNet recuperada do cache." },
+    "example": {
+      "title": "Lanterna TRELLIS.2 texturizada",
+      "details": "O GLB PBR tem 95.335 triângulos, dois mapas de 1.024 × 1.024, 20.467 arestas de fronteira e 4.039 com mais de duas faces incidentes. A prévia exibe o mapa de cor, não uma renderização do GLB.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/comfy-alt/prop/base-color.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/comfy-alt/prop/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/comfy-alt/prop/report.json"
+    },
+    "limits": "O bruto TripoSG não apresentou essas duas classes de arestas pelo mesmo critério. Os condicionamentos internos e as geometrias são diferentes; o ensaio não estabelece superioridade geral nem uma entrega fechada."
+  },
+  {
+    "id": "estudo-comfy-preparo-engine",
+    "title": "ComfyUI: do GLB pintado à variante de engine",
+    "type": "preparo",
+    "categories": ["mesh"],
+    "summary": "O preparo opera sobre uma cópia exportada do ComfyUI. Escala, pivô, orçamento e materiais importados são conferidos no Godot, sem confundir aprovação técnica com aderência visual.",
+    "steps": [
+      "Reduzir a malha pintada para o orçamento do prop e ajustar a altura, preservando os PNGs PBR.",
+      "Comparar vistas antes e depois e conferir os mapas e o pivô no GLB preparado.",
+      "Importar e instanciar a cópia no Godot headless; manter a avaliação do brief à parte."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Lanterna pintada com teto de 16.000 triângulos, altura de 0,35 m e pivô no centro da base." },
+    "example": {
+      "title": "Lanterna ComfyUI reduzida para 16 mil triângulos",
+      "details": "A variante preservou os PNGs e o pivô e passou na importação Godot. O pé de ferro fundido continuou ausente e o reflexo estava pintado no albedo; a entrega visual ficou parcial.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/comfy-delivery/prop/compare-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/comfy-delivery/prop/prepared.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/comfy-delivery/prop/delivery-report.json"
+    },
+    "limits": "O mesmo orçamento não serve a todo asset: no agrimensor estático, as metas de 16 e 20 mil não passaram pelos critérios. A cópia de 32.997 triângulos preservou os mapas e a silhueta medida, mas manteve 77 arestas abertas e 96 com mais de duas faces incidentes."
+  },
+  {
+    "id": "estudo-comfy-selecao-checkpoint",
+    "title": "ComfyUI: seleção do melhor checkpoint da lanterna",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "O rascunho arquivado concorre com duas revisões que reconstroem e repintam o objeto. A promoção considera a linhagem, os gates técnicos e os pareceres cegos comparáveis.",
+    "steps": [
+      "Arquivar o rascunho e os recibos dos jobs; reconstruir e pintar cada revisão em uma etapa separada.",
+      "Preparar uma cópia de cada candidato, validar seu GLB no Godot e produzir vistas padronizadas para os mesmos dois avaliadores.",
+      "Manter o melhor anterior se a revisão não superar a nota de um candidato elegível; registrar a decisão e publicar o GLB escolhido."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Refinar a lanterna realista sem perder a lente âmbar, a alça arqueada e a base integrada, dentro de 16.000 triângulos e 0,35 m." },
+    "example": {
+      "title": "Segunda revisão selecionada",
+      "details": "Todos os três estágios passaram 13 verificações técnicas. A primeira revisão caiu de 6,0 para 4,0/8, então o rascunho foi mantido. A segunda chegou a 6,5/8 e foi promovida.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/comfy-loop/lanterna-realista/review-2/review.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/comfy-loop/lanterna-realista/selection/best.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/comfy-loop/lanterna-realista/selection/selection.json"
+    },
+    "limits": "As revisões não editaram a malha anterior: cada uma refez geometria e pintura. O caso não estima ganho de novos passes ou de outros briefs; o reflexo ainda foi apontado como pouco distinto."
+  },
+  {
+    "id": "estudo-blender-skills",
+    "title": "Blender Skills: autoria procedural em cena editável",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "Scripts bpy autorais seguiram as orientações do blender-skills. O BlenderMCP stock transportou os comandos para uma sessão isolada do Blender 5.3; as skills não substituíram a autoria dos scripts.",
+    "steps": [
+      "Modelar e organizar a cena com scripts bpy guiados pelas skills, mantendo separado o teste de rig.",
+      "Revisar proporções e superfícies pelas vistas e refinar a geometria para remover faces degeneradas.",
+      "Exportar o GLB estático e validar a instância no Godot sem usar o rig separado como evidência do arquivo estático."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Agrimensor adulto em A-pose, sem base, com jaqueta verde-petróleo, calça cargo cáqui e botas escuras." },
+    "example": {
+      "title": "Agrimensor procedural refinado",
+      "details": "O refinamento removeu as 96 faces degeneradas observadas e entregou uma malha estática com 35.740 triângulos. O modelo importou no Godot; o rosto continua procedural.",
+      "status": "parcial",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/captures/skills-personagem-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/skills/personagem/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/skills/results.json"
+    },
+    "limits": "O estudo sustenta uma base de modelagem editável e uma prova separada de rig, não aprovação como personagem realista final."
+  },
+  {
+    "id": "estudo-codex-blender-scripts",
+    "title": "Codex + Blender: autoria e revisão de scripts bpy",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "Codex CLI escreveu scripts bpy que foram auditados e executados no Blender local. A revisão partiu tanto das três vistas quanto da reprovação do primeiro GLB no orçamento.",
+    "steps": [
+      "Autorizar a execução do script depois da auditoria e exportar a primeira versão com três vistas comparáveis.",
+      "Revisar geometria, desgaste do latão, âmbar da lente e contraste da base a partir das vistas e da contagem medida.",
+      "Exportar novamente e conferir no Godot as superfícies PBR texturizadas e o pivô após rotação e translação."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Lanterna portátil de latão gasto, com lente âmbar legível, alça funcional e base escura integrada; teto de 16.000 triângulos." },
+    "example": {
+      "title": "Lanterna revisada por script",
+      "details": "A primeira versão tinha 19.744 triângulos; a revisada, 14.404. O Godot confirmou sete superfícies PBR texturizadas e a colocação pelo pivô.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/captures/codex-prop-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/codex/prop/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/codex/prop/report.json"
+    },
+    "limits": "Este braço executou scripts localmente; não é a prova pareada por BlenderMCP. Acabamento observado em uma lanterna não mede custo por aprovação nem efeito isolado do modelo."
+  },
+  {
+    "id": "estudo-claude-lummox",
+    "title": "Claude Code + BlenderMCP: ciclo de revisão de Lummox",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "O ensaio executou o ciclo de autoria, inspeção e revisão pelo BlenderMCP real. Vistas sólidas e em arame revelaram problemas que a contagem de triângulos sozinha não encontraria.",
+    "steps": [
+      "Inspecionar a cena, montar o blockout em bpy e renderizar vistas para diagnosticar geometria e leitura.",
+      "Revisar falhas observadas, repetir as vistas e medir o que importa em cada caso: UV e sobreposições no caixote, fechamento e visibilidade da lente na lanterna.",
+      "Exportar só a seleção para GLB e instanciar no Godot, verificando o posicionamento pelo pivô."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Modelar uma lanterna de agrimensor com lente frontal desobstruída, alça arqueada e 0,35 m de altura; o ensaio também incluiu um caixote de até 800 triângulos." },
+    "example": {
+      "title": "Lanterna após as revisões no BlenderMCP",
+      "details": "As revisões fecharam 40 arestas e passaram de zero para cinco de cinco raios frontais atingindo primeiro a lente. A lanterna saiu com 6.196 triângulos. No caixote, duas revisões corrigiram faixas, sobreposições e UV sem exceder 596 triângulos.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/captures/claude-prop-three-quarter.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/article/prop/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/article/results.json"
+    },
+    "limits": "Os raios verificam a obstrução na amostra; não medem propriedades ópticas nem substituem a revisão de materiais. O teste não equivale ao protocolo pareado de 300 s."
+  },
+  {
+    "id": "estudo-blendermcp-stock-pareado",
+    "title": "BlenderMCP stock: Claude e Codex em prova pareada",
+    "type": "geracao",
+    "categories": ["mesh"],
+    "summary": "A matriz emparelhou seis pedidos, com um personagem e um prop em cada estilo: realista, low poly e voxel. Cada CLI trabalhou em duas cenas independentes por brief, na mesma ponte BlenderMCP 2.4.0 e no Blender 5.3.0.",
+    "steps": [
+      "Dar a cada braço o mesmo pedido, acesso apenas a get_scene_info e execute_blender_code, até 14 chamadas e 300 s de autoria.",
+      "Auditar o GLB exato independentemente: altura, orçamento, materiais, geometria, importação no Godot e pivô.",
+      "Comparar as vistas em revisão cega quando ambos exportarem; registrar timeouts e manter o controle de 600 s fora da rodada principal."
+    ],
+    "brief": { "label": "Pedido original", "text": "Exploradora polar 100% voxel de 0,05 m por célula: capuz vermelho, óculos teal, parka marfim, luvas navy, botas cinza-escuras e mochila quadrada mostarda. Cabeça, braços e pernas individualmente legíveis numa A-pose em degraus, sem inclinar cubos. Só superfícies retas alinhadas à grade. Sem rig, base, partículas ou planos 2D.", "source": "/benchmarks/blender-mcp" },
+    "example": {
+      "title": "Exploradora voxel, Codex, primeira repetição",
+      "details": "A amostra pertence à rodada principal. No conjunto, Claude exportou 12/12 e aprovou 5/12; Codex exportou e aprovou 8/12. Todos os 20 GLBs exportados foram instanciados no Godot. Os sete GLBs Claude reprovados falharam apenas no pivô.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/mcp-pairs/exploradora-voxel/codex/r1/review.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/mcp-pairs/exploradora-voxel/codex/r1/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/mcp-pairs/review-summary.json"
+    },
+    "limits": "Não houve par realista completo no prazo de 300 s. No controle separado de 600 s, os dois exportaram a lanterna; Codex passou no Godot e recebeu 7/8, Claude falhou no pivô e recebeu 4/8. Os tempos e os resultados pertencem a esse protocolo."
+  },
+  {
+    "id": "estudo-blendermcp-revisao-realista",
+    "title": "BlenderMCP: revisão realista com checkpoints encadeados",
+    "type": "variante",
+    "categories": ["mesh"],
+    "summary": "O estudo de lanterna e agrimensor separou rascunho e duas revisões. Cada revisão partiu de um checkpoint utilizável e de críticas observáveis das vistas, com os arquivos e o feedback vinculados por SHA-256.",
+    "steps": [
+      "Autorizar até 780 s para o rascunho e até 420 s para cada revisão, com 14 chamadas por fase para ambos os CLIs.",
+      "Entregar ao passe seguinte só o checkpoint anterior e o feedback; não executar dependentes sem checkpoint utilizável.",
+      "Auditar cada exportação no Godot, registrar o pivô corrigido em cópia quando necessário e usar a revisão cega para recomendar um checkpoint sem premiar regressões ou empates."
+    ],
+    "brief": { "label": "Resumo do pedido", "text": "Revisar lanterna realista e agrimensor em A-pose, ambos estáticos, preservando os critérios visuais e os limites técnicos de cada brief." },
+    "example": {
+      "title": "Primeira revisão da lanterna Codex, repetição 1",
+      "details": "Esta versão do prop passou no Godot com 15.646 triângulos e 0,35 m. No conjunto de oito recomendações, dois rascunhos, quatro primeiras revisões e duas segundas revisões foram escolhidos.",
+      "status": "nativo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/mcp-realism/lanterna-realista/codex/r1/review-1/review.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/mcp-realism/lanterna-realista/codex/r1/review-1/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/mcp-realism/review-summary.json"
+    },
+    "limits": "Das 24 fases previstas, 23 rodaram e 21 exportaram. Duas revisões sem GLB são falhas técnicas, não empates. Mais tempo e feedback mudaram juntos; não há isolamento causal de nenhum dos dois."
+  },
+  {
+    "id": "estudo-preparo-pivo",
+    "title": "Pivô: centro da base sem reescrever a malha",
+    "type": "preparo",
+    "categories": ["mesh"],
+    "summary": "O pivot3d mede a caixa envolvente da geometria desenhada, desloca as raízes da cena e grava uma cópia. Normais, UVs e bytes de malha e textura não precisam mudar para corrigir a colocação.",
+    "steps": [
+      "Medir o AABB da cena ativa no espaço glTF e calcular o centro X/Z no ponto mais baixo de Y.",
+      "Aplicar a translação às raízes, mantendo o original e registrando os hashes no laudo.",
+      "Reimportar a cópia no Godot; no ensaio de colocação, conferir a base após translação e giro."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "GLB de prop ou figura cuja âncora é o centro da base; offsets de empunhadura não seguem esse contrato." },
+    "example": {
+      "title": "Pivô do rascunho Claude da lanterna",
+      "details": "O laudo da cópia registra deslocamento do centro da base de 7,45 mm em Z para zero. Em um lote histórico separado, as sete cópias dos casos reprovados só por pivô passaram na reimportação no Godot.",
+      "status": "processo",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/mcp-realism/lanterna-realista/claude/r1/draft/pivot.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/mcp-realism/lanterna-realista/claude/r1/draft/pivot.report.json"
+    },
+    "limits": "A cópia não substitui o original no benchmark nem corrige altura, degenerações ou leitura visual. Um pivô para a mão, articulação ou dobradiça exige outro ponto de referência."
+  },
+  {
+    "id": "estudo-preparo-topologia-triangulos",
+    "title": "Topologia e triângulos: simplificar e reparar em cópias",
+    "type": "preparo",
+    "categories": ["mesh"],
+    "summary": "A redução define o orçamento; o reparo resolve defeitos localizados. Ambos são verificados no GLB exportado, com integridade de UV e material, silhueta e incidência de arestas conforme o perfil do asset.",
+    "steps": [
+      "Fixar teto de triângulos e perfil de superfície antes de decimar; registrar a contagem original e a importada, não só a vista do editor.",
+      "Localizar faces degeneradas e arestas sobre-incidentes; no baú, reparar sem solda global.",
+      "Comparar UVs dos cantos retidos, mapas e máscaras de silhueta, e reimportar o GLB reparado no Godot."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Baú PBR preparado, com teto de 8.000 triângulos e superfície exigida fechada no perfil escolhido." },
+    "example": {
+      "title": "Reparo do baú preparado",
+      "details": "Na cópia preparada a contagem foi de 7.999 para 7.998 triângulos. Texturas, UVs dos cantos retidos e três máscaras de silhueta coincidiram; o GLB passou no perfil fechado e importou no Godot.",
+      "status": "processo",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/repair/bau-preparado/asset.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/repair/bau-preparado/spatial-report.json"
+    },
+    "limits": "Incidência de arestas não demonstra ausência de auto-interseções. Não trate aberturas intencionais como defeito nem infira tamanho em disco, redução de draw calls ou FPS a partir da contagem de faces."
+  },
+  {
+    "id": "estudo-preparo-rig-fk",
+    "title": "Rig e skinning: prova de movimento FK separada",
+    "type": "preparo",
+    "categories": ["animation3d"],
+    "summary": "Um GLB estático que importou não prova deformação. O estudo Blender Skills exportou o rig como artefato separado e mediu um gesto FK no Godot.",
+    "steps": [
+      "Preparar esqueleto, skin e clip de teste sem sobrescrever o GLB estático.",
+      "Conferir ossos, vínculos, pesos e movimento no arquivo que será importado.",
+      "Instanciar o GLB no Godot e medir deslocamento de um ponto do rig durante o gesto."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Agrimensor em A-pose e um gesto FK para demonstrar deformação esquelética, sem exigir rig final de produção." },
+    "example": {
+      "title": "Prova de rig do agrimensor Blender Skills",
+      "details": "A prova tem 22 ossos e um gesto FK de 1,83 s. A mão esquerda se deslocou 0,288 m no Godot. A mídia mostra a pose do rig, não o playback integral.",
+      "status": "processo",
+      "preview": "/benchmarks/files/benchmark/pipelines-3d/skills/personagem/rig-pose.png",
+      "asset": "/benchmarks/files/benchmark/pipelines-3d/skills/personagem/rig-proof.glb",
+      "report": "/benchmarks/files/benchmark/pipelines-3d/skills/personagem/rig-proof.godot.json"
+    },
+    "limits": "Não é o rig do agrimensor ComfyUI: aquele era separado do GLB pintado e acumulou 857 pares de interseção braço–jaqueta na adução de estresse. Um gesto medido não certifica retarget, apoio dos pés ou deformação em outras poses."
+  },
+  {
+    "id": "estudo-preparo-retarget-ik",
+    "title": "Retarget, root motion e IK no Godot",
+    "type": "preparo",
+    "categories": ["animation3d"],
+    "summary": "A prova transfere marcha e corrida de um bípede autorado para o Scout por um mapa de ossos e usa IK no runtime. A pista plana testa deriva e emendas; a irregular acrescenta colisão nas sondagens de apoio.",
+    "steps": [
+      "Mapear os ossos e escalar o deslocamento horizontal de raiz conforme as proporções das pernas.",
+      "Comparar a pose FK, IK no bípede e IK no Scout com os mesmos clips, a 60 Hz, sem aplicar a translação da raiz duas vezes na emenda.",
+      "No terreno irregular, usar colisão para calcular os alvos de apoio e sondar de novo a sola já posicionada para medir penetração."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Dois rigs mapeáveis, clips de marcha e corrida e uma pista Godot com rampa, patamar, degrau e descida para testar apoio." },
+    "example": {
+      "title": "Apoio no terreno irregular em render nativo",
+      "details": "Em 11 ciclos de marcha e sete de corrida, não houve apoio sem colisão detectada nem alvos de apoio limitados pelo alcance nos dois rigs com IK. A deriva do tornozelo entre quadros no mesmo apoio ficou abaixo de 0,002 mm.",
+      "status": "processo",
+      "preview": "/benchmarks/files/locomotion/terrain-verified/captures/terrain-walk-ramp.png",
+      "report": "/benchmarks/files/locomotion/terrain-verified/captures/visual-report.json"
+    },
+    "limits": "O IK é do runtime Godot, não do GLB nem um autorig. As tolerâncias foram medidas nas sondagens do modelo de sola e nos clips testados, não em toda a malha ou em terreno arbitrário."
+  },
+  {
+    "id": "estudo-preparo-godot-consolidacao",
+    "title": "Godot: consolidar superfícies de uma malha animada",
+    "type": "preparo",
+    "categories": ["animation3d"],
+    "summary": "A consolidação do bípede atacou draw calls sem reduzir triângulos. A comparação preservou materiais e testou o skinning e as poses amostradas no arquivo importado.",
+    "steps": [
+      "Agrupar superfícies por material em uma única instância com skin, sem mudar os pesos por junta ou as trilhas dos clips.",
+      "Comparar estrutura e vistas na mesma pose e conferir que todas as instâncias animam.",
+      "Medir original e consolidado com 12 bípedes, mesma câmera e amostragem da marcha após aquecimento."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Bípede com 2.497 triângulos, 14 ossos, três clips e seis materiais distribuídos originalmente por 31 superfícies." },
+    "example": {
+      "title": "Bípede consolidado em marcha",
+      "details": "As 12 instâncias passaram de 372 para 72 draw calls; o tempo mediano de quadro foi de 6,25 para 1,78 ms. Contagem de triângulos, pesos, UVs e chaves foram preservados no comparativo.",
+      "status": "processo",
+      "preview": "/benchmarks/files/benchmark/biped-batched-crowd-verified/captures/biped-batched-contact-sheet.png",
+      "asset": "/benchmarks/files/benchmark/biped-batched-crowd-verified/models/biped-batched.glb",
+      "report": "/benchmarks/files/benchmark/biped-batched-crowd-verified/engine-report.json"
+    },
+    "limits": "A medida é de quadros completos num cenário controlado, não de tempo isolado de GPU; o resultado não se estende automaticamente a outras engines ou misturas de materiais."
+  },
+  {
+    "id": "estudo-preparo-godot-lod",
+    "title": "Godot: LOD importado e medição de multidão",
+    "type": "preparo",
+    "categories": ["mesh", "animation3d"],
+    "summary": "Os perfis de 1 e 4 px usam LOD do importador para reduzir primitivas conforme a distância. Medir uma cena em movimento revela se a redução se traduz em tempo de quadro menor.",
+    "steps": [
+      "Importar o mesmo GLB com LOD e comparar câmeras equivalentes com LOD desligado, a 1 px e a 4 px.",
+      "Verificar contagem, pose e imagens nas distâncias testadas; conferir que voltar à primeira câmera restaura o nível esperado.",
+      "Repetir a medição com 12, 48 e 96 bípedes animados, registrando FPS, primitivas e draw calls separadamente."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Mesmo bípede, câmera e poses de marcha em todos os modos; cada ator tem esqueleto e fase próprios." },
+    "example": {
+      "title": "96 bípedes com limiar de 4 px",
+      "details": "O modo de 4 px reduziu 90,2% das primitivas, manteve 576 draw calls e subiu de 81,7 para 82,8 FPS agregados. A captura é da multidão no Godot; o GLB é o bípede original, sem os LODs do cache de importação.",
+      "status": "processo",
+      "preview": "/benchmarks/files/benchmark/biped-lod-crowd-verified/captures/96-4px.png",
+      "asset": "/benchmarks/files/benchmark/biped-lod-crowd-verified/models/bipede.glb",
+      "report": "/benchmarks/files/benchmark/biped-lod-crowd-verified/crowd-lod-report.json"
+    },
+    "limits": "A 4 px o bípede já perdeu detalhe na primeira posição de câmera do teste de LOD; com 12 atores o FPS também ficou abaixo do controle. Não se justifica ativar o perfil globalmente por desempenho."
+  },
+  {
+    "id": "estudo-preparo-godot-texturas",
+    "title": "Godot: orçamento de texturas e compressão BC1",
+    "type": "preparo",
+    "categories": ["mesh"],
+    "summary": "Redimensionar imagens do GLB e comprimir o cache de importação são operações distintas. O baú PBR permitiu comparar as duas sem mudar sua geometria.",
+    "steps": [
+      "Comparar as variantes do baú a 1.024, 512 e 256 px, medindo tamanho do GLB, carregamento e contador de texturas.",
+      "No baú de 512 px, alternar lossless e compressão BC1 no importador, mantendo o GLB mestre e conferindo mapas PBR e mipmaps.",
+      "Comparar as capturas na área visível do prop antes de decidir entre economia e detalhe."
+    ],
+    "brief": { "label": "Critério de entrada", "text": "Baú PBR de 7.999 triângulos com cor de base e metálico/rugosidade, avaliados sob a mesma luz e geometria." },
+    "example": {
+      "title": "Baú de 512 px com compressão de texturas para GPU",
+      "details": "O BC1 reduziu o acréscimo no contador de texturas do Godot de 2,00 para 0,33 MiB; o GLB mestre não mudou e as duas texturas mantiveram dez níveis mip. A captura BC1 teve PSNR de 28,83 dB na região visível.",
+      "status": "processo",
+      "preview": "/benchmarks/files/benchmark/lod-textures-verified/evidence/textures/vram.png",
+      "asset": "/benchmarks/files/benchmark/lod-textures-verified/project/assets/bau/bau.glb",
+      "report": "/benchmarks/files/benchmark/lod-textures-verified/evidence/textures/comparison.json"
+    },
+    "limits": "BC1 tem perdas e o GLB não contém o cache BC1. Não houve ensaio mobile nem ganho mensurável de tempo de quadro para um único baú no cenário de redimensionamento."
+  }
+]

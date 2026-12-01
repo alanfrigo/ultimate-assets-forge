@@ -1,0 +1,43 @@
+{
+  "stages": [
+    {
+      "id": "sprite",
+      "workflow": {
+        "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" } },
+        "2": {
+          "class_type": "StringConcatenate", "inputs": {
+            "string_a": "Ícone de um único farol espacial mecânico verde-petróleo e âmbar",
+            "string_b": "one centered pixel art game icon, in three-quarter view, fully visible, isolated on a uniform white background, no ground shadow, crisp and simple silhouette",
+            "delimiter": ", "
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncodeSDXL", "inputs": {
+            "clip": ["1", 1], "width": 1024, "height": 1024, "crop_w": 0, "crop_h": 0,
+            "target_width": 1024, "target_height": 1024, "text_g": ["2", 0], "text_l": ["2", 0]
+          }
+        },
+        "4": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "multiple objects, repeated icons, collage, scene, pedestal, cropped edges, text, watermark" } },
+        "5": { "class_type": "EmptyLatentImage", "inputs": { "width": 1024, "height": 1024, "batch_size": 1 } },
+        "6": {
+          "class_type": "KSampler", "inputs": {
+            "model": ["1", 0], "seed": 42, "steps": 30, "cfg": 7, "sampler_name": "dpmpp_2m", "scheduler": "karras",
+            "denoise": 1, "positive": ["3", 0], "negative": ["4", 0], "latent_image": ["5", 0]
+          }
+        },
+        "7": { "class_type": "VAEDecode", "inputs": { "samples": ["6", 0], "vae": ["1", 2] } },
+        "8": { "class_type": "LoadBackgroundRemovalModel", "inputs": { "bg_removal_name": "birefnet.safetensors" } },
+        "9": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["8", 0], "image": ["7", 0] } },
+        "10": { "class_type": "InvertMask", "inputs": { "mask": ["9", 0] } },
+        "11": { "class_type": "JoinImageWithAlpha", "inputs": { "image": ["7", 0], "alpha": ["10", 0] } },
+        "12": { "class_type": "ImageScale", "inputs": { "image": ["11", 0], "upscale_method": "nearest-exact", "width": 64, "height": 64, "crop": "disabled" } },
+        "13": { "class_type": "SaveImage", "inputs": { "images": ["12", 0], "filename_prefix": "forge/benchmark-sprite" } }
+      },
+      "bindings": [
+        { "node": "2", "input": "string_a", "from": "prompt" },
+        { "node": "6", "input": "seed", "from": "seed" }
+      ],
+      "outputs": [{ "node": "13", "key": "images", "label": "sprite", "kind": "image", "extension": "png" }]
+    }
+  ]
+}

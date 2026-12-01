@@ -1,0 +1,26 @@
+{
+  "profiles": {
+    "static-prop": {
+      "importedTriangles": 12000,
+      "medianDrawCalls": 4
+    },
+    "skinned-character": {
+      "importedTriangles": 2500,
+      "medianDrawCalls": 40
+    }
+  },
+  "assets": {
+    "chest-8k": {
+      "profile": "static-prop",
+      "caps": { "importedTriangles": 8000, "glbBytes": 700000 }
+    },
+    "painted-12k": {
+      "profile": "static-prop",
+      "caps": { "glbBytes": 4000000, "maxTextureEdge": 1024 }
+    },
+    "biped-skinned": {
+      "profile": "skinned-character",
+      "caps": { "glbBytes": 150000 }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-PXtZZkJMMyc18o/DN1ZEFOJ2qEGq95IQbVaJFMOXOb0='; img-src 'self' blob:; media-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'self'">
+  <title>Benchmarks e comparações · Ultimate Assets Forge</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/benchmarks.css">
+  <script type="module" src="/benchmarks.js"></script>
+</head>
+<body class="benchmarks-page">
+  <a class="benchmark-skip" href="#benchmark-main">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap benchmark-top">
+      <strong>Ultimate Assets Forge</strong>
+      <nav class="benchmark-top-nav" aria-label="Navegação principal">
+        <a href="/">Estúdio local</a>
+        <a href="/benchmarks" id="benchmark-nav-main" aria-current="page">Benchmarks</a>
+        <a href="/benchmarks/pipelines-3d" id="benchmark-nav-pipelines">Pipelines 3D</a>
+        <a href="/benchmarks/blender-mcp" id="benchmark-nav-blender-mcp">BlenderMCP</a>
+        <a href="/benchmarks/realismo-3d" id="benchmark-nav-realismo">Realismo 3D</a>
+        <a href="/benchmarks/prompt-workflow" id="benchmark-nav-prompt-workflow">Prompts e fluxos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap benchmark-main" id="benchmark-main" tabindex="-1">
+    <div class="panel benchmark-intro">
+      <p class="benchmark-eyebrow">Execuções e evidências</p>
+      <h1 id="benchmark-page-title">Benchmarks e comparações</h1>
+      <p class="benchmark-intro-copy" id="benchmark-page-copy">Consulte as medições do Forge, compare os resultados e abra as capturas e os arquivos originais.</p>
+      <section id="benchmark-comparison" class="benchmark-comparison" aria-labelledby="benchmark-comparison-title" hidden>
+        <h2 id="benchmark-comparison-title">Modelos lado a lado</h2>
+      </section>
+      <a href="#benchmark-methodology">Como ler os resultados</a>
+    </div>
+
+    <section class="panel benchmark-controls" aria-labelledby="benchmark-controls-title">
+      <h2 id="benchmark-controls-title">Explorar resultados</h2>
+      <form id="benchmark-filters" class="benchmark-filters" role="search" aria-labelledby="benchmark-controls-title" hidden>
+        <label for="benchmark-search">Buscar nos relatórios
+          <input id="benchmark-search" name="busca" type="search" placeholder="Ex.: Godot, tempo de importação ou 512" aria-describedby="benchmark-search-hint" disabled>
+        </label>
+        <label for="benchmark-category">Categoria
+          <select id="benchmark-category" name="categoria" disabled>
+            <option value="">Todas as categorias</option>
+          </select>
+        </label>
+        <button type="button" id="benchmark-reset" disabled>Limpar filtros</button>
+        <p class="hint benchmark-search-hint" id="benchmark-search-hint">A busca inclui títulos, categorias e valores das tabelas. Cada relatório é exibido inteiro para manter o contexto da comparação.</p>
+      </form>
+      <div class="benchmark-feedback">
+        <p id="benchmark-status" role="status" aria-atomic="true" tabindex="-1"></p>
+        <button type="button" id="benchmark-retry" hidden>Tentar novamente</button>
+      </div>
+      <noscript><p class="hint">Ative o JavaScript para consultar as medições publicadas pelo Forge.</p></noscript>
+      <nav class="benchmark-jump" id="benchmark-jump" aria-labelledby="benchmark-jump-title" hidden>
+        <p id="benchmark-jump-title">Ir para a categoria</p>
+        <ul id="benchmark-jump-list"></ul>
+      </nav>
+    </section>
+
+    <div id="benchmark-sections" class="benchmark-sections" aria-busy="true"></div>
+
+    <section class="panel benchmark-methodology" id="benchmark-methodology" aria-labelledby="benchmark-methodology-title">
+      <h2 id="benchmark-methodology-title">Como ler os resultados</h2>
+      <ul>
+        <li>As tabelas mostram os valores registrados nas execuções; um travessão indica que o valor não foi informado, não que seja zero.</li>
+        <li>Antes e depois devem ser lidos com as unidades, condições e notas do relatório. Resultados de ambientes ou entradas diferentes não são diretamente comparáveis.</li>
+        <li>As capturas mostram as imagens originais, não uma diferença calculada. Use os links de evidência para conferir os arquivos de origem.</li>
+        <li id="benchmark-methodology-preview">O preview interativo abre o GLB original. A aparência do renderizador web não comprova que um nível de LOD ou formato de textura foi selecionado no Godot.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

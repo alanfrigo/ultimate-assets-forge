@@ -1,0 +1,31 @@
+{
+  "comfy:sprite": [
+    {
+      "component": "SDXL Base 1.0",
+      "license": "CreativeML Open RAIL++-M (upstream; revisão dos pesos locais não confirmada)",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md"
+    },
+    {
+      "component": "BiRefNet",
+      "license": "MIT (declaração upstream; variante, pesos convertidos e revisão local não confirmados)",
+      "source": "https://huggingface.co/ZhengPeng7/BiRefNet/discussions/23"
+    }
+  ],
+  "comfy:mesh": [
+    {
+      "component": "SDXL Base 1.0",
+      "license": "CreativeML Open RAIL++-M (upstream; revisão dos pesos locais não confirmada)",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md"
+    },
+    {
+      "component": "BiRefNet",
+      "license": "MIT (declaração upstream; variante, pesos convertidos e revisão local não confirmados)",
+      "source": "https://huggingface.co/ZhengPeng7/BiRefNet/discussions/23"
+    },
+    {
+      "component": "TripoSG",
+      "license": "MIT (card upstream; revisão local não confirmada)",
+      "source": "https://huggingface.co/VAST-AI/TripoSG"
+    }
+  ]
+}

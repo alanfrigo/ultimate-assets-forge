@@ -1,0 +1,29 @@
+{
+  "name": "ultimate-assets-forge",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "forge": "node src/cli.mjs",
+    "mcp": "node src/mcp.mjs",
+    "demo": "node src/cli.mjs demo",
+    "test": "node --test test/*.test.mjs",
+    "test:godot": "node tools/verify-godot.mjs",
+    "preview:locomotion": "node tools/preview-locomotion.mjs",
+    "preview:2d": "node tools/playable-2d.mjs",
+    "preview:controller3d": "node tools/controller3d.mjs",
+    "staged:3d": "node tools/staged-3d.mjs",
+    "bench:forge": "node tools/benchmark-forge.mjs",
+    "bench:engine": "node tools/measure-engine.mjs",
+    "prepare:godot": "node tools/prepare-godot.mjs",
+    "bench:crowd-lod": "node tools/benchmark-crowd-lod.mjs",
+    "bench:quality": "node tools/benchmark-quality.mjs",
+    "bench:3d-pipelines": "node tools/benchmark-3d-pipelines.mjs",
+    "bench:comfy": "node tools/measure-comfy.mjs"
+  },
+  "dependencies": {
+    "@google/model-viewer": "4.4.0",
+    "sharp": "0.35.6"
+  }
+}

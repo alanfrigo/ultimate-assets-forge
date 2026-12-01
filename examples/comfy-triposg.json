@@ -1,0 +1,77 @@
+{
+  "stages": [
+    {
+      "id": "ref",
+      "workflow": {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" }
+        },
+        "2": {
+          "class_type": "StringConcatenate",
+          "inputs": {
+            "string_a": "A small wooden treasure chest with iron bands",
+            "string_b": "one single subject, fully visible, centered three-quarter view, chibi low-poly 3D asset, flat shading, large facets, isolated on a pure white background, no ground shadow",
+            "delimiter": ", "
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncodeSDXL",
+          "inputs": {
+            "clip": ["1", 1], "width": 1024, "height": 1024, "crop_w": 0, "crop_h": 0,
+            "target_width": 1024, "target_height": 1024, "text_g": ["2", 0], "text_l": ["2", 0]
+          }
+        },
+        "4": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": ["1", 1],
+            "text": "multiple subjects, multiple views, cropped subject, scenery, floor, base plate, drop shadow, outline, sticker, text, watermark"
+          }
+        },
+        "5": {
+          "class_type": "EmptyLatentImage",
+          "inputs": { "width": 1024, "height": 1024, "batch_size": 1 }
+        },
+        "6": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": ["1", 0], "seed": 42, "steps": 30, "cfg": 7,
+            "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 1,
+            "positive": ["3", 0], "negative": ["4", 0], "latent_image": ["5", 0]
+          }
+        },
+        "7": { "class_type": "VAEDecode", "inputs": { "samples": ["6", 0], "vae": ["1", 2] } },
+        "8": { "class_type": "SaveImage", "inputs": { "images": ["7", 0], "filename_prefix": "forge/ref" } }
+      },
+      "bindings": [
+        { "node": "2", "input": "string_a", "from": "prompt" },
+        { "node": "6", "input": "seed", "from": "seed" }
+      ],
+      "outputs": [{ "node": "8", "key": "images", "label": "ref", "kind": "image", "extension": "png" }]
+    },
+    {
+      "id": "mesh",
+      "workflow": {
+        "1": { "class_type": "LoadImage", "inputs": { "image": "ref.png" } },
+        "2": { "class_type": "LoadBackgroundRemovalModel", "inputs": { "bg_removal_name": "birefnet.safetensors" } },
+        "3": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["1", 0] } },
+        "4": { "class_type": "TripoSGLoaderROCm", "inputs": { "precision": "fp16" } },
+        "5": {
+          "class_type": "TripoSGImageToMeshROCm",
+          "inputs": {
+            "model": ["4", 0], "image": ["1", 0], "mask": ["3", 0],
+            "steps": 25, "guidance": 7, "seed": 42, "octree_depth": 8,
+            "attention": "pytorch", "keep_loaded": false
+          }
+        },
+        "6": { "class_type": "SaveGLB", "inputs": { "mesh": ["5", 0], "filename_prefix": "forge/mesh" } }
+      },
+      "bindings": [
+        { "node": "1", "input": "image", "from": "image", "stage": "ref", "label": "ref" },
+        { "node": "5", "input": "seed", "from": "seed" }
+      ],
+      "outputs": [{ "node": "6", "key": "3d", "label": "mesh", "kind": "mesh", "extension": "glb" }]
+    }
+  ]
+}

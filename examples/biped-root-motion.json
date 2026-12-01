@@ -1,0 +1,4 @@
+{
+  "walk-loop": { "joint": "root", "displacement": [0, 0, 0.60] },
+  "run-loop": { "joint": "root", "displacement": [0, 0, 0.92] }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "caseIds": ["lanterna-realista", "agrimensor-realista"],
+  "providers": ["claude", "codex"],
+  "repeats": [1, 2],
+  "phases": [
+    { "id": "draft", "title": "Rascunho", "authorSeconds": 780 },
+    { "id": "review-1", "title": "1ª revisão", "authorSeconds": 420 },
+    { "id": "review-2", "title": "2ª revisão", "authorSeconds": 420 }
+  ]
+}

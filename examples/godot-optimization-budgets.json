@@ -1,0 +1,10 @@
+{
+  "assets": {
+    "biped-batched": {
+      "caps": { "importedTriangles": 2500, "medianDrawCalls": 6 }
+    },
+    "bau-pbr-512": {
+      "caps": { "importedTriangles": 8000, "medianDrawCalls": 1, "maxTextureEdge": 512 }
+    }
+  }
+}

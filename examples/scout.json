@@ -1,0 +1,51 @@
+{
+  "brief": { "name": "scout", "kind": "mesh", "seed": 73 },
+  "provider": "recipe",
+  "recipe": {
+    "root": "trail-scout",
+    "materials": [
+      { "name": "lagoon-enamel", "baseColor": [0.021, 0.48, 0.49, 1], "metallic": 0.27, "roughness": 0.32 },
+      { "name": "ice-ceramic", "baseColor": [0.61, 0.72, 0.89, 1], "metallic": 0.12, "roughness": 0.37 },
+      { "name": "ink-rubber", "baseColor": [0.027, 0.032, 0.085, 1], "metallic": 0.10, "roughness": 0.62 },
+      { "name": "ink-glass", "baseColor": [0.017, 0.03, 0.079, 1], "metallic": 0.32, "roughness": 0.20 },
+      { "name": "amber-optic", "baseColor": [0.99, 0.47, 0.05, 1], "metallic": 0, "roughness": 0.26, "emissive": [0.9, 0.25, 0.017] },
+      { "name": "copper-trim", "baseColor": [0.81, 0.23, 0.09, 1], "metallic": 0.34, "roughness": 0.38 }
+    ],
+    "nodes": [
+      { "name": "pelvis-shell", "translation": [0, 1.078, 0], "primitive": { "type": "sphere", "size": [0.394, 0.245, 0.275], "material": "ink-rubber" } },
+      { "name": "belt-buckle", "parent": "pelvis-shell", "translation": [0, 0.006, 0.131], "primitive": { "type": "box", "size": [0.145, 0.055, 0.047], "material": "copper-trim" } },
+      { "name": "chest-shell", "translation": [0, 1.35, 0.013], "primitive": { "type": "sphere", "size": [0.54, 0.445, 0.335], "material": "lagoon-enamel" } },
+      { "name": "scanner-panel", "parent": "chest-shell", "translation": [0, 0.004, 0.14], "primitive": { "type": "sphere", "size": [0.31, 0.288, 0.124], "material": "ice-ceramic" } },
+      { "name": "status-panel", "parent": "scanner-panel", "translation": [0, 0.043, 0.056], "primitive": { "type": "box", "size": [0.142, 0.065, 0.028], "material": "ink-glass" } },
+      { "name": "status-slit", "parent": "status-panel", "translation": [0, 0, 0.015], "primitive": { "type": "box", "size": [0.099, 0.019, 0.007], "material": "amber-optic" } },
+      { "name": "neck-gimbal", "translation": [0, 1.54, 0.018], "primitive": { "type": "cylinder", "size": [0.171, 0.148, 0.171], "material": "ink-rubber" } },
+      { "name": "camera-shell", "translation": [0, 1.696, 0.052], "primitive": { "type": "sphere", "size": [0.482, 0.301, 0.326], "material": "ice-ceramic" } },
+      { "name": "camera-mask", "parent": "camera-shell", "translation": [0, 0, 0.139], "primitive": { "type": "sphere", "size": [0.387, 0.188, 0.105], "material": "ink-glass" } },
+      { "name": "lens-rim", "parent": "camera-mask", "translation": [0, 0, 0.047], "rotation": [90, 0, 0], "primitive": { "type": "cylinder", "size": [0.143, 0.035, 0.143], "material": "copper-trim" } },
+      { "name": "lens", "parent": "camera-mask", "translation": [0, 0, 0.068], "primitive": { "type": "sphere", "size": [0.101, 0.101, 0.033], "material": "amber-optic" } },
+      { "name": "receiver", "parent": "camera-shell", "translation": [0.12, 0.124, -0.061], "rotation": [-18, 0, -12], "primitive": { "type": "box", "size": [0.088, 0.124, 0.052], "material": "lagoon-enamel" } },
+
+      { "name": "shoulder-l", "translation": [0.3, 1.43, 0.015], "primitive": { "type": "sphere", "size": [0.176, 0.191, 0.182], "material": "ink-rubber" } },
+      { "name": "sleeve-l", "translation": [0.355, 1.3025, 0.032], "rotation": [-7, 0, 23.3], "primitive": { "type": "cylinder", "size": [0.126, 0.264, 0.133], "material": "lagoon-enamel" } },
+      { "name": "elbow-l", "translation": [0.41, 1.175, 0.048], "primitive": { "type": "sphere", "size": [0.132, 0.138, 0.134], "material": "ink-rubber" } },
+      { "name": "bracer-l", "translation": [0.427, 1.048, 0.067], "rotation": [-8.5, 0, 7.5], "primitive": { "type": "sphere", "size": [0.159, 0.284, 0.164], "material": "ice-ceramic" } },
+      { "name": "gripper-l", "translation": [0.445, 0.92, 0.088], "primitive": { "type": "box", "size": [0.099, 0.13, 0.117], "material": "ink-rubber" } },
+      { "name": "shoulder-r", "translation": [-0.3, 1.43, 0.015], "primitive": { "type": "sphere", "size": [0.176, 0.191, 0.182], "material": "ink-rubber" } },
+      { "name": "sleeve-r", "translation": [-0.355, 1.3025, 0.032], "rotation": [-7, 0, -23.3], "primitive": { "type": "cylinder", "size": [0.126, 0.264, 0.133], "material": "lagoon-enamel" } },
+      { "name": "elbow-r", "translation": [-0.41, 1.175, 0.048], "primitive": { "type": "sphere", "size": [0.132, 0.138, 0.134], "material": "ink-rubber" } },
+      { "name": "bracer-r", "translation": [-0.427, 1.048, 0.067], "rotation": [-8.5, 0, -7.5], "primitive": { "type": "sphere", "size": [0.159, 0.284, 0.164], "material": "ice-ceramic" } },
+      { "name": "gripper-r", "translation": [-0.445, 0.92, 0.088], "primitive": { "type": "box", "size": [0.099, 0.13, 0.117], "material": "ink-rubber" } },
+
+      { "name": "thigh-fairing-l", "translation": [0.1665, 0.805, 0.016], "rotation": [-7.7, 0, 2.4], "primitive": { "type": "sphere", "size": [0.169, 0.508, 0.18], "material": "lagoon-enamel" } },
+      { "name": "knee-hinge-l", "translation": [0.176, 0.575, 0.047], "rotation": [0, 0, 90], "primitive": { "type": "cylinder", "size": [0.167, 0.158, 0.167], "material": "ink-rubber" } },
+      { "name": "shin-fairing-l", "translation": [0.1805, 0.3525, 0.0155], "rotation": [8, 0, 1.2], "primitive": { "type": "sphere", "size": [0.155, 0.543, 0.163], "material": "ice-ceramic" } },
+      { "name": "boot-l", "translation": [0.185, 0.065, 0.049], "primitive": { "type": "box", "size": [0.182, 0.13, 0.289], "material": "ink-rubber" } },
+      { "name": "toe-l", "parent": "boot-l", "translation": [0, 0.029, 0.113], "primitive": { "type": "box", "size": [0.151, 0.065, 0.081], "material": "copper-trim" } },
+      { "name": "thigh-fairing-r", "translation": [-0.1665, 0.805, 0.016], "rotation": [-7.7, 0, -2.4], "primitive": { "type": "sphere", "size": [0.169, 0.508, 0.18], "material": "lagoon-enamel" } },
+      { "name": "knee-hinge-r", "translation": [-0.176, 0.575, 0.047], "rotation": [0, 0, -90], "primitive": { "type": "cylinder", "size": [0.167, 0.158, 0.167], "material": "ink-rubber" } },
+      { "name": "shin-fairing-r", "translation": [-0.1805, 0.3525, 0.0155], "rotation": [8, 0, -1.2], "primitive": { "type": "sphere", "size": [0.155, 0.543, 0.163], "material": "ice-ceramic" } },
+      { "name": "boot-r", "translation": [-0.185, 0.065, 0.049], "primitive": { "type": "box", "size": [0.182, 0.13, 0.289], "material": "ink-rubber" } },
+      { "name": "toe-r", "parent": "boot-r", "translation": [0, 0.029, 0.113], "primitive": { "type": "box", "size": [0.151, 0.065, 0.081], "material": "copper-trim" } }
+    ]
+  }
+}

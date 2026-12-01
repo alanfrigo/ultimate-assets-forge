@@ -1,0 +1,100 @@
+{
+  "seed": 2718,
+  "spawn": [5, 8],
+  "exit": [30, 8],
+  "relays": [
+    { "id": "A", "cell": [10, 8] },
+    { "id": "B", "cell": [23, 4] },
+    { "id": "C", "cell": [22, 12] }
+  ],
+  "room": [
+    "################################",
+    "#..............................#",
+    "#.....cc...............cc......#",
+    "#.....cc...............cc......#",
+    "#..............^^^^............#",
+    "#..............^^^^............#",
+    "#..........~~..................#",
+    "#..........~~.......c..........#",
+    "#..............................#",
+    "#...................c..........#",
+    "#..........~~.......c..........#",
+    "#..........~~..................#",
+    "#..............................#",
+    "#..cc.....................cc...#",
+    "#..............................#",
+    "################################"
+  ],
+  "tiles": {
+    "tileWidth": 16,
+    "tileHeight": 16,
+    "columns": 3,
+    "palette": [
+      { "symbol": ".", "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#112139" },
+        { "type": "rect", "x": 0, "y": 15, "width": 16, "height": 1, "fill": "#162A43" },
+        { "type": "rect", "x": 15, "y": 0, "width": 1, "height": 15, "fill": "#162A43" }
+      ] },
+      { "symbol": ":", "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#14263E" },
+        { "type": "rect", "x": 0, "y": 15, "width": 16, "height": 1, "fill": "#1C324C" },
+        { "type": "rect", "x": 15, "y": 0, "width": 1, "height": 15, "fill": "#1C324C" },
+        { "type": "rect", "x": 2, "y": 2, "width": 2, "height": 2, "fill": "#254760" }
+      ] },
+      { "symbol": "#", "collision": [[-8, -8], [8, -8], [8, 8], [-8, 8]], "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#172741" },
+        { "type": "rect", "x": 1, "y": 1, "width": 14, "height": 13, "fill": "#2D4C66" },
+        { "type": "rect", "x": 2, "y": 2, "width": 12, "height": 6, "fill": "#375E76" },
+        { "type": "rect", "x": 4, "y": 5, "width": 8, "height": 1, "fill": "#5997A5" },
+        { "type": "rect", "x": 2, "y": 12, "width": 12, "height": 2, "fill": "#20384F" }
+      ] },
+      { "symbol": "c", "collision": [[-7, -7], [7, -7], [7, 7], [-7, 7]], "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#112139" },
+        { "type": "rect", "x": 1, "y": 2, "width": 14, "height": 13, "fill": "#422E3B" },
+        { "type": "rect", "x": 2, "y": 1, "width": 12, "height": 11, "fill": "#BD7856" },
+        { "type": "rect", "x": 3, "y": 2, "width": 3, "height": 9, "fill": "#754B45" },
+        { "type": "rect", "x": 10, "y": 2, "width": 3, "height": 9, "fill": "#754B45" },
+        { "type": "rect", "x": 7, "y": 4, "width": 2, "height": 2, "fill": "#FFCF80" }
+      ] },
+      { "symbol": "~", "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#15374B" },
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 2, "fill": "#1D5965" },
+        { "type": "rect", "x": 0, "y": 14, "width": 16, "height": 2, "fill": "#1D5965" },
+        { "type": "rect", "x": 3, "y": 6, "width": 10, "height": 4, "fill": "#11273A" },
+        { "type": "rect", "x": 5, "y": 7, "width": 6, "height": 1, "fill": "#388F8B" }
+      ] },
+      { "symbol": "^", "collision": [[-8, -8], [8, -8], [8, 8], [-8, 8]], "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 16, "height": 16, "fill": "#203547" },
+        { "type": "rect", "x": 1, "y": 1, "width": 14, "height": 14, "fill": "#295364" },
+        { "type": "rect", "x": 3, "y": 3, "width": 10, "height": 10, "fill": "#377C81" },
+        { "type": "polygon", "points": [{ "x": 3, "y": 11 }, { "x": 10, "y": 3 }, { "x": 12, "y": 3 }, { "x": 4, "y": 13 }], "fill": "#66A19E" },
+        { "type": "rect", "x": 12, "y": 12, "width": 2, "height": 2, "fill": "#142E43" }
+      ] }
+    ]
+  },
+  "clips": {
+    "idle": {
+      "durations": [240, 130, 200, 110],
+      "tracks": [
+        { "layer": "robo", "keys": [{ "frame": 0, "ease": "ease-in-out" }, { "frame": 2, "y": -3, "rotation": -3 }, { "frame": 3, "y": -1 }] },
+        { "layer": "propulsao", "keys": [{ "frame": 0, "scaleY": 0.65 }, { "frame": 1, "scaleY": 1.1 }, { "frame": 2, "y": -3, "scaleY": 0.8 }, { "frame": 3, "scaleY": 0.75 }] }
+      ]
+    },
+    "walk": {
+      "durations": [65, 115, 80, 90, 50, 75],
+      "tracks": [
+        { "layer": "robo", "keys": [{ "frame": 0, "x": 1, "rotation": 6 }, { "frame": 2, "x": 3, "y": -4, "rotation": 13 }, { "frame": 4, "x": 0, "y": -2, "rotation": 7 }, { "frame": 5, "x": 1, "rotation": 6 }] },
+        { "layer": "propulsao", "keys": [{ "frame": 0, "rotation": 20 }, { "frame": 1, "scaleY": 1.3, "rotation": 26 }, { "frame": 3, "y": -4, "scaleY": 0.6, "rotation": 31 }, { "frame": 5, "rotation": 20 }] },
+        { "layer": "sombra", "keys": [{ "frame": 0 }, { "frame": 2, "scaleX": 0.72, "opacity": 0.62 }, { "frame": 5 }] }
+      ]
+    },
+    "attack": {
+      "durations": [110, 85, 70, 100, 135],
+      "events": [{ "frame": 2, "name": "impacto" }],
+      "tracks": [
+        { "layer": "robo", "keys": [{ "frame": 0 }, { "frame": 1, "x": -3, "y": 2, "rotation": -11 }, { "frame": 2, "x": 7, "y": -2, "rotation": 16 }, { "frame": 3, "x": 4, "y": -1, "rotation": 6 }, { "frame": 4 }] },
+        { "layer": "propulsao", "keys": [{ "frame": 0, "scaleY": 0.8 }, { "frame": 1, "scaleY": 0.5 }, { "frame": 2, "x": 4, "scaleY": 1.4, "rotation": 21 }, { "frame": 4, "scaleY": 0.8 }] }
+      ]
+    }
+  }
+}

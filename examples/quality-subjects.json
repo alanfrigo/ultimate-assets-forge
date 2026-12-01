@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "id": "personagem2d-mensageiro-corrida",
+      "kind": "animation2d",
+      "style": "Pixel art",
+      "role": "character",
+      "archetype": "mensageiro-humanoide",
+      "label": "Mensageiro do deserto: corrida de perfil em 40 px",
+      "options": { "requireAlpha": true, "requireVisibleFrames": true, "loop": true, "maxLoopDifference": 0.07 },
+      "recipe": {
+        "width": 40, "height": 40, "columns": 4, "durations": [75, 65, 70, 75, 75, 65, 70, 75],
+        "pivot": { "x": 20, "y": 35 },
+        "layers": [
+          { "id": "sombra", "pivot": { "x": 20, "y": 36 }, "shapes": [
+            { "type": "ellipse", "x": 10, "y": 34, "width": 20, "height": 4, "fill": "#29283E58" }
+          ] },
+          { "id": "perna-distante", "pivot": { "x": 19, "y": 24 }, "shapes": [
+            { "type": "rect", "x": 16, "y": 23, "width": 5, "height": 9, "fill": "#242740" },
+            { "type": "rect", "x": 17, "y": 31, "width": 7, "height": 4, "fill": "#242740" },
+            { "type": "rect", "x": 18, "y": 25, "width": 2, "height": 6, "fill": "#525470" }
+          ] },
+          { "id": "braco-distante", "pivot": { "x": 23, "y": 17 }, "shapes": [
+            { "type": "rect", "x": 21, "y": 16, "width": 5, "height": 8, "fill": "#242740" },
+            { "type": "rect", "x": 24, "y": 21, "width": 4, "height": 4, "fill": "#242740" },
+            { "type": "rect", "x": 25, "y": 22, "width": 2, "height": 2, "fill": "#AD6351" }
+          ] },
+          { "id": "lenco", "pivot": { "x": 19, "y": 14 }, "shapes": [
+            { "type": "rect", "x": 10, "y": 12, "width": 11, "height": 5, "fill": "#332239" },
+            { "type": "rect", "x": 4, "y": 15, "width": 8, "height": 4, "fill": "#332239" },
+            { "type": "rect", "x": 11, "y": 13, "width": 9, "height": 3, "fill": "#ED7645" },
+            { "type": "rect", "x": 5, "y": 16, "width": 7, "height": 2, "fill": "#C9523D" },
+            { "type": "rect", "x": 13, "y": 13, "width": 5, "height": 1, "fill": "#FFC16D" }
+          ] },
+          { "id": "perna-proxima", "pivot": { "x": 21, "y": 24 }, "shapes": [
+            { "type": "rect", "x": 18, "y": 23, "width": 6, "height": 10, "fill": "#242740" },
+            { "type": "rect", "x": 19, "y": 31, "width": 7, "height": 4, "fill": "#242740" },
+            { "type": "rect", "x": 19, "y": 25, "width": 4, "height": 5, "fill": "#687287" },
+            { "type": "rect", "x": 20, "y": 32, "width": 5, "height": 2, "fill": "#A46B51" },
+            { "type": "rect", "x": 20, "y": 34, "width": 6, "height": 1, "fill": "#45354A" }
+          ] },
+          { "id": "corpo", "shapes": [
+            { "type": "rect", "x": 13, "y": 16, "width": 7, "height": 10, "fill": "#242740" },
+            { "type": "rect", "x": 14, "y": 17, "width": 4, "height": 7, "fill": "#A46B51" },
+            { "type": "rect", "x": 17, "y": 15, "width": 9, "height": 11, "fill": "#242740" },
+            { "type": "rect", "x": 18, "y": 16, "width": 7, "height": 9, "fill": "#487A68" },
+            { "type": "rect", "x": 19, "y": 17, "width": 5, "height": 5, "fill": "#6AA781" },
+            { "type": "rect", "x": 18, "y": 23, "width": 7, "height": 2, "fill": "#3B3849" },
+            { "type": "rect", "x": 22, "y": 23, "width": 2, "height": 2, "fill": "#FFD580" },
+            { "type": "rect", "x": 18, "y": 6, "width": 10, "height": 10, "fill": "#242740" },
+            { "type": "rect", "x": 19, "y": 7, "width": 8, "height": 6, "fill": "#365951" },
+            { "type": "rect", "x": 20, "y": 5, "width": 6, "height": 3, "fill": "#242740" },
+            { "type": "rect", "x": 21, "y": 6, "width": 5, "height": 3, "fill": "#6AA781" },
+            { "type": "rect", "x": 23, "y": 10, "width": 5, "height": 4, "fill": "#E9A772" },
+            { "type": "rect", "x": 26, "y": 10, "width": 1, "height": 2, "fill": "#242740" },
+            { "type": "rect", "x": 19, "y": 14, "width": 8, "height": 2, "fill": "#ED7645" }
+          ] },
+          { "id": "braco-proximo", "pivot": { "x": 19, "y": 17 }, "shapes": [
+            { "type": "rect", "x": 16, "y": 16, "width": 5, "height": 8, "fill": "#242740" },
+            { "type": "rect", "x": 18, "y": 21, "width": 6, "height": 4, "fill": "#242740" },
+            { "type": "rect", "x": 17, "y": 17, "width": 3, "height": 5, "fill": "#8CC398" },
+            { "type": "rect", "x": 19, "y": 22, "width": 3, "height": 2, "fill": "#487A68" },
+            { "type": "rect", "x": 22, "y": 22, "width": 1, "height": 2, "fill": "#E9A772" }
+          ] }
+        ],
+        "tracks": [
+          { "layer": "sombra", "keys": [{ "frame": 0 }, { "frame": 2, "scaleX": 0.8, "opacity": 0.76 }, { "frame": 4, "scaleX": 1, "opacity": 1 }, { "frame": 6, "scaleX": 0.8, "opacity": 0.76 }, { "frame": 7, "scaleX": 0.94, "opacity": 0.92 }] },
+          { "layer": "corpo", "keys": [{ "frame": 0 }, { "frame": 1, "y": 1 }, { "frame": 2, "y": -2 }, { "frame": 3, "y": -1 }, { "frame": 4, "y": 0 }, { "frame": 5, "y": 1 }, { "frame": 6, "y": -2 }, { "frame": 7, "y": -1 }] },
+          { "layer": "perna-proxima", "keys": [{ "frame": 0, "rotation": -50 }, { "frame": 1, "y": 1, "rotation": -19 }, { "frame": 2, "y": -2, "rotation": 26 }, { "frame": 3, "y": -1, "rotation": 55 }, { "frame": 4, "y": 0, "rotation": 45 }, { "frame": 5, "y": 1, "rotation": 61 }, { "frame": 6, "y": -2, "rotation": 12 }, { "frame": 7, "y": -1, "rotation": -38 }] },
+          { "layer": "perna-distante", "keys": [{ "frame": 0, "rotation": 48 }, { "frame": 1, "y": 1, "rotation": 62 }, { "frame": 2, "y": -2, "rotation": 12 }, { "frame": 3, "y": -1, "rotation": -37 }, { "frame": 4, "y": 0, "rotation": -48 }, { "frame": 5, "y": 1, "rotation": -17 }, { "frame": 6, "y": -2, "rotation": 28 }, { "frame": 7, "y": -1, "rotation": 52 }] },
+          { "layer": "braco-proximo", "keys": [{ "frame": 0, "rotation": 53 }, { "frame": 1, "y": 1, "rotation": 25 }, { "frame": 2, "y": -2, "rotation": -27 }, { "frame": 3, "y": -1, "rotation": -48 }, { "frame": 4, "y": 0, "rotation": -52 }, { "frame": 5, "y": 1, "rotation": -21 }, { "frame": 6, "y": -2, "rotation": 27 }, { "frame": 7, "y": -1, "rotation": 47 }] },
+          { "layer": "braco-distante", "keys": [{ "frame": 0, "rotation": -49 }, { "frame": 1, "y": 1, "rotation": -24 }, { "frame": 2, "y": -2, "rotation": 26 }, { "frame": 3, "y": -1, "rotation": 45 }, { "frame": 4, "y": 0, "rotation": 49 }, { "frame": 5, "y": 1, "rotation": 20 }, { "frame": 6, "y": -2, "rotation": -28 }, { "frame": 7, "y": -1, "rotation": -44 }] },
+          { "layer": "lenco", "keys": [{ "frame": 0, "rotation": 8 }, { "frame": 1, "y": 1, "rotation": -8 }, { "frame": 2, "y": -2, "rotation": -16 }, { "frame": 3, "y": -1, "rotation": 11 }, { "frame": 4, "y": 0, "rotation": 7 }, { "frame": 5, "y": 1, "rotation": -10 }, { "frame": 6, "y": -2, "rotation": -18 }, { "frame": 7, "y": -1, "rotation": 4 }] }
+        ],
+        "events": [{ "frame": 0, "name": "passo-proximo" }, { "frame": 4, "name": "passo-distante" }]
+      }
+    },
+    {
+      "id": "personagem2d-cartografa-flat",
+      "kind": "sprite",
+      "style": "Ilustração flat",
+      "role": "character",
+      "archetype": "cartografa-humanoide",
+      "label": "Cartógrafa polar: parca, capuz e mapa aberto",
+      "options": { "requireAlpha": true },
+      "recipe": {
+        "width": 96, "height": 112, "pivot": { "x": 47, "y": 102 },
+        "layers": [
+          { "id": "base", "shapes": [
+            { "type": "ellipse", "x": 16, "y": 99, "width": 58, "height": 8, "fill": "#241F5130" },
+            { "type": "polygon", "points": [{ "x": 32, "y": 76 }, { "x": 65, "y": 75 }, { "x": 63, "y": 94 }, { "x": 73, "y": 96 }, { "x": 72, "y": 103 }, { "x": 54, "y": 103 }, { "x": 49, "y": 87 }, { "x": 45, "y": 101 }, { "x": 22, "y": 102 }, { "x": 22, "y": 96 }, { "x": 31, "y": 92 }], "fill": "#23223D" },
+            { "type": "polygon", "points": [{ "x": 37, "y": 81 }, { "x": 47, "y": 83 }, { "x": 41, "y": 96 }, { "x": 28, "y": 96 }, { "x": 35, "y": 92 }], "fill": "#525477" },
+            { "type": "polygon", "points": [{ "x": 52, "y": 83 }, { "x": 62, "y": 81 }, { "x": 60, "y": 96 }, { "x": 67, "y": 98 }, { "x": 56, "y": 98 }], "fill": "#6F7696" },
+            { "type": "polygon", "points": [{ "x": 18, "y": 42 }, { "x": 32, "y": 38 }, { "x": 39, "y": 59 }, { "x": 33, "y": 75 }, { "x": 16, "y": 69 }, { "x": 11, "y": 53 }], "fill": "#23223D" },
+            { "type": "polygon", "points": [{ "x": 20, "y": 45 }, { "x": 28, "y": 43 }, { "x": 29, "y": 62 }, { "x": 18, "y": 64 }, { "x": 15, "y": 53 }], "fill": "#BC5C52" },
+            { "type": "rect", "x": 18, "y": 51, "width": 8, "height": 3, "fill": "#FFC383" }
+          ] },
+          { "id": "parca", "shapes": [
+            { "type": "polygon", "points": [{ "x": 36, "y": 36 }, { "x": 57, "y": 34 }, { "x": 69, "y": 44 }, { "x": 68, "y": 62 }, { "x": 77, "y": 82 }, { "x": 55, "y": 89 }, { "x": 27, "y": 84 }, { "x": 22, "y": 71 }, { "x": 25, "y": 48 }], "fill": "#23223D" },
+            { "type": "polygon", "points": [{ "x": 37, "y": 39 }, { "x": 56, "y": 37 }, { "x": 66, "y": 46 }, { "x": 65, "y": 63 }, { "x": 73, "y": 80 }, { "x": 55, "y": 86 }, { "x": 29, "y": 81 }, { "x": 25, "y": 71 }, { "x": 28, "y": 49 }], "fill": "#593989" },
+            { "type": "polygon", "points": [{ "x": 38, "y": 41 }, { "x": 55, "y": 40 }, { "x": 60, "y": 49 }, { "x": 52, "y": 85 }, { "x": 29, "y": 81 }, { "x": 25, "y": 71 }, { "x": 28, "y": 49 }], "fill": "#8F58BA" },
+            { "type": "polygon", "points": [{ "x": 29, "y": 58 }, { "x": 34, "y": 59 }, { "x": 40, "y": 74 }, { "x": 31, "y": 77 }, { "x": 28, "y": 71 }], "fill": "#6C499C" },
+            { "type": "polygon", "points": [{ "x": 44, "y": 79 }, { "x": 52, "y": 81 }, { "x": 50, "y": 84 }, { "x": 43, "y": 82 }], "fill": "#F1B765" },
+            { "type": "ellipse", "x": 30, "y": 7, "width": 39, "height": 38, "fill": "#23223D" },
+            { "type": "ellipse", "x": 33, "y": 10, "width": 33, "height": 32, "fill": "#C187D7" },
+            { "type": "ellipse", "x": 39, "y": 14, "width": 27, "height": 26, "fill": "#4B315F" },
+            { "type": "ellipse", "x": 44, "y": 17, "width": 20, "height": 21, "fill": "#BB7960" },
+            { "type": "polygon", "points": [{ "x": 43, "y": 23 }, { "x": 48, "y": 16 }, { "x": 61, "y": 16 }, { "x": 64, "y": 23 }, { "x": 52, "y": 21 }, { "x": 46, "y": 29 }], "fill": "#322741" },
+            { "type": "rect", "x": 57, "y": 25, "width": 2, "height": 3, "fill": "#25233A" },
+            { "type": "polygon", "points": [{ "x": 37, "y": 37 }, { "x": 65, "y": 35 }, { "x": 64, "y": 43 }, { "x": 41, "y": 45 }], "fill": "#F1B765" },
+            { "type": "polygon", "points": [{ "x": 38, "y": 41 }, { "x": 47, "y": 42 }, { "x": 39, "y": 57 }, { "x": 30, "y": 55 }], "fill": "#E39156" }
+          ] },
+          { "id": "mapa", "shapes": [
+            { "type": "polygon", "points": [{ "x": 48, "y": 52 }, { "x": 59, "y": 48 }, { "x": 73, "y": 50 }, { "x": 88, "y": 43 }, { "x": 90, "y": 65 }, { "x": 74, "y": 73 }, { "x": 62, "y": 70 }, { "x": 48, "y": 75 }], "fill": "#23223D" },
+            { "type": "polygon", "points": [{ "x": 51, "y": 54 }, { "x": 60, "y": 51 }, { "x": 73, "y": 53 }, { "x": 85, "y": 47 }, { "x": 87, "y": 63 }, { "x": 74, "y": 70 }, { "x": 62, "y": 67 }, { "x": 51, "y": 72 }], "fill": "#F9EBC2" },
+            { "type": "polygon", "points": [{ "x": 60, "y": 51 }, { "x": 73, "y": 53 }, { "x": 74, "y": 70 }, { "x": 62, "y": 67 }], "fill": "#D7BE91" },
+            { "type": "polygon", "points": [{ "x": 55, "y": 63 }, { "x": 61, "y": 58 }, { "x": 69, "y": 62 }, { "x": 76, "y": 57 }, { "x": 83, "y": 56 }, { "x": 83, "y": 58 }, { "x": 76, "y": 59 }, { "x": 69, "y": 64 }, { "x": 61, "y": 60 }, { "x": 55, "y": 65 }], "fill": "#557F79" },
+            { "type": "ellipse", "x": 79, "y": 53, "width": 5, "height": 5, "fill": "#BB594F" },
+            { "type": "polygon", "points": [{ "x": 31, "y": 52 }, { "x": 41, "y": 52 }, { "x": 43, "y": 61 }, { "x": 53, "y": 62 }, { "x": 56, "y": 69 }, { "x": 50, "y": 74 }, { "x": 35, "y": 70 }, { "x": 29, "y": 63 }], "fill": "#23223D" },
+            { "type": "polygon", "points": [{ "x": 32, "y": 56 }, { "x": 39, "y": 55 }, { "x": 41, "y": 64 }, { "x": 48, "y": 65 }, { "x": 47, "y": 71 }, { "x": 36, "y": 68 }, { "x": 32, "y": 62 }], "fill": "#A66ACA" },
+            { "type": "ellipse", "x": 47, "y": 64, "width": 7, "height": 7, "fill": "#D78B6B" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "personagem2d-salamandra-gravura",
+      "kind": "sprite",
+      "style": "Gravura procedural bicolor",
+      "role": "character",
+      "archetype": "salamandra-fantastica",
+      "label": "Salamandra-lua: cauda recurvada e traços de gravura",
+      "options": { "requireAlpha": true },
+      "recipe": {
+        "width": 84, "height": 64, "pivot": { "x": 44, "y": 53 },
+        "layers": [
+          { "id": "silhueta", "shapes": [
+            { "type": "polygon", "points": [{ "x": 53, "y": 24 }, { "x": 64, "y": 25 }, { "x": 72, "y": 22 }, { "x": 76, "y": 16 }, { "x": 75, "y": 10 }, { "x": 71, "y": 6 }, { "x": 65, "y": 8 }, { "x": 66, "y": 2 }, { "x": 75, "y": 3 }, { "x": 81, "y": 9 }, { "x": 82, "y": 19 }, { "x": 78, "y": 28 }, { "x": 70, "y": 35 }, { "x": 56, "y": 41 }, { "x": 48, "y": 34 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 61, "y": 28 }, { "x": 72, "y": 26 }, { "x": 78, "y": 19 }, { "x": 79, "y": 14 }, { "x": 80, "y": 19 }, { "x": 75, "y": 28 }, { "x": 67, "y": 33 }, { "x": 60, "y": 35 }], "fill": "#E9D9A2" },
+            { "type": "polygon", "points": [{ "x": 47, "y": 35 }, { "x": 60, "y": 35 }, { "x": 65, "y": 48 }, { "x": 74, "y": 52 }, { "x": 74, "y": 55 }, { "x": 69, "y": 55 }, { "x": 68, "y": 58 }, { "x": 65, "y": 57 }, { "x": 61, "y": 54 }, { "x": 54, "y": 53 }, { "x": 48, "y": 45 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 52, "y": 41 }, { "x": 58, "y": 39 }, { "x": 62, "y": 49 }, { "x": 66, "y": 52 }, { "x": 60, "y": 52 }, { "x": 55, "y": 49 }], "fill": "#E9D9A2" },
+            { "type": "ellipse", "x": 22, "y": 19, "width": 43, "height": 27, "fill": "#202844" },
+            { "type": "ellipse", "x": 26, "y": 22, "width": 37, "height": 19, "fill": "#E9D9A2" },
+            { "type": "polygon", "points": [{ "x": 24, "y": 36 }, { "x": 38, "y": 37 }, { "x": 36, "y": 46 }, { "x": 28, "y": 52 }, { "x": 23, "y": 53 }, { "x": 22, "y": 58 }, { "x": 18, "y": 59 }, { "x": 17, "y": 56 }, { "x": 10, "y": 58 }, { "x": 9, "y": 56 }, { "x": 14, "y": 52 }, { "x": 9, "y": 53 }, { "x": 8, "y": 51 }, { "x": 15, "y": 47 }, { "x": 24, "y": 45 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 28, "y": 40 }, { "x": 34, "y": 42 }, { "x": 32, "y": 45 }, { "x": 24, "y": 50 }, { "x": 17, "y": 50 }, { "x": 26, "y": 46 }], "fill": "#E9D9A2" },
+            { "type": "polygon", "points": [{ "x": 6, "y": 23 }, { "x": 9, "y": 16 }, { "x": 14, "y": 14 }, { "x": 19, "y": 18 }, { "x": 26, "y": 18 }, { "x": 31, "y": 13 }, { "x": 37, "y": 14 }, { "x": 41, "y": 19 }, { "x": 41, "y": 29 }, { "x": 36, "y": 37 }, { "x": 26, "y": 41 }, { "x": 12, "y": 39 }, { "x": 4, "y": 35 }, { "x": 2, "y": 29 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 6, "y": 29 }, { "x": 10, "y": 23 }, { "x": 13, "y": 21 }, { "x": 25, "y": 23 }, { "x": 33, "y": 17 }, { "x": 37, "y": 20 }, { "x": 37, "y": 29 }, { "x": 32, "y": 35 }, { "x": 23, "y": 38 }, { "x": 12, "y": 36 }, { "x": 6, "y": 33 }], "fill": "#E9D9A2" }
+          ] },
+          { "id": "marcas", "shapes": [
+            { "type": "ellipse", "x": 11, "y": 19, "width": 6, "height": 8, "fill": "#202844" },
+            { "type": "ellipse", "x": 27, "y": 20, "width": 8, "height": 9, "fill": "#202844" },
+            { "type": "rect", "x": 12, "y": 20, "width": 2, "height": 3, "fill": "#E9D9A2" },
+            { "type": "rect", "x": 29, "y": 21, "width": 2, "height": 3, "fill": "#E9D9A2" },
+            { "type": "polygon", "points": [{ "x": 6, "y": 30 }, { "x": 16, "y": 33 }, { "x": 26, "y": 32 }, { "x": 29, "y": 30 }, { "x": 28, "y": 33 }, { "x": 20, "y": 35 }, { "x": 11, "y": 34 }], "fill": "#202844" },
+            { "type": "ellipse", "x": 43, "y": 25, "width": 9, "height": 10, "fill": "#202844" },
+            { "type": "ellipse", "x": 46, "y": 24, "width": 7, "height": 8, "fill": "#E9D9A2" },
+            { "type": "polygon", "points": [{ "x": 52, "y": 34 }, { "x": 57, "y": 27 }, { "x": 58, "y": 29 }, { "x": 55, "y": 34 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 54, "y": 37 }, { "x": 61, "y": 30 }, { "x": 62, "y": 31 }, { "x": 58, "y": 37 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 38, "y": 36 }, { "x": 44, "y": 32 }, { "x": 43, "y": 36 }, { "x": 40, "y": 39 }], "fill": "#202844" },
+            { "type": "polygon", "points": [{ "x": 40, "y": 40 }, { "x": 47, "y": 36 }, { "x": 47, "y": 39 }, { "x": 43, "y": 42 }], "fill": "#202844" },
+            { "type": "rect", "x": 19, "y": 27, "width": 2, "height": 1, "fill": "#202844" },
+            { "type": "rect", "x": 22, "y": 27, "width": 2, "height": 1, "fill": "#202844" },
+            { "type": "rect", "x": 47, "y": 41, "width": 6, "height": 1, "fill": "#E9D9A2" },
+            { "type": "rect", "x": 49, "y": 43, "width": 4, "height": 1, "fill": "#E9D9A2" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "personagem3d-sabujo-low-poly",
+      "kind": "animation3d",
+      "style": "Low-poly angular",
+      "role": "character",
+      "archetype": "cao-quadrupede",
+      "label": "Sabujo de ardósia: caminhada quadrúpede articulada",
+      "options": { "expectClosed": true, "expectMotion": true },
+      "recipe": {
+        "root": "slate-hound",
+        "materials": [
+          { "name": "slate", "baseColor": [0.16, 0.24, 0.36, 1], "metallic": 0, "roughness": 0.8 },
+          { "name": "ice", "baseColor": [0.38, 0.55, 0.65, 1], "metallic": 0, "roughness": 0.72 },
+          { "name": "charcoal", "baseColor": [0.045, 0.056, 0.076, 1], "metallic": 0, "roughness": 0.85 },
+          { "name": "collar", "baseColor": [0.91, 0.26, 0.09, 1], "metallic": 0.06, "roughness": 0.58 },
+          { "name": "amber", "baseColor": [1, 0.59, 0.08, 1], "metallic": 0.04, "roughness": 0.44 }
+        ],
+        "nodes": [
+          { "name": "gait", "translation": [0, 0.91, 0] },
+          { "name": "barrel", "parent": "gait", "translation": [0, 0.12, -0.08], "rotation": [-5, 0, 0], "primitive": { "type": "box", "size": [0.42, 0.37, 1.04], "material": "slate" } },
+          { "name": "breast", "parent": "gait", "translation": [0, 0.06, 0.31], "rotation": [19, 0, 0], "primitive": { "type": "box", "size": [0.43, 0.43, 0.34], "material": "ice" } },
+          { "name": "haunch", "parent": "gait", "translation": [0, 0.08, -0.56], "rotation": [-14, 0, 0], "primitive": { "type": "box", "size": [0.39, 0.31, 0.33], "material": "slate" } },
+          { "name": "neck", "parent": "gait", "translation": [0, 0.31, 0.40], "rotation": [26, 0, 0], "primitive": { "type": "box", "size": [0.3, 0.45, 0.28], "material": "slate" } },
+          { "name": "collar", "parent": "neck", "translation": [0, 0.015, 0], "primitive": { "type": "box", "size": [0.321, 0.081, 0.304], "material": "collar" } },
+          { "name": "head-pivot", "parent": "gait", "translation": [0, 0.48, 0.56] },
+          { "name": "head", "parent": "head-pivot", "translation": [0, 0.035, 0.054], "primitive": { "type": "box", "size": [0.34, 0.29, 0.34], "material": "slate" } },
+          { "name": "muzzle", "parent": "head-pivot", "translation": [0, -0.026, 0.26], "rotation": [8, 0, 0], "primitive": { "type": "box", "size": [0.239, 0.15, 0.27], "material": "ice" } },
+          { "name": "nose", "parent": "muzzle", "translation": [0, 0.02, 0.128], "primitive": { "type": "box", "size": [0.166, 0.091, 0.045], "material": "charcoal" } },
+          { "name": "eye-l", "parent": "head-pivot", "translation": [-0.13, 0.072, 0.224], "rotation": [0, -17, 0], "primitive": { "type": "box", "size": [0.075, 0.040, 0.025], "material": "amber" } },
+          { "name": "eye-r", "parent": "head-pivot", "translation": [0.13, 0.072, 0.224], "rotation": [0, 17, 0], "primitive": { "type": "box", "size": [0.075, 0.040, 0.025], "material": "amber" } },
+          { "name": "ear-l", "parent": "head-pivot", "translation": [-0.128, 0.244, -0.015], "rotation": [-17, 0, 19], "primitive": { "type": "box", "size": [0.100, 0.217, 0.075], "material": "charcoal" } },
+          { "name": "ear-r", "parent": "head-pivot", "translation": [0.128, 0.227, -0.015], "rotation": [-19, 0, -27], "primitive": { "type": "box", "size": [0.100, 0.195, 0.075], "material": "charcoal" } },
+          { "name": "tail-pivot", "parent": "gait", "translation": [0, 0.2, -0.67], "rotation": [-32, 0, 0] },
+          { "name": "tail", "parent": "tail-pivot", "translation": [0, 0, -0.242], "primitive": { "type": "box", "size": [0.105, 0.107, 0.55], "material": "slate" } },
+          { "name": "fore-l", "parent": "gait", "translation": [-0.182, 0.006, 0.355], "rotation": [-28, 0, 0] },
+          { "name": "fore-l-upper", "parent": "fore-l", "translation": [0, -0.162, 0], "primitive": { "type": "box", "size": [0.138, 0.38, 0.139], "material": "slate" } },
+          { "name": "fore-l-shin", "parent": "fore-l", "translation": [0, -0.322, 0], "rotation": [10, 0, 0] },
+          { "name": "fore-l-boot", "parent": "fore-l-shin", "translation": [0, -0.253, 0.026], "primitive": { "type": "box", "size": [0.114, 0.54, 0.155], "material": "charcoal" } },
+          { "name": "fore-r", "parent": "gait", "translation": [0.182, 0.006, 0.355], "rotation": [29, 0, 0] },
+          { "name": "fore-r-upper", "parent": "fore-r", "translation": [0, -0.162, 0], "primitive": { "type": "box", "size": [0.138, 0.38, 0.139], "material": "slate" } },
+          { "name": "fore-r-shin", "parent": "fore-r", "translation": [0, -0.322, 0], "rotation": [22, 0, 0] },
+          { "name": "fore-r-boot", "parent": "fore-r-shin", "translation": [0, -0.253, 0.026], "primitive": { "type": "box", "size": [0.114, 0.54, 0.155], "material": "charcoal" } },
+          { "name": "hind-l", "parent": "gait", "translation": [-0.17, 0.029, -0.53], "rotation": [8, 0, 0] },
+          { "name": "hind-l-thigh", "parent": "hind-l", "translation": [0, -0.15, 0.047], "rotation": [-18, 0, 0], "primitive": { "type": "box", "size": [0.178, 0.38, 0.205], "material": "slate" } },
+          { "name": "hind-l-hock", "parent": "hind-l", "translation": [0, -0.312, 0.09], "rotation": [29, 0, 0] },
+          { "name": "hind-l-boot", "parent": "hind-l-hock", "translation": [0, -0.249, 0.027], "primitive": { "type": "box", "size": [0.117, 0.553, 0.151], "material": "charcoal" } },
+          { "name": "hind-r", "parent": "gait", "translation": [0.17, 0.029, -0.53], "rotation": [-6, 0, 0] },
+          { "name": "hind-r-thigh", "parent": "hind-r", "translation": [0, -0.15, 0.047], "rotation": [-18, 0, 0], "primitive": { "type": "box", "size": [0.178, 0.38, 0.205], "material": "slate" } },
+          { "name": "hind-r-hock", "parent": "hind-r", "translation": [0, -0.312, 0.09], "rotation": [19, 0, 0] },
+          { "name": "hind-r-boot", "parent": "hind-r-hock", "translation": [0, -0.249, 0.027], "primitive": { "type": "box", "size": [0.117, 0.553, 0.151], "material": "charcoal" } }
+        ],
+        "animations": [
+          { "name": "caminhada-loop", "duration": 1.2, "loop": true, "tracks": [
+            { "node": "gait", "path": "translation", "keys": [{ "time": 0, "value": [0, 0.91, 0] }, { "time": 0.3, "value": [-0.018, 0.936, 0] }, { "time": 0.6, "value": [0, 0.91, 0] }, { "time": 0.9, "value": [0.018, 0.936, 0] }] },
+            { "node": "fore-l", "path": "rotation", "keys": [{ "time": 0, "value": [-28, 0, 0] }, { "time": 0.3, "value": [4, 0, 0] }, { "time": 0.6, "value": [29, 0, 0] }, { "time": 0.9, "value": [1, 0, 0] }] },
+            { "node": "fore-r", "path": "rotation", "keys": [{ "time": 0, "value": [29, 0, 0] }, { "time": 0.3, "value": [1, 0, 0] }, { "time": 0.6, "value": [-28, 0, 0] }, { "time": 0.9, "value": [4, 0, 0] }] },
+            { "node": "fore-l-shin", "path": "rotation", "keys": [{ "time": 0, "value": [10, 0, 0] }, { "time": 0.3, "value": [1, 0, 0] }, { "time": 0.6, "value": [22, 0, 0] }, { "time": 0.9, "value": [55, 0, 0] }] },
+            { "node": "fore-r-shin", "path": "rotation", "keys": [{ "time": 0, "value": [22, 0, 0] }, { "time": 0.3, "value": [55, 0, 0] }, { "time": 0.6, "value": [10, 0, 0] }, { "time": 0.9, "value": [1, 0, 0] }] },
+            { "node": "hind-l", "path": "rotation", "keys": [{ "time": 0, "value": [8, 0, 0] }, { "time": 0.3, "value": [25, 0, 0] }, { "time": 0.6, "value": [-6, 0, 0] }, { "time": 0.9, "value": [-33, 0, 0] }] },
+            { "node": "hind-r", "path": "rotation", "keys": [{ "time": 0, "value": [-6, 0, 0] }, { "time": 0.3, "value": [-33, 0, 0] }, { "time": 0.6, "value": [8, 0, 0] }, { "time": 0.9, "value": [25, 0, 0] }] },
+            { "node": "hind-l-hock", "path": "rotation", "keys": [{ "time": 0, "value": [29, 0, 0] }, { "time": 0.3, "value": [42, 0, 0] }, { "time": 0.6, "value": [19, 0, 0] }, { "time": 0.9, "value": [-5, 0, 0] }] },
+            { "node": "hind-r-hock", "path": "rotation", "keys": [{ "time": 0, "value": [19, 0, 0] }, { "time": 0.3, "value": [-5, 0, 0] }, { "time": 0.6, "value": [29, 0, 0] }, { "time": 0.9, "value": [42, 0, 0] }] },
+            { "node": "head-pivot", "path": "rotation", "keys": [{ "time": 0, "value": [0, 0, 0] }, { "time": 0.3, "value": [-7, -4, 0] }, { "time": 0.6, "value": [0, 0, 0] }, { "time": 0.9, "value": [-7, 4, 0] }] },
+            { "node": "tail-pivot", "path": "rotation", "keys": [{ "time": 0, "value": [-32, 0, 0] }, { "time": 0.3, "value": [-30, 20, 0] }, { "time": 0.6, "value": [-32, 0, 0] }, { "time": 0.9, "value": [-30, -20, 0] }] }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "personagem3d-caracol-cartum",
+      "kind": "animation3d",
+      "style": "Cartum volumétrico",
+      "role": "character",
+      "archetype": "caracol-fantastico",
+      "label": "Caracol-confeito: rastreio com antenas e balanço da concha",
+      "options": { "expectClosed": true, "expectMotion": true },
+      "recipe": {
+        "root": "candy-snail",
+        "materials": [
+          { "name": "mint", "baseColor": [0.12, 0.67, 0.46, 1], "metallic": 0, "roughness": 0.48 },
+          { "name": "mint-shadow", "baseColor": [0.045, 0.34, 0.28, 1], "metallic": 0, "roughness": 0.56 },
+          { "name": "shell", "baseColor": [0.79, 0.12, 0.24, 1], "metallic": 0, "roughness": 0.48 },
+          { "name": "shell-band", "baseColor": [1, 0.47, 0.24, 1], "metallic": 0, "roughness": 0.42 },
+          { "name": "cream", "baseColor": [1, 0.84, 0.59, 1], "metallic": 0, "roughness": 0.44 },
+          { "name": "ink", "baseColor": [0.024, 0.039, 0.056, 1], "metallic": 0, "roughness": 0.38 }
+        ],
+        "nodes": [
+          { "name": "foot", "translation": [0, 0.18, 0], "primitive": { "type": "sphere", "size": [2.14, 0.37, 0.74], "material": "mint-shadow" } },
+          { "name": "mantle", "translation": [-0.06, 0.31, 0], "primitive": { "type": "sphere", "size": [1.76, 0.52, 0.71], "material": "mint" } },
+          { "name": "shell-pivot", "translation": [-0.36, 0.46, 0], "rotation": [0, 0, -7] },
+          { "name": "shell", "parent": "shell-pivot", "translation": [0, 0.36, 0], "primitive": { "type": "sphere", "size": [1.29, 1.38, 0.95], "material": "shell" } },
+          { "name": "band-front", "parent": "shell", "translation": [0.025, 0, 0.407], "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [0.95, 0.175, 1.01], "tube": 0.15, "material": "shell-band" } },
+          { "name": "band-back", "parent": "shell", "translation": [0.025, 0, -0.407], "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [0.95, 0.175, 1.01], "tube": 0.15, "material": "shell-band" } },
+          { "name": "curl-front", "parent": "shell", "translation": [0.119, 0.028, 0.475], "rotation": [90, 0, -15], "primitive": { "type": "torus", "size": [0.46, 0.115, 0.414], "tube": 0.24, "material": "shell-band" } },
+          { "name": "curl-back", "parent": "shell", "translation": [0.119, 0.028, -0.475], "rotation": [90, 0, -15], "primitive": { "type": "torus", "size": [0.46, 0.115, 0.414], "tube": 0.24, "material": "shell-band" } },
+          { "name": "curl-bridge-front", "parent": "shell", "translation": [0.306, -0.114, 0.463], "rotation": [0, -13, 48], "primitive": { "type": "sphere", "size": [0.27, 0.112, 0.111], "material": "shell-band" } },
+          { "name": "curl-bridge-back", "parent": "shell", "translation": [0.306, -0.114, -0.463], "rotation": [0, 13, 48], "primitive": { "type": "sphere", "size": [0.27, 0.112, 0.111], "material": "shell-band" } },
+          { "name": "face-pivot", "translation": [0.58, 0.38, 0] },
+          { "name": "head", "parent": "face-pivot", "translation": [0.17, 0.15, 0], "primitive": { "type": "sphere", "size": [0.65, 0.55, 0.53], "material": "mint" } },
+          { "name": "cheek", "parent": "head", "translation": [0.095, -0.072, 0.222], "primitive": { "type": "sphere", "size": [0.119, 0.072, 0.045], "material": "shell-band" } },
+          { "name": "cheek-back", "parent": "head", "translation": [0.095, -0.072, -0.222], "primitive": { "type": "sphere", "size": [0.119, 0.072, 0.045], "material": "shell-band" } },
+          { "name": "smile", "parent": "head", "translation": [0.28, -0.1, 0.063], "rotation": [14, -15, -14], "primitive": { "type": "sphere", "size": [0.082, 0.05, 0.137], "material": "ink" } },
+          { "name": "stalk-front", "parent": "head", "translation": [0.009, 0.176, 0.161], "rotation": [12, 0, -14] },
+          { "name": "tube-front", "parent": "stalk-front", "translation": [0, 0.173, 0], "primitive": { "type": "sphere", "size": [0.096, 0.416, 0.104], "material": "mint" } },
+          { "name": "bulb-front", "parent": "stalk-front", "translation": [0, 0.377, 0], "primitive": { "type": "sphere", "size": [0.235, 0.218, 0.224], "material": "cream" } },
+          { "name": "pupil-front", "parent": "bulb-front", "translation": [0.079, 0.014, 0.061], "primitive": { "type": "sphere", "size": [0.12, 0.105, 0.101], "material": "ink" } },
+          { "name": "stalk-back", "parent": "head", "translation": [0.031, 0.169, -0.158], "rotation": [-15, 0, -21] },
+          { "name": "tube-back", "parent": "stalk-back", "translation": [0, 0.147, 0], "primitive": { "type": "sphere", "size": [0.093, 0.362, 0.104], "material": "mint" } },
+          { "name": "bulb-back", "parent": "stalk-back", "translation": [0, 0.323, 0], "primitive": { "type": "sphere", "size": [0.226, 0.209, 0.221], "material": "cream" } },
+          { "name": "pupil-back", "parent": "bulb-back", "translation": [0.092, 0.01, 0.028], "primitive": { "type": "sphere", "size": [0.113, 0.101, 0.102], "material": "ink" } }
+        ],
+        "animations": [
+          { "name": "rastreio-loop", "duration": 1.6, "loop": true, "tracks": [
+            { "node": "face-pivot", "path": "translation", "keys": [{ "time": 0, "value": [0.58, 0.38, 0] }, { "time": 0.4, "value": [0.74, 0.43, 0] }, { "time": 0.8, "value": [0.71, 0.38, 0.045] }, { "time": 1.2, "value": [0.45, 0.35, 0] }] },
+            { "node": "face-pivot", "path": "scale", "keys": [{ "time": 0, "value": [1, 1, 1] }, { "time": 0.4, "value": [1.08, 1.12, 0.98] }, { "time": 0.8, "value": [1.08, 0.93, 1] }, { "time": 1.2, "value": [0.91, 0.84, 1.12] }] },
+            { "node": "mantle", "path": "scale", "keys": [{ "time": 0, "value": [1, 1, 1] }, { "time": 0.4, "value": [1.16, 0.93, 0.94] }, { "time": 0.8, "value": [1.08, 0.97, 0.97] }, { "time": 1.2, "value": [0.91, 1.11, 1.04] }] },
+            { "node": "shell-pivot", "path": "rotation", "keys": [{ "time": 0, "value": [0, 0, -7] }, { "time": 0.4, "value": [2, 0, -13] }, { "time": 0.8, "value": [6, 4, -19] }, { "time": 1.2, "value": [-3, 0, 8] }] },
+            { "node": "stalk-front", "path": "rotation", "keys": [{ "time": 0, "value": [12, 0, -14] }, { "time": 0.4, "value": [28, 0, -40] }, { "time": 0.8, "value": [19, 0, -8] }, { "time": 1.2, "value": [7, 0, 18] }] },
+            { "node": "stalk-back", "path": "rotation", "keys": [{ "time": 0, "value": [-15, 0, -21] }, { "time": 0.4, "value": [-5, 0, -5] }, { "time": 0.8, "value": [-29, 0, -46] }, { "time": 1.2, "value": [-21, 0, 7] }] }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "prop2d-chave-pixel",
+      "kind": "sprite",
+      "style": "Pixel art de interface",
+      "role": "prop",
+      "archetype": "chave-inventario",
+      "label": "Chave de bronze: ícone de inventário de 24 px",
+      "options": { "requireAlpha": true },
+      "recipe": {
+        "width": 24, "height": 24, "pivot": { "x": 12, "y": 12 },
+        "layers": [
+          { "id": "chave", "shapes": [
+            { "type": "rect", "x": 3, "y": 6, "width": 3, "height": 7, "fill": "#342336" },
+            { "type": "rect", "x": 5, "y": 4, "width": 7, "height": 3, "fill": "#342336" },
+            { "type": "rect", "x": 6, "y": 3, "width": 5, "height": 2, "fill": "#342336" },
+            { "type": "rect", "x": 9, "y": 5, "width": 4, "height": 9, "fill": "#342336" },
+            { "type": "rect", "x": 4, "y": 12, "width": 8, "height": 3, "fill": "#342336" },
+            { "type": "rect", "x": 6, "y": 15, "width": 4, "height": 1, "fill": "#342336" },
+            { "type": "rect", "x": 11, "y": 10, "width": 11, "height": 5, "fill": "#342336" },
+            { "type": "rect", "x": 15, "y": 14, "width": 6, "height": 3, "fill": "#342336" },
+            { "type": "rect", "x": 17, "y": 16, "width": 4, "height": 4, "fill": "#342336" },
+            { "type": "rect", "x": 6, "y": 4, "width": 5, "height": 2, "fill": "#FFD58E" },
+            { "type": "rect", "x": 4, "y": 6, "width": 2, "height": 7, "fill": "#D98953" },
+            { "type": "rect", "x": 5, "y": 5, "width": 3, "height": 2, "fill": "#F2AD64" },
+            { "type": "rect", "x": 10, "y": 5, "width": 2, "height": 8, "fill": "#F2AD64" },
+            { "type": "rect", "x": 6, "y": 13, "width": 5, "height": 2, "fill": "#B76141" },
+            { "type": "rect", "x": 11, "y": 11, "width": 10, "height": 2, "fill": "#FFD58E" },
+            { "type": "rect", "x": 12, "y": 13, "width": 9, "height": 1, "fill": "#B76141" },
+            { "type": "rect", "x": 16, "y": 14, "width": 2, "height": 2, "fill": "#D98953" },
+            { "type": "rect", "x": 18, "y": 14, "width": 2, "height": 5, "fill": "#F2AD64" },
+            { "type": "rect", "x": 18, "y": 18, "width": 2, "height": 1, "fill": "#B76141" },
+            { "type": "rect", "x": 10, "y": 7, "width": 2, "height": 3, "fill": "#9DF0CA" },
+            { "type": "rect", "x": 11, "y": 8, "width": 1, "height": 2, "fill": "#5A9F92" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "prop2d-vagem-ilustrada",
+      "kind": "sprite",
+      "style": "Ilustração botânica procedural",
+      "role": "prop",
+      "archetype": "vagem-botanica",
+      "label": "Vagem-lanterna: colheita com nervuras e pigmentos sobrepostos",
+      "options": { "requireAlpha": true },
+      "recipe": {
+        "width": 96, "height": 96, "pivot": { "x": 48, "y": 85 },
+        "layers": [
+          { "id": "folhagem", "shapes": [
+            { "type": "polygon", "points": [{ "x": 53, "y": 40 }, { "x": 50, "y": 25 }, { "x": 52, "y": 12 }, { "x": 61, "y": 4 }, { "x": 68, "y": 7 }, { "x": 58, "y": 15 }, { "x": 56, "y": 26 }, { "x": 60, "y": 41 }], "fill": "#3A3E33" },
+            { "type": "polygon", "points": [{ "x": 54, "y": 31 }, { "x": 55, "y": 16 }, { "x": 62, "y": 7 }, { "x": 65, "y": 7 }, { "x": 57, "y": 17 }, { "x": 56, "y": 31 }], "fill": "#93A05C" },
+            { "type": "polygon", "points": [{ "x": 55, "y": 37 }, { "x": 50, "y": 22 }, { "x": 38, "y": 14 }, { "x": 21, "y": 13 }, { "x": 8, "y": 9 }, { "x": 14, "y": 23 }, { "x": 23, "y": 33 }, { "x": 36, "y": 40 }], "fill": "#3A3E33" },
+            { "type": "polygon", "points": [{ "x": 51, "y": 35 }, { "x": 46, "y": 25 }, { "x": 36, "y": 18 }, { "x": 23, "y": 17 }, { "x": 12, "y": 13 }, { "x": 20, "y": 24 }, { "x": 30, "y": 32 }, { "x": 39, "y": 35 }], "fill": "#739454" },
+            { "type": "polygon", "points": [{ "x": 49, "y": 34 }, { "x": 33, "y": 26 }, { "x": 18, "y": 18 }, { "x": 30, "y": 29 }, { "x": 42, "y": 36 }], "fill": "#B0AF64" },
+            { "type": "polygon", "points": [{ "x": 54, "y": 39 }, { "x": 63, "y": 22 }, { "x": 75, "y": 18 }, { "x": 88, "y": 17 }, { "x": 81, "y": 27 }, { "x": 70, "y": 35 }], "fill": "#3A3E33" },
+            { "type": "polygon", "points": [{ "x": 59, "y": 35 }, { "x": 65, "y": 24 }, { "x": 81, "y": 20 }, { "x": 76, "y": 27 }, { "x": 68, "y": 32 }], "fill": "#A3A553" },
+            { "type": "polygon", "points": [{ "x": 64, "y": 31 }, { "x": 69, "y": 26 }, { "x": 79, "y": 22 }, { "x": 76, "y": 26 }, { "x": 69, "y": 29 }], "fill": "#CED081" }
+          ] },
+          { "id": "vagem", "shapes": [
+            { "type": "polygon", "points": [{ "x": 47, "y": 30 }, { "x": 59, "y": 31 }, { "x": 70, "y": 39 }, { "x": 76, "y": 51 }, { "x": 73, "y": 64 }, { "x": 65, "y": 78 }, { "x": 49, "y": 88 }, { "x": 36, "y": 83 }, { "x": 24, "y": 70 }, { "x": 20, "y": 59 }, { "x": 21, "y": 47 }, { "x": 32, "y": 35 }], "fill": "#653B38" },
+            { "type": "polygon", "points": [{ "x": 47, "y": 33 }, { "x": 58, "y": 34 }, { "x": 67, "y": 41 }, { "x": 72, "y": 52 }, { "x": 69, "y": 64 }, { "x": 62, "y": 76 }, { "x": 49, "y": 85 }, { "x": 37, "y": 80 }, { "x": 27, "y": 69 }, { "x": 23, "y": 58 }, { "x": 25, "y": 48 }, { "x": 33, "y": 39 }], "fill": "#B6523C" },
+            { "type": "polygon", "points": [{ "x": 39, "y": 37 }, { "x": 53, "y": 34 }, { "x": 63, "y": 42 }, { "x": 67, "y": 53 }, { "x": 59, "y": 65 }, { "x": 47, "y": 82 }, { "x": 37, "y": 77 }, { "x": 31, "y": 66 }, { "x": 29, "y": 53 }], "fill": "#E67F46" },
+            { "type": "polygon", "points": [{ "x": 43, "y": 38 }, { "x": 51, "y": 35 }, { "x": 58, "y": 45 }, { "x": 60, "y": 54 }, { "x": 53, "y": 65 }, { "x": 47, "y": 79 }, { "x": 41, "y": 73 }, { "x": 36, "y": 57 }, { "x": 39, "y": 45 }], "fill": "#F4B45F" },
+            { "type": "polygon", "points": [{ "x": 48, "y": 37 }, { "x": 45, "y": 46 }, { "x": 43, "y": 58 }, { "x": 47, "y": 77 }, { "x": 43, "y": 70 }, { "x": 40, "y": 57 }, { "x": 42, "y": 47 }], "fill": "#FFE19A" },
+            { "type": "polygon", "points": [{ "x": 38, "y": 39 }, { "x": 32, "y": 52 }, { "x": 32, "y": 62 }, { "x": 37, "y": 74 }, { "x": 30, "y": 68 }, { "x": 27, "y": 58 }, { "x": 28, "y": 50 }], "fill": "#F6B76AA4" },
+            { "type": "polygon", "points": [{ "x": 56, "y": 37 }, { "x": 64, "y": 51 }, { "x": 61, "y": 61 }, { "x": 53, "y": 73 }, { "x": 58, "y": 62 }, { "x": 61, "y": 52 }], "fill": "#A5483E" },
+            { "type": "polygon", "points": [{ "x": 67, "y": 49 }, { "x": 69, "y": 54 }, { "x": 65, "y": 65 }, { "x": 57, "y": 77 }, { "x": 62, "y": 65 }], "fill": "#F7A755" },
+            { "type": "polygon", "points": [{ "x": 27, "y": 48 }, { "x": 33, "y": 42 }, { "x": 34, "y": 45 }, { "x": 31, "y": 49 }, { "x": 27, "y": 51 }], "fill": "#FACA7D80" }
+          ] },
+          { "id": "pigmentos", "shapes": [
+            { "type": "ellipse", "x": 35, "y": 44, "width": 4, "height": 3, "fill": "#FFDC8499" },
+            { "type": "ellipse", "x": 38, "y": 48, "width": 3, "height": 5, "fill": "#FFF1AC9E" },
+            { "type": "ellipse", "x": 48, "y": 49, "width": 6, "height": 5, "fill": "#F9D47FA0" },
+            { "type": "ellipse", "x": 48, "y": 55, "width": 3, "height": 7, "fill": "#FFE29496" },
+            { "type": "ellipse", "x": 54, "y": 45, "width": 3, "height": 2, "fill": "#BE573A92" },
+            { "type": "ellipse", "x": 55, "y": 54, "width": 3, "height": 4, "fill": "#CA66469C" },
+            { "type": "ellipse", "x": 51, "y": 66, "width": 3, "height": 3, "fill": "#CB644088" },
+            { "type": "ellipse", "x": 34, "y": 60, "width": 3, "height": 4, "fill": "#AA484275" },
+            { "type": "ellipse", "x": 36, "y": 66, "width": 2, "height": 3, "fill": "#FFD38A9E" },
+            { "type": "ellipse", "x": 40, "y": 76, "width": 4, "height": 2, "fill": "#DA7A4EA8" },
+            { "type": "ellipse", "x": 64, "y": 56, "width": 3, "height": 4, "fill": "#FFD1896A" },
+            { "type": "ellipse", "x": 29, "y": 68, "width": 4, "height": 3, "fill": "#873F4088" },
+            { "type": "ellipse", "x": 44, "y": 81, "width": 3, "height": 2, "fill": "#F9C475A0" },
+            { "type": "ellipse", "x": 27, "y": 22, "width": 8, "height": 3, "fill": "#DCDC8C50" },
+            { "type": "ellipse", "x": 35, "y": 29, "width": 5, "height": 2, "fill": "#35483480" },
+            { "type": "ellipse", "x": 67, "y": 24, "width": 5, "height": 2, "fill": "#E3D88F90" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "prop3d-banca-voxel",
+      "kind": "mesh",
+      "style": "Voxel estilizado",
+      "role": "prop",
+      "archetype": "banca-de-frutas",
+      "label": "Banca de frutas modular: toldo listrado, caixotes e rodas",
+      "options": { "expectClosed": true },
+      "recipe": {
+        "root": "voxel-fruit-cart",
+        "materials": [
+          { "name": "walnut", "baseColor": [0.25, 0.105, 0.049, 1], "metallic": 0, "roughness": 0.83 },
+          { "name": "oak", "baseColor": [0.59, 0.33, 0.14, 1], "metallic": 0, "roughness": 0.82 },
+          { "name": "cream", "baseColor": [0.92, 0.76, 0.48, 1], "metallic": 0, "roughness": 0.83 },
+          { "name": "blue", "baseColor": [0.053, 0.29, 0.50, 1], "metallic": 0, "roughness": 0.77 },
+          { "name": "iron", "baseColor": [0.047, 0.058, 0.06, 1], "metallic": 0.16, "roughness": 0.68 },
+          { "name": "apple", "baseColor": [0.83, 0.09, 0.046, 1], "metallic": 0, "roughness": 0.62 },
+          { "name": "pear", "baseColor": [0.30, 0.65, 0.082, 1], "metallic": 0, "roughness": 0.67 },
+          { "name": "orange", "baseColor": [1, 0.38, 0.038, 1], "metallic": 0, "roughness": 0.69 }
+        ],
+        "nodes": [
+          { "name": "body", "translation": [0, 0.62, 0], "primitive": { "type": "box", "size": [1.55, 0.50, 0.88], "material": "blue" } },
+          { "name": "counter", "parent": "body", "translation": [0, 0.255, 0], "primitive": { "type": "box", "size": [1.7, 0.125, 1], "material": "oak" } },
+          { "name": "sill", "parent": "body", "translation": [0, -0.19, 0.455], "primitive": { "type": "box", "size": [1.58, 0.095, 0.075], "material": "walnut" } },
+          { "name": "badge", "parent": "body", "translation": [0, 0.036, 0.45], "primitive": { "type": "box", "size": [0.68, 0.24, 0.07], "material": "walnut" } },
+          { "name": "badge-field", "parent": "badge", "translation": [0, 0, 0.04], "primitive": { "type": "box", "size": [0.56, 0.145, 0.035], "material": "cream" } },
+          { "name": "badge-fruit", "parent": "badge-field", "translation": [0, -0.014, 0.024], "primitive": { "type": "box", "size": [0.123, 0.074, 0.02], "material": "apple" } },
+          { "name": "badge-leaf", "parent": "badge-field", "translation": [0.035, 0.035, 0.024], "primitive": { "type": "box", "size": [0.045, 0.028, 0.02], "material": "pear" } },
+          { "name": "post-l", "translation": [-0.71, 1.33, -0.33], "primitive": { "type": "box", "size": [0.125, 1.19, 0.12], "material": "walnut" } },
+          { "name": "post-r", "translation": [0.71, 1.33, -0.33], "primitive": { "type": "box", "size": [0.125, 1.19, 0.12], "material": "walnut" } },
+          { "name": "awning-rail", "translation": [0, 1.82, -0.36], "primitive": { "type": "box", "size": [1.91, 0.10, 0.14], "material": "walnut" } },
+          { "name": "awning", "translation": [0, 1.81, 0.054], "rotation": [11, 0, 0] },
+          { "name": "stripe-l", "parent": "awning", "translation": [-0.736, 0, 0], "primitive": { "type": "box", "size": [0.372, 0.095, 1.09], "material": "blue" } },
+          { "name": "stripe-inner-l", "parent": "awning", "translation": [-0.368, 0.004, 0], "primitive": { "type": "box", "size": [0.372, 0.095, 1.09], "material": "cream" } },
+          { "name": "stripe-center", "parent": "awning", "translation": [0, 0, 0], "primitive": { "type": "box", "size": [0.372, 0.095, 1.09], "material": "blue" } },
+          { "name": "stripe-inner-r", "parent": "awning", "translation": [0.368, 0.004, 0], "primitive": { "type": "box", "size": [0.372, 0.095, 1.09], "material": "cream" } },
+          { "name": "stripe-r", "parent": "awning", "translation": [0.736, 0, 0], "primitive": { "type": "box", "size": [0.372, 0.095, 1.09], "material": "blue" } },
+          { "name": "valance", "parent": "awning", "translation": [0, -0.081, 0.515], "rotation": [-11, 0, 0], "primitive": { "type": "box", "size": [1.86, 0.145, 0.088], "material": "blue" } },
+          { "name": "valance-inner-l", "parent": "valance", "translation": [-0.368, 0, 0.033], "primitive": { "type": "box", "size": [0.37, 0.146, 0.058], "material": "cream" } },
+          { "name": "valance-inner-r", "parent": "valance", "translation": [0.368, 0, 0.033], "primitive": { "type": "box", "size": [0.37, 0.146, 0.058], "material": "cream" } },
+          { "name": "axle", "translation": [0, 0.29, 0.15], "primitive": { "type": "box", "size": [1.84, 0.1, 0.105], "material": "iron" } },
+          { "name": "wheel-l", "parent": "axle", "translation": [-0.78, 0, 0], "rotation": [0, 0, 90], "primitive": { "type": "cylinder", "size": [0.58, 0.162, 0.58], "material": "iron" } },
+          { "name": "wheel-r", "parent": "axle", "translation": [0.78, 0, 0], "rotation": [0, 0, 90], "primitive": { "type": "cylinder", "size": [0.58, 0.162, 0.58], "material": "iron" } },
+          { "name": "hub-l", "parent": "axle", "translation": [-0.873, 0, 0], "primitive": { "type": "box", "size": [0.08, 0.194, 0.194], "material": "oak" } },
+          { "name": "hub-r", "parent": "axle", "translation": [0.873, 0, 0], "primitive": { "type": "box", "size": [0.08, 0.194, 0.194], "material": "oak" } },
+          { "name": "produce-rack", "parent": "counter", "translation": [0, 0.09, 0.15], "primitive": { "type": "box", "size": [1.46, 0.16, 0.49], "material": "walnut" } },
+          { "name": "rack-front", "parent": "produce-rack", "translation": [0, 0.028, 0.243], "primitive": { "type": "box", "size": [1.49, 0.11, 0.064], "material": "oak" } },
+          { "name": "rack-divider-l", "parent": "produce-rack", "translation": [-0.25, 0.071, 0], "primitive": { "type": "box", "size": [0.048, 0.07, 0.478], "material": "oak" } },
+          { "name": "rack-divider-r", "parent": "produce-rack", "translation": [0.25, 0.071, 0], "primitive": { "type": "box", "size": [0.048, 0.07, 0.478], "material": "oak" } },
+          { "name": "apple-heap", "parent": "produce-rack", "translation": [-0.49, 0.122, 0], "primitive": { "type": "box", "size": [0.405, 0.13, 0.343], "material": "apple" } },
+          { "name": "top-apple", "parent": "apple-heap", "translation": [0.003, 0.105, -0.073], "primitive": { "type": "box", "size": [0.15, 0.12, 0.14], "material": "apple" } },
+          { "name": "pear-heap", "parent": "produce-rack", "translation": [0, 0.151, -0.015], "primitive": { "type": "box", "size": [0.37, 0.19, 0.31], "material": "pear" } },
+          { "name": "orange-heap", "parent": "produce-rack", "translation": [0.49, 0.121, 0], "primitive": { "type": "box", "size": [0.40, 0.128, 0.34], "material": "orange" } }
+        ]
+      }
+    },
+    {
+      "id": "prop3d-bateria-modular",
+      "kind": "mesh",
+      "style": "Sci-fi modular estilizado",
+      "role": "prop",
+      "archetype": "bateria-de-rele",
+      "label": "Bateria de relé: núcleo suspenso e trilhos de encaixe",
+      "options": { "expectClosed": true },
+      "recipe": {
+        "root": "relay-cell",
+        "materials": [
+          { "name": "graphite", "baseColor": [0.043, 0.064, 0.082, 1], "metallic": 0.77, "roughness": 0.49 },
+          { "name": "ceramic", "baseColor": [0.70, 0.75, 0.77, 1], "metallic": 0.26, "roughness": 0.38 },
+          { "name": "copper", "baseColor": [0.77, 0.26, 0.082, 1], "metallic": 0.61, "roughness": 0.33 },
+          { "name": "core", "baseColor": [0.075, 0.71, 0.91, 1], "metallic": 0.06, "roughness": 0.25, "emissive": [0.025, 0.38, 0.54] },
+          { "name": "signal", "baseColor": [1, 0.49, 0.07, 1], "metallic": 0.05, "roughness": 0.35, "emissive": [0.45, 0.12, 0.01] }
+        ],
+        "nodes": [
+          { "name": "rail-l", "translation": [-0.60, 0.056, 0], "primitive": { "type": "box", "size": [0.19, 0.112, 1.77], "material": "graphite" } },
+          { "name": "rail-r", "translation": [0.60, 0.056, 0], "primitive": { "type": "box", "size": [0.19, 0.112, 1.77], "material": "graphite" } },
+          { "name": "deck", "translation": [0, 0.155, 0], "primitive": { "type": "box", "size": [1.36, 0.19, 1.43], "material": "ceramic" } },
+          { "name": "guard-l", "parent": "deck", "translation": [-0.555, 0.12, 0], "primitive": { "type": "box", "size": [0.15, 0.21, 1.33], "material": "graphite" } },
+          { "name": "guard-r", "parent": "deck", "translation": [0.555, 0.12, 0], "primitive": { "type": "box", "size": [0.15, 0.21, 1.33], "material": "graphite" } },
+          { "name": "rail-mark-l", "parent": "guard-l", "translation": [0, 0.109, 0.443], "primitive": { "type": "box", "size": [0.082, 0.021, 0.28], "material": "signal" } },
+          { "name": "rail-mark-r", "parent": "guard-r", "translation": [0, 0.109, 0.443], "primitive": { "type": "box", "size": [0.082, 0.021, 0.28], "material": "signal" } },
+          { "name": "coil-bed", "parent": "deck", "translation": [0, 0.136, 0], "primitive": { "type": "cylinder", "size": [0.82, 0.18, 0.82], "material": "graphite" } },
+          { "name": "left-stator", "parent": "deck", "translation": [-0.429, 0.56, -0.05], "rotation": [0, 0, -14], "primitive": { "type": "box", "size": [0.17, 0.89, 0.31], "material": "ceramic" } },
+          { "name": "right-stator", "parent": "deck", "translation": [0.429, 0.56, -0.05], "rotation": [0, 0, 14], "primitive": { "type": "box", "size": [0.17, 0.89, 0.31], "material": "ceramic" } },
+          { "name": "left-clamp", "parent": "left-stator", "translation": [0, 0.408, 0], "primitive": { "type": "box", "size": [0.255, 0.155, 0.432], "material": "copper" } },
+          { "name": "right-clamp", "parent": "right-stator", "translation": [0, 0.408, 0], "primitive": { "type": "box", "size": [0.255, 0.155, 0.432], "material": "copper" } },
+          { "name": "saddle", "parent": "deck", "translation": [0, 0.82, -0.071], "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [0.876, 0.124, 0.876], "tube": 0.16, "material": "copper" } },
+          { "name": "gyre", "parent": "deck", "translation": [0, 0.82, -0.071], "rotation": [39, 20, 31], "primitive": { "type": "torus", "size": [0.657, 0.075, 0.657], "tube": 0.13, "material": "graphite" } },
+          { "name": "core", "parent": "deck", "translation": [0, 0.82, -0.071], "rotation": [26, 32, 42], "primitive": { "type": "box", "size": [0.286, 0.286, 0.286], "material": "core" } },
+          { "name": "coupler", "parent": "deck", "translation": [0, 0.05, -0.74], "primitive": { "type": "box", "size": [0.53, 0.25, 0.365], "material": "graphite" } },
+          { "name": "coupler-key", "parent": "coupler", "translation": [0, 0.02, -0.195], "primitive": { "type": "box", "size": [0.329, 0.16, 0.11], "material": "copper" } },
+          { "name": "service-panel", "parent": "deck", "translation": [0, 0.005, 0.715], "primitive": { "type": "box", "size": [0.46, 0.135, 0.07], "material": "graphite" } },
+          { "name": "service-light-l", "parent": "service-panel", "translation": [-0.104, 0, 0.033], "primitive": { "type": "box", "size": [0.101, 0.043, 0.019], "material": "core" } },
+          { "name": "service-light-r", "parent": "service-panel", "translation": [0.104, 0, 0.033], "primitive": { "type": "box", "size": [0.101, 0.043, 0.019], "material": "signal" } }
+        ]
+      }
+    }
+  ]
+}

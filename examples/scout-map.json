@@ -1,0 +1,19 @@
+{
+  "scaleBone": "hips",
+  "joints": {
+    "root": "scout-root",
+    "hips": "scout-hips",
+    "spine": "scout-spine",
+    "head": "scout-head",
+    "upper-arm-l": "scout-upper-arm-l",
+    "forearm-l": "scout-forearm-l",
+    "upper-arm-r": "scout-upper-arm-r",
+    "forearm-r": "scout-forearm-r",
+    "thigh-l": "scout-thigh-l",
+    "shin-l": "scout-shin-l",
+    "foot-l": "scout-foot-l",
+    "thigh-r": "scout-thigh-r",
+    "shin-r": "scout-shin-r",
+    "foot-r": "scout-foot-r"
+  }
+}

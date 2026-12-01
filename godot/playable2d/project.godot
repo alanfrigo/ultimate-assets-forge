@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="Forge · Estação 02"
+run/main_scene="res://room.tscn"
+
+[display]
+window/size/viewport_width=560
+window/size/viewport_height=416
+window/size/window_width_override=1120
+window/size/window_height_override=832
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

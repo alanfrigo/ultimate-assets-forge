@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "comparisonTasks": ["sprite", "sfx", "mesh"],
+  "tasks": {
+    "sprite": {
+      "brief": {
+        "name": "farol-espacial",
+        "kind": "sprite",
+        "style": "pixel art, três quartos, contraste alto",
+        "seed": 42,
+        "prompt": "Ícone de inventário 64×64 de um único farol espacial mecânico, sem texto, sem cenário. Face frontal octogonal verde-petróleo, lente âmbar bem contrastada, lateral escura em perspectiva três quartos e base compacta. Fundo transparente e margem de pelo menos 2 pixels em todo o contorno. Silhueta e lente legíveis na escala nativa."
+      },
+      "review": ["É imediatamente legível a 64×64 como um único farol mecânico com lente âmbar?", "A perspectiva, a margem e o fundo transparente atendem ao brief, sem recorte nem halo de fundo?"],
+      "comfy": "benchmark-comfy-sprite.json",
+      "recipe": {
+        "width": 64,
+        "height": 64,
+        "pivot": { "x": 32, "y": 54 },
+        "layers": [
+          { "id": "pedestal", "shapes": [
+            { "type": "polygon", "points": [{"x":19,"y":47},{"x":42,"y":47},{"x":51,"y":51},{"x":51,"y":56},{"x":42,"y":59},{"x":15,"y":58},{"x":12,"y":55},{"x":12,"y":52}], "fill": "#102329" },
+            { "type": "polygon", "points": [{"x":20,"y":48},{"x":43,"y":48},{"x":49,"y":51},{"x":42,"y":54},{"x":15,"y":54}], "fill": "#40646A" },
+            { "type": "rect", "x": 25, "y": 43, "width": 15, "height": 8, "fill": "#183B42" }
+          ] },
+          { "id": "corpo", "shapes": [
+            { "type": "polygon", "points": [{"x":18,"y":9},{"x":41,"y":7},{"x":53,"y":15},{"x":57,"y":24},{"x":57,"y":34},{"x":51,"y":43},{"x":40,"y":49},{"x":18,"y":46},{"x":10,"y":37},{"x":10,"y":18}], "fill": "#0D242A" },
+            { "type": "polygon", "points": [{"x":34,"y":10},{"x":41,"y":9},{"x":51,"y":16},{"x":55,"y":25},{"x":55,"y":34},{"x":50,"y":42},{"x":39,"y":46},{"x":45,"y":35},{"x":45,"y":20}], "fill": "#23525A" },
+            { "type": "polygon", "points": [{"x":19,"y":11},{"x":36,"y":11},{"x":45,"y":19},{"x":45,"y":35},{"x":37,"y":44},{"x":19,"y":44},{"x":12,"y":36},{"x":12,"y":19}], "fill": "#399B97" },
+            { "type": "polygon", "points": [{"x":19,"y":36},{"x":36,"y":36},{"x":45,"y":33},{"x":45,"y":35},{"x":37,"y":44},{"x":19,"y":44},{"x":12,"y":36}], "fill": "#266467" },
+            { "type": "rect", "x": 19, "y": 12, "width": 16, "height": 2, "fill": "#64C4B4" },
+            { "type": "rect", "x": 49, "y": 26, "width": 4, "height": 2, "fill": "#152E34" },
+            { "type": "rect", "x": 49, "y": 30, "width": 4, "height": 2, "fill": "#152E34" }
+          ] },
+          { "id": "lente", "shapes": [
+            { "type": "ellipse", "x": 16, "y": 16, "width": 25, "height": 24, "fill": "#112E30" },
+            { "type": "ellipse", "x": 18, "y": 18, "width": 21, "height": 20, "fill": "#A95021" },
+            { "type": "ellipse", "x": 19, "y": 18, "width": 18, "height": 17, "fill": "#F7AA40" },
+            { "type": "ellipse", "x": 23, "y": 20, "width": 11, "height": 10, "fill": "#FFCC6A" },
+            { "type": "rect", "x": 23, "y": 21, "width": 5, "height": 2, "fill": "#FFF1B4" },
+            { "type": "rect", "x": 22, "y": 23, "width": 2, "height": 3, "fill": "#FFF1B4" }
+          ] }
+        ]
+      }
+    },
+    "sfx": {
+      "brief": {
+        "name": "trava-energetica",
+        "kind": "sfx",
+        "style": "sci-fi industrial, resposta curta de interface diegética",
+        "seed": 105,
+        "prompt": "Um único efeito de confirmação de trava energética: começa com clique seco de relé metálico, seguido por dois bipes ascendentes e uma cauda curta. Entre 0,45 e 0,8 segundo, início imediato, sem voz, música, clipping ou ruído de fundo. Entregue um WAV PCM."
+      },
+      "review": ["O clique e os dois bipes ascendentes se distinguem sem ouvir de novo?", "O efeito termina rapidamente e soa limpo, sem estalos na cauda, clipping ou ruído persistente?"],
+      "recipe": {
+        "duration": 0.62,
+        "gain": 0.9,
+        "events": [
+          { "start": 0, "duration": 0.038, "oscillator": "noise", "lowpass": 6100, "gain": 0.65, "attack": 0.001, "release": 0.029 },
+          { "start": 0, "duration": 0.058, "oscillator": "triangle", "frequency": 290, "endFrequency": 95, "gain": 0.74, "attack": 0.001, "release": 0.055 },
+          { "start": 0.09, "duration": 0.11, "oscillator": "triangle", "frequency": 554, "gain": 0.56, "attack": 0.005, "release": 0.065 },
+          { "start": 0.245, "duration": 0.24, "oscillator": "triangle", "frequency": 831, "gain": 0.53, "attack": 0.006, "release": 0.185 },
+          { "start": 0.25, "duration": 0.33, "oscillator": "sine", "frequency": 1662, "gain": 0.13, "attack": 0.008, "release": 0.31 }
+        ]
+      }
+    },
+    "mesh": {
+      "brief": {
+        "name": "bau-de-carvalho",
+        "kind": "mesh",
+        "style": "prop estilizado low-poly, madeira quente e ferro escuro",
+        "seed": 317,
+        "prompt": "Um único baú de tesouro fechado de carvalho com duas cintas de ferro escuro, tampa arqueada e fecho âmbar frontal. Prop low-poly de jogo, silhueta clara, dimensões aproximadas de 1 metro de largura, apoiado em Y=0. Somente o baú, sem chão, pedestal, câmera ou cenário. Entregue um GLB autocontido estático com até 8000 triângulos; sem animação."
+      },
+      "review": ["Reconhece-se um único baú fechado com tampa arredondada, duas cintas e fecho frontal em outra vista?", "A escala, o apoio, o orçamento e os materiais permitem importar o prop diretamente, sem limpar geometria ou cenário?"],
+      "comfy": "comfy-triposg.json",
+      "recipe": {
+        "root": "oak-chest",
+        "materials": [
+          { "name": "oak", "baseColor": [0.36, 0.15, 0.05, 1], "metallic": 0, "roughness": 0.79 },
+          { "name": "golden-oak", "baseColor": [0.52, 0.245, 0.075, 1], "metallic": 0, "roughness": 0.72 },
+          { "name": "iron", "baseColor": [0.055, 0.07, 0.08, 1], "metallic": 0.7, "roughness": 0.43 },
+          { "name": "amber", "baseColor": [0.72, 0.29, 0.045, 1], "metallic": 0.48, "roughness": 0.34 }
+        ],
+        "nodes": [
+          {"name":"case","translation":[0,0.188,0],"primitive":{"type":"box","size":[1,0.35,0.64],"material":"oak"}},
+          {"name":"bottom-rim","translation":[0,0.025,0],"primitive":{"type":"box","size":[1.02,0.05,0.66],"material":"iron"}},
+          {"name":"lid-rim","translation":[0,0.374,0],"primitive":{"type":"box","size":[1.02,0.047,0.66],"material":"iron"}},
+          {"name":"lid-center","translation":[0,0.515,0],"primitive":{"type":"box","size":[0.98,0.13,0.345],"material":"golden-oak"}},
+          {"name":"lid-front","translation":[0,0.467,0.206],"rotation":[34,0,0],"primitive":{"type":"box","size":[0.98,0.138,0.235],"material":"oak"}},
+          {"name":"lid-back","translation":[0,0.467,-0.206],"rotation":[-34,0,0],"primitive":{"type":"box","size":[0.98,0.138,0.235],"material":"oak"}},
+          {"name":"sill-front","translation":[0,0.411,0.258],"primitive":{"type":"box","size":[0.98,0.058,0.132],"material":"golden-oak"}},
+          {"name":"sill-back","translation":[0,0.411,-0.258],"primitive":{"type":"box","size":[0.98,0.058,0.132],"material":"golden-oak"}},
+          {"name":"brace-left","translation":[-0.321,0,0]},
+          {"name":"brace-right","translation":[0.321,0,0]},
+          {"name":"front-left","parent":"brace-left","translation":[0,0.195,0.326],"primitive":{"type":"box","size":[0.09,0.326,0.02],"material":"iron"}},
+          {"name":"front-right","parent":"brace-right","translation":[0,0.195,0.326],"primitive":{"type":"box","size":[0.09,0.326,0.02],"material":"iron"}},
+          {"name":"back-left","parent":"brace-left","translation":[0,0.195,-0.326],"primitive":{"type":"box","size":[0.09,0.326,0.02],"material":"iron"}},
+          {"name":"back-right","parent":"brace-right","translation":[0,0.195,-0.326],"primitive":{"type":"box","size":[0.09,0.326,0.02],"material":"iron"}},
+          {"name":"lid-left","parent":"brace-left","translation":[0,0.585,0],"primitive":{"type":"box","size":[0.092,0.014,0.347],"material":"iron"}},
+          {"name":"lid-right","parent":"brace-right","translation":[0,0.585,0],"primitive":{"type":"box","size":[0.092,0.014,0.347],"material":"iron"}},
+          {"name":"lid-front-left","parent":"brace-left","translation":[0,0.527,0.244],"rotation":[34,0,0],"primitive":{"type":"box","size":[0.092,0.017,0.239],"material":"iron"}},
+          {"name":"lid-front-right","parent":"brace-right","translation":[0,0.527,0.244],"rotation":[34,0,0],"primitive":{"type":"box","size":[0.092,0.017,0.239],"material":"iron"}},
+          {"name":"lid-back-left","parent":"brace-left","translation":[0,0.527,-0.244],"rotation":[-34,0,0],"primitive":{"type":"box","size":[0.092,0.017,0.239],"material":"iron"}},
+          {"name":"lid-back-right","parent":"brace-right","translation":[0,0.527,-0.244],"rotation":[-34,0,0],"primitive":{"type":"box","size":[0.092,0.017,0.239],"material":"iron"}},
+          {"name":"lock","translation":[0,0.351,0.338],"primitive":{"type":"box","size":[0.135,0.133,0.034],"material":"amber"}},
+          {"name":"keyhole","translation":[0,0.348,0.357],"primitive":{"type":"box","size":[0.023,0.033,0.007],"material":"iron"}}
+        ]
+      }
+    },
+    "animation2d": {
+      "brief": { "name": "salto-do-robo", "kind": "animation2d", "style": "pixel art, ação legível", "seed": 42,
+        "prompt": "Atlas de um pequeno robô que dispara o propulsor e salta antes de retornar à pose de partida. Oito quadros de 48×48 transparentes, vistos de frente; destaque ignição, ápice e retorno, com sombra ancorada e eventos para ignição e ápice." },
+      "review": ["O movimento tem ignição, ápice e aterrissagem legíveis?", "Os oito quadros preservam volume e ancoragem sem salto brusco no retorno?"],
+      "recipeFile": "visual.json"
+    },
+    "vfx2d": {
+      "brief": { "name": "fagulha-de-impacto", "kind": "vfx2d", "style": "pixel art, combustão em laranja e amarelo", "seed": 42,
+        "prompt": "Atlas de impacto breve de oito quadros transparentes de 64×64. Núcleo quente, halo expansivo e fagulhas separadas. Crescimento súbito, seguido por dissipação completa, sem recortes; marque o impacto e o fim em eventos." },
+      "review": ["A expansão tem uma batida forte e uma dissipação clara?", "A ação permanece legível sem deixar partículas cortadas ou resíduos no último quadro?"],
+      "recipeFile": "visual.json"
+    },
+    "hud": {
+      "brief": { "name": "painel-de-impulso", "kind": "hud", "style": "interface sci-fi compacta", "seed": 42,
+        "prompt": "Painel HUD de 144×56 com medidor de blindagem segmentado em ciano, barra de energia quente e uma ação de impulso representada por um raio. Sem texto obrigatório; defina áreas de interface independentes e legíveis na resolução nativa." },
+      "review": ["Blindagem, energia e impulso têm funções visualmente distintas?", "É possível ler os níveis e encontrar a ação no tamanho original?"],
+      "recipeFile": "visual.json"
+    },
+    "tiles": {
+      "brief": { "name": "travessia-do-riacho", "kind": "tiles", "style": "pixel art de terreno", "seed": 42,
+        "prompt": "Tiles de 16×16 com grama, solo, água e travessia, mais um mapa ortogonal de 8×6 para o Tiled. O riacho separa as margens, mas uma passarela permite cruzar. Separe terreno e decoração, com variação sem ruído visual." },
+      "review": ["Os tiles são distintos e formam um riacho contínuo?", "A travessia é clara no mapa composto sem produzir emendas óbvias?"],
+      "recipeFile": "visual.json"
+    },
+    "scene2d": {
+      "brief": { "name": "vale-ao-crepusculo", "kind": "scene2d", "style": "pixel art, vale ao crepúsculo", "seed": 42,
+        "prompt": "Cena lateral de 160×96: vale noturno, lua, margens e uma passarela sobre o rio, com sinal luminoso perto da saída. Use planos com profundidade e indique entrada, travessia e saída como regiões de jogo." },
+      "review": ["O caminho navegável se destaca do fundo?", "A lua e o sinal orientam o olhar sem competir com a passarela?"],
+      "recipeFile": "visual.json"
+    },
+    "music": {
+      "brief": { "name": "sintese-de-exploracao", "kind": "music", "style": "retro eletrônico, exploração calma", "seed": 42,
+        "prompt": "Loop de exploração de oito tempos a 120 BPM (quatro segundos), com baixo discreto, harmonia sustentada e motivo melódico curto. Som de sintetizadores retrô, estéreo, sem voz e com emenda limpa." },
+      "review": ["Baixo, harmonia e melodia se distinguem sem soar como alerta?", "O trecho repete sem estalo ou mudança abrupta na emenda?"],
+      "recipeFile": "audio.json"
+    },
+    "animation3d": {
+      "brief": { "name": "voo-do-drone", "kind": "animation3d", "style": "prop sci-fi com cerâmica laranja", "seed": 42,
+        "prompt": "Drone de exploração de duas hélices com sensor frontal. GLB com movimento rígido de hover de aproximadamente 3,2 s, balanço suave do corpo, rotações das duas hélices em sentidos opostos e ciclo contínuo." },
+      "review": ["O sensor e as duas hélices são reconhecíveis?", "O movimento do corpo e das hélices se mantém contínuo ao cruzar o fim do clip?"],
+      "recipeFile": "spatial.json"
+    },
+    "vfx3d": {
+      "brief": { "name": "fenda-ionica", "kind": "vfx3d", "style": "magia sci-fi violeta e ciano", "seed": 42,
+        "prompt": "Fenda de mana de aproximadamente 2 m de altura, com membrana translúcida violeta, anel energético, pulso expansivo e faíscas ciano em órbita. GLB com ciclo de cerca de 2,4 s, apoiado visualmente sobre Y=0." },
+      "review": ["Membrana, pulso e faíscas ficam distintos em diferentes ângulos?", "O pulso e as faíscas retornam sem perder o ponto de origem?"],
+      "recipeFile": "spatial.json"
+    },
+    "scene3d": {
+      "brief": { "name": "estacao-no-deserto", "kind": "scene3d", "style": "cenário low-poly de ficção científica", "seed": 42,
+        "prompt": "Cena GLB estática de uma estação de retransmissão no deserto. Pátio com caminho de pedras até uma antena central com luz, dois painéis solares laterais e rochas. Escala de cena pequena, chão em Y=0 e caminho reconhecível de cima." },
+      "review": ["A estação é reconhecível sem referência externa?", "O caminho de acesso e os limites do pátio fazem sentido em diferentes vistas?"],
+      "recipeFile": "spatial.json"
+    }
+  }
+}

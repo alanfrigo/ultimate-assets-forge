@@ -1,0 +1,50 @@
+{
+  "brief": { "name": "biped", "kind": "mesh", "seed": 42 },
+  "provider": "recipe",
+  "recipe": {
+    "root": "beacon-biped",
+    "materials": [
+      { "name": "saffron-enamel", "baseColor": [0.92, 0.43, 0.047, 1], "metallic": 0.22, "roughness": 0.32 },
+      { "name": "moon-white", "baseColor": [0.75, 0.82, 0.77, 1], "metallic": 0.12, "roughness": 0.29 },
+      { "name": "graphite-rubber", "baseColor": [0.028, 0.045, 0.066, 1], "metallic": 0.12, "roughness": 0.64 },
+      { "name": "petrol-glass", "baseColor": [0.014, 0.076, 0.102, 1], "metallic": 0.32, "roughness": 0.19 },
+      { "name": "mint-signal", "baseColor": [0.055, 0.85, 0.56, 1], "metallic": 0, "roughness": 0.25, "emissive": [0.029, 0.68, 0.36] },
+      { "name": "coral-trim", "baseColor": [0.81, 0.097, 0.073, 1], "metallic": 0.27, "roughness": 0.37 }
+    ],
+    "nodes": [
+      { "name": "pelvis-shell", "translation": [0, 0.788, 0], "primitive": { "type": "sphere", "size": [0.51, 0.29, 0.35], "material": "graphite-rubber" } },
+      { "name": "chest-shell", "translation": [0, 1.095, 0], "primitive": { "type": "sphere", "size": [0.68, 0.54, 0.38], "material": "saffron-enamel" } },
+      { "name": "beacon-ring", "parent": "chest-shell", "translation": [0, 0.013, 0.181], "rotation": [90, 0, 0], "primitive": { "type": "cylinder", "size": [0.186, 0.05, 0.186], "material": "petrol-glass" } },
+      { "name": "beacon-core", "parent": "chest-shell", "translation": [0, 0.013, 0.207], "rotation": [90, 0, 0], "primitive": { "type": "cylinder", "size": [0.106, 0.025, 0.106], "material": "mint-signal" } },
+      { "name": "neck-gasket", "parent": "chest-shell", "translation": [0, 0.245, 0], "primitive": { "type": "cylinder", "size": [0.222, 0.15, 0.22], "material": "graphite-rubber" } },
+      { "name": "helmet", "parent": "neck-gasket", "translation": [0, 0.25, 0.025], "primitive": { "type": "sphere", "size": [0.82, 0.57, 0.54], "material": "moon-white" } },
+      { "name": "visor", "parent": "helmet", "translation": [0, 0.004, 0.225], "primitive": { "type": "sphere", "size": [0.64, 0.3, 0.15], "material": "petrol-glass" } },
+      { "name": "eye-l", "parent": "visor", "translation": [0.12, 0.018, 0.063], "primitive": { "type": "sphere", "size": [0.086, 0.093, 0.05], "material": "mint-signal" } },
+      { "name": "eye-r", "parent": "visor", "translation": [-0.12, 0.018, 0.063], "primitive": { "type": "sphere", "size": [0.086, 0.093, 0.05], "material": "mint-signal" } },
+      { "name": "aerial-mast", "parent": "helmet", "translation": [-0.23, 0.283, 0.02], "rotation": [0, 0, 20], "primitive": { "type": "cylinder", "size": [0.044, 0.18, 0.044], "material": "graphite-rubber" } },
+      { "name": "aerial-cap", "parent": "helmet", "translation": [-0.26, 0.366, 0.02], "primitive": { "type": "sphere", "size": [0.098, 0.081, 0.098], "material": "coral-trim" } },
+
+      { "name": "shoulder-ball-l", "parent": "chest-shell", "translation": [0.385, 0.11, 0], "primitive": { "type": "sphere", "size": [0.237, 0.238, 0.237], "material": "graphite-rubber" } },
+      { "name": "upper-sleeve-l", "parent": "shoulder-ball-l", "translation": [0.0775, -0.1325, 0.0075], "rotation": [0, 0, 30.3], "primitive": { "type": "sphere", "size": [0.191, 0.395, 0.2], "material": "saffron-enamel" } },
+      { "name": "elbow-ball-l", "parent": "shoulder-ball-l", "translation": [0.155, -0.265, 0.015], "primitive": { "type": "sphere", "size": [0.176, 0.176, 0.18], "material": "graphite-rubber" } },
+      { "name": "gauntlet-l", "parent": "elbow-ball-l", "translation": [0.03, -0.14, 0.015], "rotation": [0, 0, 12.1], "primitive": { "type": "sphere", "size": [0.209, 0.37, 0.228], "material": "moon-white" } },
+      { "name": "mitt-l", "parent": "elbow-ball-l", "translation": [0.063, -0.294, 0.032], "primitive": { "type": "sphere", "size": [0.163, 0.168, 0.177], "material": "coral-trim" } },
+      { "name": "shoulder-ball-r", "parent": "chest-shell", "translation": [-0.385, 0.11, 0], "primitive": { "type": "sphere", "size": [0.237, 0.238, 0.237], "material": "graphite-rubber" } },
+      { "name": "upper-sleeve-r", "parent": "shoulder-ball-r", "translation": [-0.0775, -0.1325, 0.0075], "rotation": [0, 0, -30.3], "primitive": { "type": "sphere", "size": [0.191, 0.395, 0.2], "material": "saffron-enamel" } },
+      { "name": "elbow-ball-r", "parent": "shoulder-ball-r", "translation": [-0.155, -0.265, 0.015], "primitive": { "type": "sphere", "size": [0.176, 0.176, 0.18], "material": "graphite-rubber" } },
+      { "name": "gauntlet-r", "parent": "elbow-ball-r", "translation": [-0.03, -0.14, 0.015], "rotation": [0, 0, -12.1], "primitive": { "type": "sphere", "size": [0.209, 0.37, 0.228], "material": "moon-white" } },
+      { "name": "mitt-r", "parent": "elbow-ball-r", "translation": [-0.063, -0.294, 0.032], "primitive": { "type": "sphere", "size": [0.163, 0.168, 0.177], "material": "coral-trim" } },
+
+      { "name": "thigh-shell-l", "parent": "pelvis-shell", "translation": [0.195, -0.183, 0.013], "primitive": { "type": "sphere", "size": [0.24, 0.424, 0.241], "material": "saffron-enamel" } },
+      { "name": "knee-ball-l", "parent": "pelvis-shell", "translation": [0.195, -0.353, 0.025], "primitive": { "type": "sphere", "size": [0.205, 0.195, 0.214], "material": "graphite-rubber" } },
+      { "name": "shin-shell-l", "parent": "pelvis-shell", "translation": [0.195, -0.523, 0.013], "primitive": { "type": "sphere", "size": [0.226, 0.395, 0.237], "material": "moon-white" } },
+      { "name": "shin-stripe-l", "parent": "shin-shell-l", "translation": [0, 0.012, 0.109], "primitive": { "type": "sphere", "size": [0.134, 0.132, 0.049], "material": "saffron-enamel" } },
+      { "name": "boot-l", "parent": "shin-shell-l", "translation": [0, -0.198, 0.077], "primitive": { "type": "box", "size": [0.265, 0.132, 0.342], "material": "petrol-glass" } },
+      { "name": "thigh-shell-r", "parent": "pelvis-shell", "translation": [-0.195, -0.183, 0.013], "primitive": { "type": "sphere", "size": [0.24, 0.424, 0.241], "material": "saffron-enamel" } },
+      { "name": "knee-ball-r", "parent": "pelvis-shell", "translation": [-0.195, -0.353, 0.025], "primitive": { "type": "sphere", "size": [0.205, 0.195, 0.214], "material": "graphite-rubber" } },
+      { "name": "shin-shell-r", "parent": "pelvis-shell", "translation": [-0.195, -0.523, 0.013], "primitive": { "type": "sphere", "size": [0.226, 0.395, 0.237], "material": "moon-white" } },
+      { "name": "shin-stripe-r", "parent": "shin-shell-r", "translation": [0, 0.012, 0.109], "primitive": { "type": "sphere", "size": [0.134, 0.132, 0.049], "material": "saffron-enamel" } },
+      { "name": "boot-r", "parent": "shin-shell-r", "translation": [0, -0.198, 0.077], "primitive": { "type": "box", "size": [0.265, 0.132, 0.342], "material": "petrol-glass" } }
+    ]
+  }
+}

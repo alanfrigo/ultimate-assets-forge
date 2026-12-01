@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "lanterna-realista",
+      "title": "Lanterna de agrimensor",
+      "kind": "prop",
+      "style": "Realista",
+      "height": 0.35,
+      "heightTolerance": 0.007,
+      "triangles": 16000,
+      "brief": "Lanterna antiga portátil de agrimensura, latão gasto, base integrada de ferro fundido escuro, lente frontal circular âmbar e alça arqueada funcional. Sem pedestal independente. Desgaste físico localizado, não simplesmente cor amarela.",
+      "visual": ["Lente circular âmbar com reflexo coerente e aro legível", "Alça arqueada conectada e base integrada de ferro escuro", "Latão convincente, com marcas de uso sem manchas repetitivas", "Silhueta e construção plausíveis de frente, perfil e traseira"]
+    },
+    {
+      "id": "agrimensor-realista",
+      "title": "Agrimensor em A-pose",
+      "kind": "character",
+      "style": "Realista",
+      "height": 1.8,
+      "heightTolerance": 0.036,
+      "triangles": 40000,
+      "brief": "Homem adulto em A-pose relaxada, corpo inteiro, proporções realistas, cabelo escuro curto, jaqueta encerada verde-petróleo com bolsos, calça cargo cáqui e botas marrons escuras. Mãos vazias e separadas do tronco, sem base ou adereços. Entrega estática; não incluir rig.",
+      "visual": ["Anatomia humana plausível, inclusive rosto e mãos", "A-pose legível sem mãos coladas no tronco", "Jaqueta verde-petróleo, cargo cáqui e botas com contraste de materiais", "Silhueta e roupa sustentadas pelas três vistas, sem volumes soltos"]
+    },
+    {
+      "id": "vigia-low-poly",
+      "title": "Vigia mecânico low poly",
+      "kind": "character",
+      "style": "Low poly",
+      "height": 1.45,
+      "heightTolerance": 0.029,
+      "triangles": 3500,
+      "brief": "Robô vigia de estufa, corpo inteiro, olhos em uma viseira âmbar horizontal, tórax verde-petróleo em trapézio, ombreiras alaranjadas, duas pernas e dois braços com pinças, mochila fina. Silhueta triangular e facetas declaradamente low poly, sem alisar em estilo high poly. A-pose compacta, sem rig ou base.",
+      "visual": ["Robô reconhecível pela silhueta e viseira horizontal", "Pinças, pernas e mochila legíveis e conectadas", "Facetas intencionais, não superfícies lisas genéricas", "Paleta verde-petróleo, laranja e âmbar clara nas três vistas"]
+    },
+    {
+      "id": "pocao-low-poly",
+      "title": "Poção facetada low poly",
+      "kind": "prop",
+      "style": "Low poly",
+      "height": 0.24,
+      "heightTolerance": 0.0048,
+      "triangles": 800,
+      "brief": "Frasco de poção de patrulheiro, corpo facetado octogonal, líquido magenta distinguível do invólucro translúcido estilizado, gargalo curto com cortiça e tira teal com selo simples em forma de losango. Silhueta chata e estável, sem pedestal e sem tipografia. Preserve leitura em GLB mesmo sem refração física.",
+      "visual": ["Frasco parcelado em facetas, com cortiça e gargalo legíveis", "Líquido magenta visível sem desaparecer na exportação", "Tira teal com selo losangular facilmente reconhecível", "Leitura nítida em miniatura e construção limpa nas três vistas"]
+    },
+    {
+      "id": "exploradora-voxel",
+      "title": "Exploradora voxel",
+      "kind": "character",
+      "style": "Voxel",
+      "height": 1.6,
+      "heightTolerance": 0.032,
+      "triangles": 6500,
+      "brief": "Exploradora polar 100% voxel de 0,05 m por célula: capuz vermelho, óculos teal, parka marfim, luvas navy, botas cinza-escuras e mochila quadrada mostarda. Cabeça, braços e pernas individualmente legíveis numa A-pose em degraus, sem inclinar cubos. Só superfícies retas alinhadas à grade. Sem rig, base, partículas ou planos 2D.",
+      "visual": ["Leitura de exploradora polar, com rosto e óculos distinguíveis", "A-pose em degraus e extremidades identificáveis", "Capuz, parka e mochila claros nas vistas frontal e traseira", "Estética voxel consistente sem biséis, curvas ou cubos inclinados"]
+    },
+    {
+      "id": "caixa-voxel",
+      "title": "Caixa de ferramentas voxel",
+      "kind": "prop",
+      "style": "Voxel",
+      "height": 0.36,
+      "heightTolerance": 0.0072,
+      "triangles": 2000,
+      "brief": "Caixa portátil de ferramentas voxel de 0,03 m por célula, corpo laranja queimado, tampa teal, dois fechos de aço e uma alça quadrada elevada com abertura legível. Cantos em degraus, sem biséis. Silhueta estável sem pedestal; nenhum cubo deve estar inclinado. Frente em +Z após exportação.",
+      "visual": ["Caixa de ferramentas reconhecível inclusive de perfil", "Alça quadrada com abertura e dois fechos visíveis", "Tampa teal e corpo laranja queimado com boa separação", "Densidade de células consistente, sem bisel ou curvas"]
+    }
+  ]
+}

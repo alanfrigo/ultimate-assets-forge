@@ -1,0 +1,154 @@
+{
+  "mesh": {
+    "root": "miner-lantern",
+    "materials": [
+      { "name": "oxidized-brass", "baseColor": [0.38, 0.19, 0.055, 1], "metallic": 0.72, "roughness": 0.36 },
+      { "name": "dark-copper", "baseColor": [0.09, 0.043, 0.031, 1], "metallic": 0.56, "roughness": 0.53 },
+      { "name": "amber-core", "baseColor": [0.95, 0.39, 0.063, 1], "metallic": 0, "roughness": 0.22, "emissive": [1, 0.34, 0.055] }
+    ],
+    "nodes": [
+      { "name": "frame", "parent": "miner-lantern", "translation": [0, 0.3, 0] },
+      { "name": "foot", "parent": "frame", "translation": [0, -0.24, 0], "primitive": { "type": "cylinder", "size": [0.45, 0.12, 0.45], "material": "dark-copper" } },
+      { "name": "lower-rim", "parent": "frame", "translation": [0, -0.17, 0], "primitive": { "type": "torus", "size": [0.49, 0.045, 0.49], "tube": 0.15, "material": "oxidized-brass" } },
+      { "name": "flame", "parent": "frame", "primitive": { "type": "sphere", "size": [0.31, 0.36, 0.31], "material": "amber-core" } },
+      { "name": "front-guard", "parent": "frame", "translation": [0, 0, 0.212], "primitive": { "type": "box", "size": [0.04, 0.39, 0.045], "material": "oxidized-brass" } },
+      { "name": "rear-left-guard", "parent": "frame", "translation": [-0.184, 0, -0.106], "rotation": [0, -120, 0], "primitive": { "type": "box", "size": [0.04, 0.39, 0.045], "material": "oxidized-brass" } },
+      { "name": "rear-right-guard", "parent": "frame", "translation": [0.184, 0, -0.106], "rotation": [0, 120, 0], "primitive": { "type": "box", "size": [0.04, 0.39, 0.045], "material": "oxidized-brass" } },
+      { "name": "shoulder", "parent": "frame", "translation": [0, 0.21, 0], "primitive": { "type": "cylinder", "size": [0.46, 0.1, 0.46], "material": "dark-copper" } },
+      { "name": "handle", "parent": "shoulder", "translation": [0, 0.15, 0], "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [0.29, 0.035, 0.24], "tube": 0.17, "material": "oxidized-brass" } }
+    ]
+  },
+  "animation3d": {
+    "root": "survey-drone",
+    "materials": [
+      { "name": "ceramic", "baseColor": [0.72, 0.22, 0.073, 1], "metallic": 0.24, "roughness": 0.39 },
+      { "name": "graphite", "baseColor": [0.033, 0.048, 0.065, 1], "metallic": 0.5, "roughness": 0.58 },
+      { "name": "scanner-light", "baseColor": [0.055, 0.64, 0.79, 1], "metallic": 0.03, "roughness": 0.29, "emissive": [0.02, 0.61, 0.76] }
+    ],
+    "nodes": [
+      { "name": "flight-pivot", "translation": [0, 1.25, 0] },
+      { "name": "fuselage", "parent": "flight-pivot", "primitive": { "type": "sphere", "size": [0.78, 0.36, 0.55], "material": "ceramic" } },
+      { "name": "crossbeam", "parent": "fuselage", "primitive": { "type": "box", "size": [1.46, 0.095, 0.12], "material": "graphite" } },
+      { "name": "port-shroud", "parent": "crossbeam", "translation": [-0.72, 0.075, 0], "primitive": { "type": "torus", "size": [0.52, 0.055, 0.52], "tube": 0.14, "material": "ceramic" } },
+      { "name": "starboard-shroud", "parent": "crossbeam", "translation": [0.72, 0.075, 0], "primitive": { "type": "torus", "size": [0.52, 0.055, 0.52], "tube": 0.14, "material": "ceramic" } },
+      { "name": "port-rotor", "parent": "port-shroud", "primitive": { "type": "box", "size": [0.4, 0.018, 0.07], "material": "graphite" } },
+      { "name": "starboard-rotor", "parent": "starboard-shroud", "primitive": { "type": "box", "size": [0.4, 0.018, 0.07], "material": "graphite" } },
+      { "name": "scanner-gimbal", "parent": "fuselage", "translation": [0, -0.13, 0.235], "primitive": { "type": "sphere", "size": [0.24, 0.19, 0.20], "material": "graphite" } },
+      { "name": "scanner-lens", "parent": "scanner-gimbal", "translation": [0, 0, 0.08], "primitive": { "type": "sphere", "size": [0.13, 0.095, 0.065], "material": "scanner-light" } }
+    ],
+    "animations": [
+      {
+        "name": "survey-hover", "duration": 3.2, "loop": true,
+        "tracks": [
+          { "node": "flight-pivot", "path": "translation", "keys": [
+            { "time": 0, "value": [0, 1.25, 0] }, { "time": 0.8, "value": [0.35, 1.48, 0.1] },
+            { "time": 1.6, "value": [0, 1.34, 0.25] }, { "time": 2.4, "value": [-0.35, 1.4, 0.1] }
+          ] },
+          { "node": "flight-pivot", "path": "rotation", "keys": [
+            { "time": 0, "value": [0, 0, 0] }, { "time": 0.8, "value": [3, 16, -9] },
+            { "time": 1.6, "value": [0, 0, 0] }, { "time": 2.4, "value": [3, -16, 9] }
+          ] },
+          { "node": "port-rotor", "path": "rotation", "keys": [
+            { "time": 0, "value": [0, 0, 0] }, { "time": 0.2, "value": [0, 90, 0] },
+            { "time": 0.4, "value": [0, 180, 0] }, { "time": 0.6, "value": [0, 270, 0] },
+            { "time": 0.8, "value": [0, 360, 0] }, { "time": 1, "value": [0, 450, 0] },
+            { "time": 1.2, "value": [0, 540, 0] }, { "time": 1.4, "value": [0, 630, 0] },
+            { "time": 1.6, "value": [0, 720, 0] }, { "time": 1.8, "value": [0, 810, 0] },
+            { "time": 2, "value": [0, 900, 0] }, { "time": 2.2, "value": [0, 990, 0] },
+            { "time": 2.4, "value": [0, 1080, 0] }, { "time": 2.6, "value": [0, 1170, 0] },
+            { "time": 2.8, "value": [0, 1260, 0] }, { "time": 3, "value": [0, 1350, 0] }
+          ] },
+          { "node": "starboard-rotor", "path": "rotation", "keys": [
+            { "time": 0, "value": [0, 90, 0] }, { "time": 0.2, "value": [0, 0, 0] },
+            { "time": 0.4, "value": [0, -90, 0] }, { "time": 0.6, "value": [0, -180, 0] },
+            { "time": 0.8, "value": [0, -270, 0] }, { "time": 1, "value": [0, -360, 0] },
+            { "time": 1.2, "value": [0, -450, 0] }, { "time": 1.4, "value": [0, -540, 0] },
+            { "time": 1.6, "value": [0, -630, 0] }, { "time": 1.8, "value": [0, -720, 0] },
+            { "time": 2, "value": [0, -810, 0] }, { "time": 2.2, "value": [0, -900, 0] },
+            { "time": 2.4, "value": [0, -990, 0] }, { "time": 2.6, "value": [0, -1080, 0] },
+            { "time": 2.8, "value": [0, -1170, 0] }, { "time": 3, "value": [0, -1260, 0] }
+          ] },
+          { "node": "scanner-gimbal", "path": "rotation", "keys": [
+            { "time": 0, "value": [8, 0, 0] }, { "time": 0.8, "value": [15, -32, 0] },
+            { "time": 1.6, "value": [23, 0, 0] }, { "time": 2.4, "value": [15, 32, 0] }
+          ] }
+        ]
+      },
+      {
+        "name": "scanner-lock", "duration": 0.7, "loop": false,
+        "tracks": [
+          { "node": "scanner-gimbal", "path": "rotation", "keys": [
+            { "time": 0, "value": [8, 0, 0] }, { "time": 0.47, "value": [24, -21, 0] }, { "time": 0.7, "value": [21, -17, 0] }
+          ] }
+        ]
+      }
+    ]
+  },
+  "vfx3d": {
+    "root": "mana-rift",
+    "materials": [
+      { "name": "rift-surface", "baseColor": [0.08, 0.062, 0.68, 0.5], "metallic": 0.05, "roughness": 0.3, "emissive": [0.1, 0.08, 0.46], "alphaMode": "BLEND", "doubleSided": true },
+      { "name": "ion-filament", "baseColor": [0.47, 0.14, 0.88, 1], "metallic": 0.08, "roughness": 0.35, "emissive": [0.61, 0.14, 1] },
+      { "name": "sparks", "baseColor": [0.12, 0.95, 0.91, 1], "metallic": 0, "roughness": 0.32, "emissive": [0.16, 0.95, 0.89] }
+    ],
+    "nodes": [
+      { "name": "rift-center", "translation": [0, 1.14, 0] },
+      { "name": "liquid-membrane", "parent": "rift-center", "primitive": { "type": "sphere", "size": [1.65, 2.14, 0.09], "material": "rift-surface" } },
+      { "name": "primary-filament", "parent": "rift-center", "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [1.82, 0.13, 2.29], "tube": 0.1, "material": "ion-filament" } },
+      { "name": "wavefront", "parent": "rift-center", "rotation": [90, 0, 0], "primitive": { "type": "torus", "size": [1.8, 0.024, 2.28], "tube": 0.065, "material": "sparks" } },
+      { "name": "orbit-pivot", "parent": "rift-center" },
+      { "name": "spark-up", "parent": "orbit-pivot", "translation": [0, 1.21, 0.13], "primitive": { "type": "sphere", "size": [0.1, 0.14, 0.1], "material": "sparks" } },
+      { "name": "spark-down", "parent": "orbit-pivot", "translation": [0.18, -1.09, -0.19], "primitive": { "type": "sphere", "size": [0.105, 0.09, 0.105], "material": "sparks" } },
+      { "name": "spark-side", "parent": "orbit-pivot", "translation": [-0.95, 0.1, 0.22], "primitive": { "type": "sphere", "size": [0.075, 0.075, 0.075], "material": "sparks" } }
+    ],
+    "animations": [
+      {
+        "name": "rift-cycle", "duration": 2.4, "loop": true,
+        "tracks": [
+          { "node": "liquid-membrane", "path": "scale", "keys": [
+            { "time": 0, "value": [0.94, 0.97, 0.5] }, { "time": 0.6, "value": [1.04, 1.02, 1.65] },
+            { "time": 1.2, "value": [0.98, 1.05, 1.1] }, { "time": 1.8, "value": [1.02, 0.96, 1.38] }
+          ] },
+          { "node": "wavefront", "path": "scale", "keys": [
+            { "time": 0, "value": [0.04, 0.04, 0.04] }, { "time": 0.65, "value": [1.08, 0.6, 1.08] },
+            { "time": 1.4, "value": [1.31, 0.33, 1.31] }, { "time": 1.85, "value": [1.42, 0.012, 1.42] },
+            { "time": 1.86, "value": [0.001, 0.001, 0.001] }, { "time": 2.4, "value": [0.04, 0.04, 0.04] }
+          ] },
+          { "node": "orbit-pivot", "path": "rotation", "keys": [
+            { "time": 0, "value": [0, 0, 0] }, { "time": 0.6, "value": [0, 0, 90] },
+            { "time": 1.2, "value": [0, 0, 180] }, { "time": 1.8, "value": [0, 0, 270] },
+            { "time": 2.4, "value": [0, 0, 360] }
+          ] }
+        ]
+      }
+    ]
+  },
+  "scene3d": {
+    "root": "desert-relay-court",
+    "materials": [
+      { "name": "sand", "baseColor": [0.47, 0.28, 0.12, 1], "metallic": 0, "roughness": 0.95 },
+      { "name": "sandstone", "baseColor": [0.61, 0.37, 0.18, 1], "metallic": 0, "roughness": 0.8 },
+      { "name": "oxide", "baseColor": [0.23, 0.079, 0.042, 1], "metallic": 0.46, "roughness": 0.53 },
+      { "name": "solar-glass", "baseColor": [0.03, 0.13, 0.27, 1], "metallic": 0.35, "roughness": 0.25 },
+      { "name": "signal-lamp", "baseColor": [0.087, 0.74, 0.55, 1], "metallic": 0.05, "roughness": 0.34, "emissive": [0.04, 0.72, 0.45] }
+    ],
+    "nodes": [
+      { "name": "court-sand", "primitive": { "type": "plane", "size": [12, 10], "material": "sand" } },
+      { "name": "access-walk", "translation": [0, 0.046, 1.75] },
+      { "name": "walk-south", "parent": "access-walk", "translation": [0, 0, 2.1], "primitive": { "type": "box", "size": [1.35, 0.1, 1], "material": "sandstone" } },
+      { "name": "walk-mid", "parent": "access-walk", "translation": [0, 0, 1.02], "primitive": { "type": "box", "size": [1.35, 0.1, 1], "material": "sandstone" } },
+      { "name": "walk-north", "parent": "access-walk", "translation": [0, 0, -0.06], "primitive": { "type": "box", "size": [1.35, 0.1, 1], "material": "sandstone" } },
+      { "name": "plinth", "translation": [0, 0.14, -0.57], "primitive": { "type": "cylinder", "size": [3.3, 0.28, 3.3], "material": "sandstone" } },
+      { "name": "relay-housing", "parent": "plinth", "translation": [0, 0.49, 0], "primitive": { "type": "box", "size": [1.45, 0.7, 1.15], "material": "oxide" } },
+      { "name": "relay-column", "parent": "relay-housing", "translation": [0, 0.62, 0], "primitive": { "type": "cylinder", "size": [0.3, 0.58, 0.3], "material": "oxide" } },
+      { "name": "relay-crown", "parent": "relay-column", "translation": [0, 0.27, 0], "primitive": { "type": "cone", "size": [0.82, 0.44, 0.82], "material": "oxide" } },
+      { "name": "relay-beacon", "parent": "relay-crown", "translation": [0, 0.235, 0], "primitive": { "type": "sphere", "size": [0.22, 0.22, 0.22], "material": "signal-lamp" } },
+      { "name": "left-array-post", "translation": [-3, 0.44, -0.6], "primitive": { "type": "box", "size": [0.17, 0.88, 0.17], "material": "oxide" } },
+      { "name": "right-array-post", "translation": [3, 0.44, -0.6], "primitive": { "type": "box", "size": [0.17, 0.88, 0.17], "material": "oxide" } },
+      { "name": "left-collector", "parent": "left-array-post", "translation": [0, 0.47, 0], "rotation": [20, 0, 0], "primitive": { "type": "box", "size": [1.6, 0.1, 1.04], "material": "solar-glass" } },
+      { "name": "right-collector", "parent": "right-array-post", "translation": [0, 0.47, 0], "rotation": [20, 0, 0], "primitive": { "type": "box", "size": [1.6, 0.1, 1.04], "material": "solar-glass" } },
+      { "name": "western-boulder", "translation": [-4.5, 0.22, 2.2], "rotation": [0, -22, 8], "primitive": { "type": "sphere", "size": [1.3, 0.63, 0.76], "material": "sandstone" } },
+      { "name": "eastern-boulder", "translation": [4.2, 0.1, -3.1], "rotation": [0, 36, -7], "primitive": { "type": "sphere", "size": [0.92, 0.44, 1.4], "material": "sandstone" } }
+    ]
+  }
+}

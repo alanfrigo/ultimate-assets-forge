@@ -1,0 +1,358 @@
+{
+  "fps": 24,
+  "clips": [
+    {
+      "name": "idle-loop",
+      "duration": 2,
+      "loop": true,
+      "tracks": [
+        {"joint": "hips", "path": "translation", "keys": [
+          {"time": 0, "value": [0, 0, 0]},
+          {"time": 0.5, "value": [0.006, 0.009, 0]},
+          {"time": 1, "value": [0, 0.013, 0]},
+          {"time": 1.5, "value": [-0.006, 0.004, 0]},
+          {"time": 2, "value": [0, 0, 0]}
+        ]},
+        {"joint": "hips", "path": "rotation", "keys": [
+          {"time": 0, "value": [0, 0, 0]},
+          {"time": 0.5, "value": [1, -1, -0.7]},
+          {"time": 1, "value": [0, 0, 0]},
+          {"time": 1.5, "value": [-1, 1, 0.7]},
+          {"time": 2, "value": [0, 0, 0]}
+        ]},
+        {"joint": "spine", "path": "rotation", "keys": [
+          {"time": 0, "value": [2, 0, 0]},
+          {"time": 0.5, "value": [0, 1, 1]},
+          {"time": 1, "value": [-2, 0, 0]},
+          {"time": 1.5, "value": [0, -1, -1]},
+          {"time": 2, "value": [2, 0, 0]}
+        ]},
+        {"joint": "head", "path": "rotation", "keys": [
+          {"time": 0, "value": [-1, 0, 0]},
+          {"time": 0.5, "value": [-1, -3, -1]},
+          {"time": 1, "value": [2, 0, 0]},
+          {"time": 1.5, "value": [0, 3, 1]},
+          {"time": 2, "value": [-1, 0, 0]}
+        ]},
+        {"joint": "upper-arm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [1, 0, 0]},
+          {"time": 0.5, "value": [3, 0, 1]},
+          {"time": 1.5, "value": [-1, 0, -1]},
+          {"time": 2, "value": [1, 0, 0]}
+        ]},
+        {"joint": "upper-arm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [1, 0, 0]},
+          {"time": 0.5, "value": [-1, 0, 1]},
+          {"time": 1.5, "value": [3, 0, -1]},
+          {"time": 2, "value": [1, 0, 0]}
+        ]},
+        {"joint": "forearm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [-6, 0, 0]},
+          {"time": 0.75, "value": [-8, 0, 0]},
+          {"time": 1.5, "value": [-5, 0, 0]},
+          {"time": 2, "value": [-6, 0, 0]}
+        ]},
+        {"joint": "forearm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-6, 0, 0]},
+          {"time": 0.75, "value": [-5, 0, 0]},
+          {"time": 1.5, "value": [-8, 0, 0]},
+          {"time": 2, "value": [-6, 0, 0]}
+        ]}
+      ]
+    },
+    {
+      "name": "walk-loop",
+      "duration": 1.2,
+      "loop": true,
+      "tracks": [
+        {"joint": "hips", "path": "translation", "keys": [
+          {"time": 0, "value": [0.006, -0.034, 0]},
+          {"time": 0.15, "value": [0.022, -0.051, 0]},
+          {"time": 0.3, "value": [0.029, -0.02, 0]},
+          {"time": 0.45, "value": [0.01, 0.007, 0]},
+          {"time": 0.6, "value": [-0.006, -0.034, 0]},
+          {"time": 0.75, "value": [-0.022, -0.051, 0]},
+          {"time": 0.9, "value": [-0.029, -0.02, 0]},
+          {"time": 1.05, "value": [-0.01, 0.007, 0]},
+          {"time": 1.2, "value": [0.006, -0.034, 0]}
+        ]},
+        {"joint": "hips", "path": "rotation", "keys": [
+          {"time": 0, "value": [1, -5, 0]},
+          {"time": 0.15, "value": [3, -3, -2]},
+          {"time": 0.3, "value": [2, 0, -3]},
+          {"time": 0.45, "value": [0, 3, -1]},
+          {"time": 0.6, "value": [1, 5, 0]},
+          {"time": 0.75, "value": [3, 3, 2]},
+          {"time": 0.9, "value": [2, 0, 3]},
+          {"time": 1.05, "value": [0, -3, 1]},
+          {"time": 1.2, "value": [1, -5, 0]}
+        ]},
+        {"joint": "spine", "path": "rotation", "keys": [
+          {"time": 0, "value": [3, 8, 0]},
+          {"time": 0.3, "value": [1, 0, 3]},
+          {"time": 0.6, "value": [3, -8, 0]},
+          {"time": 0.9, "value": [1, 0, -3]},
+          {"time": 1.2, "value": [3, 8, 0]}
+        ]},
+        {"joint": "head", "path": "rotation", "keys": [
+          {"time": 0, "value": [-3, -3, 0]},
+          {"time": 0.3, "value": [-2, 0, -1]},
+          {"time": 0.6, "value": [-3, 3, 0]},
+          {"time": 0.9, "value": [-2, 0, 1]},
+          {"time": 1.2, "value": [-3, -3, 0]}
+        ]},
+        {"joint": "upper-arm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [20, 0, 0]},
+          {"time": 0.15, "value": [16, 0, 0]},
+          {"time": 0.3, "value": [4, 0, 0]},
+          {"time": 0.45, "value": [-11, 0, 0]},
+          {"time": 0.6, "value": [-20, 0, 0]},
+          {"time": 0.75, "value": [-16, 0, 0]},
+          {"time": 0.9, "value": [-4, 0, 0]},
+          {"time": 1.05, "value": [11, 0, 0]},
+          {"time": 1.2, "value": [20, 0, 0]}
+        ]},
+        {"joint": "upper-arm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-20, 0, 0]},
+          {"time": 0.15, "value": [-16, 0, 0]},
+          {"time": 0.3, "value": [-4, 0, 0]},
+          {"time": 0.45, "value": [11, 0, 0]},
+          {"time": 0.6, "value": [20, 0, 0]},
+          {"time": 0.75, "value": [16, 0, 0]},
+          {"time": 0.9, "value": [4, 0, 0]},
+          {"time": 1.05, "value": [-11, 0, 0]},
+          {"time": 1.2, "value": [-20, 0, 0]}
+        ]},
+        {"joint": "forearm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [-9, 0, 0]},
+          {"time": 0.3, "value": [-17, 0, 0]},
+          {"time": 0.6, "value": [-28, 0, 0]},
+          {"time": 0.9, "value": [-17, 0, 0]},
+          {"time": 1.2, "value": [-9, 0, 0]}
+        ]},
+        {"joint": "forearm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-28, 0, 0]},
+          {"time": 0.3, "value": [-17, 0, 0]},
+          {"time": 0.6, "value": [-9, 0, 0]},
+          {"time": 0.9, "value": [-17, 0, 0]},
+          {"time": 1.2, "value": [-28, 0, 0]}
+        ]},
+        {"joint": "thigh-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [-27, 0, 0]},
+          {"time": 0.15, "value": [-23, 0, 0]},
+          {"time": 0.3, "value": [-2, 0, 0]},
+          {"time": 0.45, "value": [17, 0, 0]},
+          {"time": 0.6, "value": [23, 0, 0]},
+          {"time": 0.75, "value": [6, 0, 0]},
+          {"time": 0.9, "value": [-15, 0, 0]},
+          {"time": 1.05, "value": [-28, 0, 0]},
+          {"time": 1.2, "value": [-27, 0, 0]}
+        ]},
+        {"joint": "thigh-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [23, 0, 0]},
+          {"time": 0.15, "value": [6, 0, 0]},
+          {"time": 0.3, "value": [-15, 0, 0]},
+          {"time": 0.45, "value": [-28, 0, 0]},
+          {"time": 0.6, "value": [-27, 0, 0]},
+          {"time": 0.75, "value": [-23, 0, 0]},
+          {"time": 0.9, "value": [-2, 0, 0]},
+          {"time": 1.05, "value": [17, 0, 0]},
+          {"time": 1.2, "value": [23, 0, 0]}
+        ]},
+        {"joint": "shin-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [5, 0, 0]},
+          {"time": 0.15, "value": [31, 0, 0]},
+          {"time": 0.3, "value": [10, 0, 0]},
+          {"time": 0.45, "value": [3, 0, 0]},
+          {"time": 0.6, "value": [14, 0, 0]},
+          {"time": 0.75, "value": [50, 0, 0]},
+          {"time": 0.9, "value": [61, 0, 0]},
+          {"time": 1.05, "value": [26, 0, 0]},
+          {"time": 1.2, "value": [5, 0, 0]}
+        ]},
+        {"joint": "shin-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [14, 0, 0]},
+          {"time": 0.15, "value": [50, 0, 0]},
+          {"time": 0.3, "value": [61, 0, 0]},
+          {"time": 0.45, "value": [26, 0, 0]},
+          {"time": 0.6, "value": [5, 0, 0]},
+          {"time": 0.75, "value": [31, 0, 0]},
+          {"time": 0.9, "value": [10, 0, 0]},
+          {"time": 1.05, "value": [3, 0, 0]},
+          {"time": 1.2, "value": [14, 0, 0]}
+        ]},
+        {"joint": "foot-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [10, 0, 0]},
+          {"time": 0.15, "value": [-11, 0, 0]},
+          {"time": 0.3, "value": [-10, 0, 0]},
+          {"time": 0.45, "value": [-6, 0, 0]},
+          {"time": 0.6, "value": [-11, 0, 0]},
+          {"time": 0.75, "value": [-28, 0, 0]},
+          {"time": 0.9, "value": [-48, 0, 0]},
+          {"time": 1.05, "value": [-6, 0, 0]},
+          {"time": 1.2, "value": [10, 0, 0]}
+        ]},
+        {"joint": "foot-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-11, 0, 0]},
+          {"time": 0.15, "value": [-28, 0, 0]},
+          {"time": 0.3, "value": [-48, 0, 0]},
+          {"time": 0.45, "value": [-6, 0, 0]},
+          {"time": 0.6, "value": [10, 0, 0]},
+          {"time": 0.75, "value": [-11, 0, 0]},
+          {"time": 0.9, "value": [-10, 0, 0]},
+          {"time": 1.05, "value": [-6, 0, 0]},
+          {"time": 1.2, "value": [-11, 0, 0]}
+        ]}
+      ]
+    },
+    {
+      "name": "run-loop",
+      "duration": 0.8,
+      "loop": true,
+      "tracks": [
+        {"joint": "hips", "path": "translation", "keys": [
+          {"time": 0, "value": [0.009, -0.055, 0]},
+          {"time": 0.1, "value": [0.019, -0.08, 0]},
+          {"time": 0.2, "value": [0.02, 0.005, 0]},
+          {"time": 0.3, "value": [0.008, 0.055, 0]},
+          {"time": 0.4, "value": [-0.009, -0.055, 0]},
+          {"time": 0.5, "value": [-0.019, -0.08, 0]},
+          {"time": 0.6, "value": [-0.02, 0.005, 0]},
+          {"time": 0.7, "value": [-0.008, 0.055, 0]},
+          {"time": 0.8, "value": [0.009, -0.055, 0]}
+        ]},
+        {"joint": "hips", "path": "rotation", "keys": [
+          {"time": 0, "value": [6, -9, 0]},
+          {"time": 0.1, "value": [9, -5, -3]},
+          {"time": 0.2, "value": [6, 1, -3]},
+          {"time": 0.3, "value": [7, 6, -1]},
+          {"time": 0.4, "value": [6, 9, 0]},
+          {"time": 0.5, "value": [9, 5, 3]},
+          {"time": 0.6, "value": [6, -1, 3]},
+          {"time": 0.7, "value": [7, -6, 1]},
+          {"time": 0.8, "value": [6, -9, 0]}
+        ]},
+        {"joint": "spine", "path": "rotation", "keys": [
+          {"time": 0, "value": [11, 13, 0]},
+          {"time": 0.1, "value": [14, 6, 3]},
+          {"time": 0.2, "value": [10, -2, 3]},
+          {"time": 0.3, "value": [8, -9, 1]},
+          {"time": 0.4, "value": [11, -13, 0]},
+          {"time": 0.5, "value": [14, -6, -3]},
+          {"time": 0.6, "value": [10, 2, -3]},
+          {"time": 0.7, "value": [8, 9, -1]},
+          {"time": 0.8, "value": [11, 13, 0]}
+        ]},
+        {"joint": "head", "path": "rotation", "keys": [
+          {"time": 0, "value": [-12, -4, 0]},
+          {"time": 0.2, "value": [-10, 1, -1]},
+          {"time": 0.4, "value": [-12, 4, 0]},
+          {"time": 0.6, "value": [-10, -1, 1]},
+          {"time": 0.8, "value": [-12, -4, 0]}
+        ]},
+        {"joint": "upper-arm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [37, 0, 0]},
+          {"time": 0.1, "value": [26, 0, 0]},
+          {"time": 0.2, "value": [-2, 0, 0]},
+          {"time": 0.3, "value": [-27, 0, 0]},
+          {"time": 0.4, "value": [-36, 0, 0]},
+          {"time": 0.5, "value": [-25, 0, 0]},
+          {"time": 0.6, "value": [1, 0, 0]},
+          {"time": 0.7, "value": [27, 0, 0]},
+          {"time": 0.8, "value": [37, 0, 0]}
+        ]},
+        {"joint": "upper-arm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-36, 0, 0]},
+          {"time": 0.1, "value": [-25, 0, 0]},
+          {"time": 0.2, "value": [1, 0, 0]},
+          {"time": 0.3, "value": [27, 0, 0]},
+          {"time": 0.4, "value": [37, 0, 0]},
+          {"time": 0.5, "value": [26, 0, 0]},
+          {"time": 0.6, "value": [-2, 0, 0]},
+          {"time": 0.7, "value": [-27, 0, 0]},
+          {"time": 0.8, "value": [-36, 0, 0]}
+        ]},
+        {"joint": "forearm-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [-56, 0, 0]},
+          {"time": 0.2, "value": [-68, 0, 0]},
+          {"time": 0.4, "value": [-86, 0, 0]},
+          {"time": 0.6, "value": [-72, 0, 0]},
+          {"time": 0.8, "value": [-56, 0, 0]}
+        ]},
+        {"joint": "forearm-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-86, 0, 0]},
+          {"time": 0.2, "value": [-72, 0, 0]},
+          {"time": 0.4, "value": [-56, 0, 0]},
+          {"time": 0.6, "value": [-68, 0, 0]},
+          {"time": 0.8, "value": [-86, 0, 0]}
+        ]},
+        {"joint": "thigh-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [-39, 0, 0]},
+          {"time": 0.1, "value": [-26, 0, 0]},
+          {"time": 0.2, "value": [4, 0, 0]},
+          {"time": 0.3, "value": [31, 0, 0]},
+          {"time": 0.4, "value": [20, 0, 0]},
+          {"time": 0.5, "value": [5, 0, 0]},
+          {"time": 0.6, "value": [-26, 0, 0]},
+          {"time": 0.7, "value": [-48, 0, 0]},
+          {"time": 0.8, "value": [-39, 0, 0]}
+        ]},
+        {"joint": "thigh-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [20, 0, 0]},
+          {"time": 0.1, "value": [5, 0, 0]},
+          {"time": 0.2, "value": [-26, 0, 0]},
+          {"time": 0.3, "value": [-48, 0, 0]},
+          {"time": 0.4, "value": [-39, 0, 0]},
+          {"time": 0.5, "value": [-26, 0, 0]},
+          {"time": 0.6, "value": [4, 0, 0]},
+          {"time": 0.7, "value": [31, 0, 0]},
+          {"time": 0.8, "value": [20, 0, 0]}
+        ]},
+        {"joint": "shin-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [9, 0, 0]},
+          {"time": 0.1, "value": [42, 0, 0]},
+          {"time": 0.2, "value": [25, 0, 0]},
+          {"time": 0.3, "value": [13, 0, 0]},
+          {"time": 0.4, "value": [78, 0, 0]},
+          {"time": 0.5, "value": [95, 0, 0]},
+          {"time": 0.6, "value": [64, 0, 0]},
+          {"time": 0.7, "value": [34, 0, 0]},
+          {"time": 0.8, "value": [9, 0, 0]}
+        ]},
+        {"joint": "shin-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [78, 0, 0]},
+          {"time": 0.1, "value": [95, 0, 0]},
+          {"time": 0.2, "value": [64, 0, 0]},
+          {"time": 0.3, "value": [34, 0, 0]},
+          {"time": 0.4, "value": [9, 0, 0]},
+          {"time": 0.5, "value": [42, 0, 0]},
+          {"time": 0.6, "value": [25, 0, 0]},
+          {"time": 0.7, "value": [13, 0, 0]},
+          {"time": 0.8, "value": [78, 0, 0]}
+        ]},
+        {"joint": "foot-l", "path": "rotation", "keys": [
+          {"time": 0, "value": [18, 0, 0]},
+          {"time": 0.1, "value": [-21, 0, 0]},
+          {"time": 0.2, "value": [-20, 0, 0]},
+          {"time": 0.3, "value": [-13, 0, 0]},
+          {"time": 0.4, "value": [-38, 0, 0]},
+          {"time": 0.5, "value": [-52, 0, 0]},
+          {"time": 0.6, "value": [-47, 0, 0]},
+          {"time": 0.7, "value": [0, 0, 0]},
+          {"time": 0.8, "value": [18, 0, 0]}
+        ]},
+        {"joint": "foot-r", "path": "rotation", "keys": [
+          {"time": 0, "value": [-38, 0, 0]},
+          {"time": 0.1, "value": [-52, 0, 0]},
+          {"time": 0.2, "value": [-47, 0, 0]},
+          {"time": 0.3, "value": [0, 0, 0]},
+          {"time": 0.4, "value": [18, 0, 0]},
+          {"time": 0.5, "value": [-21, 0, 0]},
+          {"time": 0.6, "value": [-20, 0, 0]},
+          {"time": 0.7, "value": [-13, 0, 0]},
+          {"time": 0.8, "value": [-38, 0, 0]}
+        ]}
+      ]
+    }
+  ]
+}

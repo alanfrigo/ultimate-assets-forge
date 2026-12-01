@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <title>Ultimate Assets Forge</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><strong>Ultimate Assets Forge</strong><span>Estúdio local</span><a href="/benchmarks">Benchmarks e comparativos</a><a href="/benchmarks/pipelines-3d">Pipelines 3D</a><a href="/benchmarks/blender-mcp">BlenderMCP</a><a href="/benchmarks/prompt-workflow">Prompts e workflows</a></div></header>
+  <main class="wrap workspace">
+    <section class="panel" aria-labelledby="create-title">
+      <h1 id="create-title">Criar asset</h1>
+      <form id="forge" aria-describedby="form-status">
+        <div class="pair">
+          <label>Nome <input name="name" required maxlength="64" pattern="[a-z0-9][a-z0-9\-]{0,63}" placeholder="ex: inimigo-01" aria-describedby="name-hint"><small id="name-hint">1–64 caracteres: letras minúsculas ASCII, números e hífen.</small></label>
+          <label>Categoria <select name="kind" required>
+            <option value="sprite">Sprite</option><option value="animation2d">Animação 2D</option><option value="vfx2d">Efeito visual 2D</option><option value="hud">Interface / HUD</option><option value="tiles">Tiles</option><option value="scene2d">Cena 2D</option><option value="mesh">Malha 3D</option><option value="animation3d">Animação 3D</option><option value="vfx3d">Efeito visual 3D</option><option value="scene3d">Cena 3D</option><option value="sfx">Efeito sonoro</option><option value="music">Música</option>
+          </select></label>
+          <label>Estilo <input name="style" maxlength="120" placeholder="ex: pixel art" aria-describedby="style-hint"><small id="style-hint">Opcional, até 120 caracteres.</small></label>
+          <label>Semente <input name="seed" type="number" min="0" max="4294967295" step="1" value="0" required aria-describedby="seed-hint"><small id="seed-hint">Inteiro de 0 a 4294967295.</small></label>
+        </div>
+        <label>Modo <select name="provider" aria-describedby="mode-hint">
+          <option value="recipe">Receita</option><option value="claude">Claude</option><option value="codex">Codex</option><option value="comfy">ComfyUI</option>
+        </select></label>
+        <p id="mode-hint" class="hint"></p>
+        <div id="recipe-fields" class="fields">
+          <label>Receita JSON <textarea name="recipe" rows="13" required spellcheck="false" aria-describedby="example-status"></textarea></label>
+          <div class="actions"><button type="button" id="load-example">Carregar exemplo</button><small id="example-status" role="status"></small></div>
+        </div>
+        <div id="prompt-fields" class="fields" hidden>
+          <label>Descrição (prompt) <textarea name="prompt" rows="6" maxlength="6000" aria-describedby="prompt-hint"></textarea><small id="prompt-hint">Obrigatória, até 6000 caracteres.</small></label>
+          <div class="actions">
+            <button type="button" id="enhance-prompt">Aprimorar prompt</button>
+            <button type="button" id="restore-prompt" hidden>Restaurar original</button>
+            <small id="enhancement-status" role="status" aria-atomic="true"></small>
+          </div>
+          <label id="model-field">Modelo <input name="model" placeholder="Padrão do provedor" aria-describedby="model-hint"><small id="model-hint">Opcional. Informe um modelo disponível no provedor selecionado.</small></label>
+        </div>
+        <div id="comfy-fields" class="fields" hidden>
+          <label>Abrir plano JSON <input type="file" id="plan-file" accept=".json,application/json"></label>
+          <label>Plano JSON <textarea name="plan" rows="13" spellcheck="false" aria-describedby="mode-hint file-status"></textarea></label>
+          <small id="file-status" role="status"></small>
+        </div>
+        <div class="actions"><button type="submit" class="primary" id="submit">Gerar asset</button><p id="form-status" role="status" aria-atomic="true"></p></div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="gallery-title">
+      <div class="section-head"><h2 id="gallery-title">Jobs e galeria</h2><button type="button" id="refresh">Atualizar</button></div>
+      <p id="gallery-status" class="hint" role="status" aria-atomic="true">Carregando jobs…</p>
+      <details class="compare">
+        <summary>Comparar duas execuções</summary>
+        <div class="pair">
+          <label>Execução A <select id="compare-left"><option value="">Selecione um job</option></select></label>
+          <label>Execução B <select id="compare-right"><option value="">Selecione um job</option></select></label>
+        </div>
+        <div id="comparison" class="pair comparison"></div>
+      </details>
+      <ul id="jobs" class="jobs" aria-label="Jobs recentes"></ul>
+    </section>
+    <section class="panel staged" aria-label="Produção 3D">
+      <details id="staged-3d">
+        <summary>Produção 3D · candidatas e checkpoints</summary>
+        <p class="hint">Aprove a referência antes de usar a GPU na geometria. Forma e pintura são retomáveis separadamente.</p>
+        <form>
+          <div class="pair">
+            <label>ID do item <input name="id" required maxlength="64" pattern="[a-z0-9][a-z0-9\-]{0,63}" placeholder="ex: robo-minerador"></label>
+            <label>Seed inicial <input name="seed" type="number" required min="0" max="4294967295" step="1" value="42"></label>
+          </div>
+          <label>Descrição <textarea name="prompt" required rows="3" maxlength="6000"></textarea></label>
+          <div class="actions">
+            <button type="submit" class="primary">Criar item 3D</button>
+            <button type="button" data-refresh>Atualizar itens</button>
+          </div>
+          <p role="status" class="hint" aria-atomic="true"></p>
+        </form>
+        <ul class="jobs" aria-label="Itens e candidatas 3D"></ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

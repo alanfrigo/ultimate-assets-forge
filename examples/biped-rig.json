@@ -1,0 +1,19 @@
+{
+  "name": "robot-rig",
+  "joints": [
+    { "name": "root", "head": [0, 0, 0], "tail": [0, 0.12, 0], "deform": false },
+    { "name": "hips", "parent": "root", "head": [0, 0.76, 0], "tail": [0, 0.92, 0], "radius": 0.29 },
+    { "name": "spine", "parent": "hips", "head": [0, 0.92, 0], "tail": [0, 1.31, 0], "radius": 0.35 },
+    { "name": "head", "parent": "spine", "head": [0, 1.31, 0], "tail": [0, 1.76, 0], "radius": 0.435 },
+    { "name": "upper-arm-l", "parent": "spine", "head": [0.385, 1.205, 0], "tail": [0.54, 0.94, 0.015], "radius": 0.17 },
+    { "name": "forearm-l", "parent": "upper-arm-l", "head": [0.54, 0.94, 0.015], "tail": [0.6, 0.66, 0.045], "radius": 0.163 },
+    { "name": "upper-arm-r", "parent": "spine", "head": [-0.385, 1.205, 0], "tail": [-0.54, 0.94, 0.015], "radius": 0.17 },
+    { "name": "forearm-r", "parent": "upper-arm-r", "head": [-0.54, 0.94, 0.015], "tail": [-0.6, 0.66, 0.045], "radius": 0.163 },
+    { "name": "thigh-l", "parent": "hips", "head": [0.195, 0.755, 0], "tail": [0.195, 0.435, 0.025], "radius": 0.157 },
+    { "name": "shin-l", "parent": "thigh-l", "head": [0.195, 0.435, 0.025], "tail": [0.195, 0.115, 0], "radius": 0.148 },
+    { "name": "foot-l", "parent": "shin-l", "head": [0.195, 0.115, 0], "tail": [0.195, 0.075, 0.22], "radius": 0.163 },
+    { "name": "thigh-r", "parent": "hips", "head": [-0.195, 0.755, 0], "tail": [-0.195, 0.435, 0.025], "radius": 0.157 },
+    { "name": "shin-r", "parent": "thigh-r", "head": [-0.195, 0.435, 0.025], "tail": [-0.195, 0.115, 0], "radius": 0.148 },
+    { "name": "foot-r", "parent": "shin-r", "head": [-0.195, 0.115, 0], "tail": [-0.195, 0.075, 0.22], "radius": 0.163 }
+  ]
+}

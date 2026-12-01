@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "seed": 42,
+  "includes": ["quality-subjects.json"],
+  "cases": [
+    { "id": "sprite-pixel", "kind": "sprite", "style": "Pixel art", "role": "prop", "archetype": "Cristal colecionável", "label": "Cristal em grade 32 px", "example": true, "options": { "requireAlpha": true } },
+    { "id": "sprite-ilustrado", "kind": "sprite", "style": "Ilustração flat", "role": "prop", "archetype": "Poção consumível", "label": "Ícone de poção 128 px", "options": { "requireAlpha": true }, "recipe": {
+      "width": 128, "height": 128, "pivot": { "x": 64, "y": 109 }, "layers": [
+        { "id": "sombra", "shapes": [{ "type": "ellipse", "x": 24, "y": 103, "width": 80, "height": 14, "fill": "#22152D40" }] },
+        { "id": "frasco", "shapes": [
+          { "type": "ellipse", "x": 26, "y": 39, "width": 76, "height": 70, "fill": "#241737" },
+          { "type": "rect", "x": 50, "y": 23, "width": 28, "height": 28, "fill": "#241737" },
+          { "type": "rect", "x": 47, "y": 18, "width": 34, "height": 13, "fill": "#D9A875" },
+          { "type": "ellipse", "x": 34, "y": 52, "width": 60, "height": 49, "fill": "#A72058" },
+          { "type": "ellipse", "x": 35, "y": 52, "width": 55, "height": 31, "fill": "#ED4491" },
+          { "type": "ellipse", "x": 43, "y": 58, "width": 17, "height": 8, "fill": "#FFDCE9" },
+          { "type": "ellipse", "x": 69, "y": 74, "width": 8, "height": 8, "fill": "#FF90B9" }
+        ] }
+      ]
+    } },
+    { "id": "animacao2d-propulsao", "kind": "animation2d", "style": "Pixel art", "role": "character", "archetype": "Robô voador", "label": "Propulsão com antecipação e ápice", "example": true, "options": { "requireAlpha": true, "loop": true } },
+    { "id": "vfx2d-impacto", "kind": "vfx2d", "style": "Pixel art", "label": "Impacto e dissipação", "example": true, "options": { "requireAlpha": true } },
+    { "id": "hud-sci-fi", "kind": "hud", "style": "Sci-fi flat", "label": "HUD de blindagem: contraste medido", "example": true, "options": { "requireAlpha": true, "contrast": { "foreground": [20, 20], "background": [14, 16], "minRatio": 3 } } },
+    { "id": "tiles-terreno", "kind": "tiles", "style": "Pixel art", "label": "Tiles de terreno, água e detalhes", "example": true, "options": { "seamlessTiles": [1, 2, 3] } },
+    { "id": "ambiente2d-crepusculo", "kind": "scene2d", "style": "Pixel art", "label": "Cenário multicamadas ao crepúsculo", "example": true },
+    { "id": "mesh-lanterna", "kind": "mesh", "style": "Low-poly estilizado", "role": "prop", "archetype": "Lanterna de mineração", "label": "Lanterna de mineração", "example": true },
+    { "id": "mesh-robo-voxel", "kind": "mesh", "style": "Voxel estilizado", "role": "character", "archetype": "Robô bípede em blocos", "label": "Robô montado com blocos", "options": { "expectClosed": true }, "recipe": {
+      "root": "voxel-robot", "materials": [
+        { "name": "body", "baseColor": [0.08, 0.48, 0.49, 1], "metallic": 0, "roughness": 0.8 },
+        { "name": "dark", "baseColor": [0.05, 0.09, 0.13, 1], "metallic": 0, "roughness": 0.85 },
+        { "name": "light", "baseColor": [1, 0.49, 0.09, 1], "emissive": [0.25, 0.07, 0.01], "metallic": 0, "roughness": 0.45 }
+      ], "nodes": [
+        { "name": "body", "translation": [0, 0.60, 0], "primitive": { "type": "box", "size": [0.55, 0.50, 0.32], "material": "body" } },
+        { "name": "head", "translation": [0, 1.06, 0], "primitive": { "type": "box", "size": [0.46, 0.35, 0.40], "material": "body" } },
+        { "name": "eye-l", "translation": [-0.12, 1.11, 0.20], "primitive": { "type": "box", "size": [0.11, 0.11, 0.08], "material": "light" } },
+        { "name": "eye-r", "translation": [0.12, 1.11, 0.20], "primitive": { "type": "box", "size": [0.11, 0.11, 0.08], "material": "light" } },
+        { "name": "arm-l", "translation": [-0.40, 0.56, 0], "primitive": { "type": "box", "size": [0.19, 0.37, 0.22], "material": "dark" } },
+        { "name": "arm-r", "translation": [0.40, 0.56, 0], "primitive": { "type": "box", "size": [0.19, 0.37, 0.22], "material": "dark" } },
+        { "name": "leg-l", "translation": [-0.16, 0.17, 0.03], "primitive": { "type": "box", "size": [0.21, 0.34, 0.28], "material": "dark" } },
+        { "name": "leg-r", "translation": [0.16, 0.17, 0.03], "primitive": { "type": "box", "size": [0.21, 0.34, 0.28], "material": "dark" } }
+      ]
+    } },
+    { "id": "animacao3d-drone", "kind": "animation3d", "style": "Hard-surface estilizado", "role": "character", "archetype": "Drone de reconhecimento", "label": "Drone: hover e aquisição de alvo", "example": true, "options": { "expectMotion": true } },
+    { "id": "vfx3d-portal", "kind": "vfx3d", "style": "Fantasia emissiva", "label": "Portal, onda e faíscas animadas", "example": true, "options": { "expectMotion": true } },
+    { "id": "ambiente3d-rele", "kind": "scene3d", "style": "Low-poly estilizado", "label": "Ambiente modular de relé solar", "example": true },
+    { "id": "sfx-impacto", "kind": "sfx", "style": "Síntese de impacto", "label": "Ataque, corpo e cauda", "example": true, "options": { "expectedChannels": 2, "expectedSampleRate": 48000 } },
+    { "id": "musica-loop", "kind": "music", "style": "Trilha eletrônica", "label": "Loop musical de oito batidas", "example": true, "options": { "requiresLoop": true, "expectedChannels": 2, "expectedSampleRate": 48000, "maxLoopStep": 0.005, "maxLoopSlopeChange": 0.005 } },
+    { "id": "textura-ladrilho", "kind": "texture", "style": "Material procedural estilizado", "label": "Piso verde em resolução nativa de 64 px", "options": { "maxEdge": 64 }, "recipe": {
+      "width": 64, "height": 64, "layers": [{ "id": "albedo", "shapes": [
+        { "type": "rect", "x": 0, "y": 0, "width": 64, "height": 64, "fill": "#1E3633" },
+        { "type": "rect", "x": 2, "y": 2, "width": 60, "height": 60, "fill": "#4A7866" },
+        { "type": "rect", "x": 2, "y": 2, "width": 60, "height": 4, "fill": "#7DB28B" },
+        { "type": "rect", "x": 4, "y": 58, "width": 58, "height": 4, "fill": "#30584C" },
+        { "type": "ellipse", "x": 23, "y": 22, "width": 18, "height": 18, "fill": "#3F6D5C" }
+      ] }]
+    } },
+    { "id": "bau-pbr-mesh-master", "kind": "mesh", "style": "Prop pintado PBR", "role": "prop", "archetype": "Baú de madeira e metal", "group": "bau-geometria", "label": "Baú PBR · pintado, após reparo de topologia", "asset": "../out/benchmark/pipelines-3d/repair/bau-bruto/asset.glb", "options": { "expectClosed": true }, "optional": true },
+    { "id": "bau-pbr-mesh", "kind": "mesh", "style": "Prop pintado PBR", "role": "prop", "archetype": "Baú de madeira e metal", "group": "bau-geometria", "label": "Baú PBR · decimado, após reparo de topologia", "asset": "../out/benchmark/pipelines-3d/repair/bau-preparado/asset.glb", "options": { "expectClosed": true }, "optional": true },
+    { "id": "bau-pbr-1024", "kind": "texture", "style": "Prop pintado PBR", "group": "bau-texturas", "label": "Baú · referência PBR de 1.024 px", "asset": "../out/refined-run/prepared/bau-pbr-8k.glb", "options": { "maxEdge": 1024 }, "optional": true },
+    { "id": "bau-pbr-512", "kind": "texture", "style": "Prop pintado PBR", "group": "bau-texturas", "label": "Baú · PBR a 512 px", "asset": "../out/prepared/optimized-render/bau-pbr-512.glb", "reference": "../out/refined-run/prepared/bau-pbr-8k.glb", "options": { "maxEdge": 512 }, "optional": true },
+    { "id": "bau-pbr-256", "kind": "texture", "style": "Prop pintado PBR", "group": "bau-texturas", "label": "Baú · PBR a 256 px", "asset": "../out/prepared/optimized-render/bau-pbr-256.glb", "reference": "../out/refined-run/prepared/bau-pbr-8k.glb", "options": { "maxEdge": 256 }, "optional": true },
+    { "id": "bipede-antes", "kind": "animation3d", "style": "Bípede estilizado com skin", "role": "character", "archetype": "Bípede humanoide com rig", "group": "bipede-rig", "label": "Bípede · rig e superfícies originais", "asset": "../out/prepared/final/biped-skinned.glb", "options": { "expectMotion": true }, "optional": true },
+    { "id": "bipede-batched", "kind": "animation3d", "style": "Bípede estilizado com skin", "role": "character", "archetype": "Bípede humanoide com rig", "group": "bipede-rig", "label": "Bípede · rig com superfícies consolidadas", "asset": "../out/prepared/optimized-render/biped-batched.glb", "options": { "expectMotion": true }, "optional": true }
+  ]
+}

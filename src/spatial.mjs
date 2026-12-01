@@ -1,6 +1,7 @@
 const slug = { type: 'string', pattern: '^[a-z][a-z0-9_-]{0,47}(?![\\s\\S])' };
 const boolean = { type: 'boolean' };
 const number = (minimum, maximum) => ({ type: 'number', minimum, maximum });
+const integer = (minimum, maximum) => ({ type: 'integer', minimum, maximum });
 const array = (items, minItems, maxItems) => ({ type: 'array', items, minItems, maxItems });
 const vector = (length, minimum, maximum) => array(number(minimum, maximum), length, length);
 const object = (properties, required) => ({ type: 'object', properties, required, additionalProperties: false });
@@ -20,14 +21,49 @@ const material = object({
   alphaCutoff: { ...number(0, 1), description: 'Only valid with alphaMode MASK.' },
   doubleSided: boolean,
 }, ['name', 'baseColor', 'metallic', 'roughness']);
+// Tessellation defaults keep recipes without these fields byte-identical.
+const SPHERE_SEGMENTS = 24, ROUND_SEGMENTS = 24, TORUS_SEGMENTS = 32, TORUS_TUBE_SEGMENTS = 12;
+const sphereStacks = segments => Math.max(3, Math.round(segments / 2));
+
+export function primitiveTriangles({ type, segments, tubeSegments }) {
+  if (type === 'box') return 12;
+  if (type === 'plane') return 2;
+  if (type === 'sphere') {
+    const sides = segments ?? SPHERE_SEGMENTS;
+    return 2 * sides * (sphereStacks(sides) - 1);
+  }
+  if (type === 'cylinder') return 4 * (segments ?? ROUND_SEGMENTS);
+  if (type === 'cone') return 2 * (segments ?? ROUND_SEGMENTS);
+  if (type === 'torus') return 2 * (segments ?? TORUS_SEGMENTS) * (tubeSegments ?? TORUS_TUBE_SEGMENTS);
+  fail('primitive.type', `unsupported primitive ${type}`);
+}
+
+const cost = {
+  box: 'Costs exactly 12 triangles.',
+  plane: 'Costs exactly 2 triangles.',
+  sphere: 'Costs 2*segments*(stacks-1) triangles, stacks = max(3, round(segments/2)): 6 -> 24, 8 -> 48, 12 -> 120, 16 -> 224, 24 (default) -> 528.',
+  cylinder: 'Costs 4*segments triangles (side quads plus both caps): 6 -> 24, 8 -> 32, 24 (default) -> 96.',
+  cone: 'Costs 2*segments triangles (side plus base cap): 6 -> 12, 8 -> 16, 24 (default) -> 48.',
+  torus: 'Costs 2*segments*tubeSegments triangles: 8x4 -> 64, 12x6 -> 144, 32x12 (default) -> 768.',
+};
+const tessellation = {
+  sphere: { segments: { ...integer(6, 24), description: `Radial sides (default ${SPHERE_SEGMENTS}); stacks derive from it. ${cost.sphere}` } },
+  cylinder: { segments: { ...integer(3, 24), description: `Radial sides (default ${ROUND_SEGMENTS}); 6 gives a hexagonal pipe. ${cost.cylinder}` } },
+  cone: { segments: { ...integer(3, 24), description: `Radial sides (default ${ROUND_SEGMENTS}). ${cost.cone}` } },
+  torus: {
+    segments: { ...integer(6, 32), description: `Sides around the ring (default ${TORUS_SEGMENTS}). ${cost.torus}` },
+    tubeSegments: { ...integer(3, 12), description: `Sides around the tube cross-section (default ${TORUS_TUBE_SEGMENTS}). ${cost.torus}` },
+  },
+};
 const primitive = {
   oneOf: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'plane'].map(type => object({
-    type: { const: type },
+    type: { const: type, description: cost[type] },
     material: slug,
     size: { ...vector(type === 'plane' ? 2 : 3, 0.001, 100), description: type === 'plane'
       ? 'Full width and depth in meters of a centered, upwards-facing XZ plane.'
       : 'Full outer XYZ dimensions in meters of the centered primitive.' },
     ...(type === 'torus' ? { tube: { ...number(0.06, 0.45), description: 'Cross-section radius as a fraction of the outer XZ radius; defaults to 0.2.' } } : {}),
+    ...tessellation[type],
   }, ['type', 'material', 'size'])),
 };
 const MAX_DEPTH = 12;
@@ -107,6 +143,10 @@ function validate(schema, value, path) {
     if (!Number.isFinite(value) || value < schema.minimum || value > schema.maximum) {
       fail(path, `expected a finite number in [${schema.minimum}, ${schema.maximum}]`);
     }
+  } else if (schema.type === 'integer') {
+    if (!Number.isInteger(value) || value < schema.minimum || value > schema.maximum) {
+      fail(path, `expected an integer in [${schema.minimum}, ${schema.maximum}]`);
+    }
   } else if (schema.type === 'string') {
     if (typeof value !== 'string' || !new RegExp(schema.pattern).test(value)) fail(path, 'expected a lowercase ASCII slug (1–48 characters)');
   } else if (schema.type === 'boolean') {
@@ -161,7 +201,7 @@ function multiply(a, b) {
   return result;
 }
 
-function geometry({ type, size, tube }) {
+function geometry({ type, size, tube, segments, tubeSegments }) {
   const positions = [], normals = [], indices = [];
   const vertex = (x, y, z, nx, ny, nz) => {
     const index = positions.length / 3;
@@ -172,7 +212,7 @@ function geometry({ type, size, tube }) {
   };
   const quad = (a, b, c, d) => indices.push(a, b, c, a, c, d);
   const [rx, ry, rz] = type === 'plane' ? [size[0] / 2, 0, size[1] / 2] : size.map(n => n / 2);
-  const sides = 24;
+  const sides = segments ?? (type === 'sphere' ? SPHERE_SEGMENTS : ROUND_SEGMENTS);
   if (type === 'box' || type === 'plane') {
     const radii = [rx, ry, rz];
     const face = (axis, sign, uAxis, uSign, vAxis, vSign) => {
@@ -196,7 +236,7 @@ function geometry({ type, size, tube }) {
       face(2, -1, 0, -1, 1, 1);
     }
   } else if (type === 'sphere') {
-    const stacks = 12;
+    const stacks = sphereStacks(sides);
     const bottom = vertex(0, -ry, 0, 0, -1, 0);
     for (let i = 1; i < stacks; i++) {
       const latitude = Math.PI * (i / stacks - 0.5);
@@ -249,7 +289,7 @@ function geometry({ type, size, tube }) {
     cap(-1);
     if (!cone) cap(1);
   } else if (type === 'torus') {
-    const majorSteps = 32, minorSteps = 12;
+    const majorSteps = segments ?? TORUS_SEGMENTS, minorSteps = tubeSegments ?? TORUS_TUBE_SEGMENTS;
     const thickness = tube ?? 0.2;
     for (let u = 0; u < majorSteps; u++) {
       const angle = TAU * u / majorSteps;
@@ -440,7 +480,10 @@ export function renderSpatial(kind, recipe, seed) {
       const shape = source.primitive;
       const material = materialIndices.get(shape.material);
       if (material === undefined) fail(`${path}.primitive.material`, `unknown material ${shape.material}`);
-      const key = `${shape.type}:${shape.size}:${shape.type === 'torus' ? shape.tube ?? 0.2 : ''}`;
+      const { type, tube, segments, tubeSegments } = shape;
+      const detail = type === 'torus' ? `${tube ?? 0.2}:${segments ?? TORUS_SEGMENTS}:${tubeSegments ?? TORUS_TUBE_SEGMENTS}`
+        : type === 'box' || type === 'plane' ? '' : segments ?? (type === 'sphere' ? SPHERE_SEGMENTS : ROUND_SEGMENTS);
+      const key = `${type}:${shape.size}:${detail}`;
       let shared = geometries.get(key);
       if (!shared) {
         const data = geometry(shape);
@@ -490,4 +533,17 @@ export function renderSpatial(kind, recipe, seed) {
   }
   if (recipe.animations) gltf.animations = recipe.animations.map((clip, i) => writeAnimation(clip, i, nodeIndices, writer));
   return [{ name: 'asset.glb', bytes: writer.finish() }];
+}
+
+// Triangle count of a recipe accepted by renderSpatial, using the renderer's tessellation.
+export function spatialTriangles(recipe) {
+  const nodes = [];
+  let total = 0;
+  for (const { name, primitive: shape } of recipe.nodes) {
+    if (shape === undefined) continue;
+    const triangles = primitiveTriangles(shape);
+    total += triangles;
+    nodes.push({ name, type: shape.type, triangles });
+  }
+  return { total, nodes };
 }

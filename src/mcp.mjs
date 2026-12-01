@@ -67,6 +67,7 @@ function toolsFor(origin, allowCustomComfy) {
   add('forge_submit', { ...additive, openWorldHint: true }, `Submit an asynchronous Forge job. Poll forge_job using its id. Set delivery to native to require verified native outputs. Claude or Codex may send the brief to their providers. ComfyUI custom graphs ${allowCustomComfy ? 'are enabled by the Forge owner' : 'require the owner to set FORGE_MCP_ALLOW_CUSTOM_COMFY=1; use the fixed staged 3D tools instead'}.`,
     shape({
       brief: shape({ name: jobName, kind, style: text(120, 'Style label.'), prompt: text(6000, 'Asset direction.'), seed,
+        maxTriangles: { type: 'integer', minimum: 1, maximum: 1_000_000, description: 'Optional hard triangle ceiling for 3D recipes; Forge repairs once, then fails above it.' },
         artBible: shape({ excerpt: requiredText(4000, 'Relevant art-bible text, not a file path.'),
           source: requiredText(200, 'Source label for attribution, not a file path.') }, ['excerpt']) }, ['name', 'kind']),
       provider: choice('recipe', 'claude', 'codex', 'comfy'), recipe: object, plan: object,

@@ -2,6 +2,8 @@
 
 **A local toolkit for turning game-art briefs into editable assets.** Author a JSON recipe yourself, let an agent write one, or run a trusted ComfyUI workflow. Generate sprites, atlases, tiles, GLBs and WAVs; review them in the browser; keep the recipe, the exact files and the checks that went with them.
 
+**Website:** [Project overview][forge-site] · [Documentation in Portuguese][forge-manual] · [Benchmarks and results][forge-benchmarks]. The hosted site is read-only; asset generation and MCP run on your machine.
+
 [Quick start](#quick-start) · [What you can make](#what-you-can-make) · [MCP and agent skills](#mcp-and-agent-skills) · [3D production](#3d-production) · [Quality and benchmarks](#quality-and-benchmarks)
 
 ![Three Forge examples: a playable 2D relay room with impact VFX, a brass survey lantern with an amber lens, and a skinned robot biped](docs/showcase/forge-showcase.webp)
@@ -259,6 +261,46 @@ node --test test/mcp.test.mjs test/delivery.test.mjs test/staged-3d.test.mjs
 ```
 
 The focused tests exercise the stdio bridge, native gates and checkpoint recovery without model inference or GPU work. The full suite can conditionally run extra checks when external tools are configured. For the source, see [`src/`](src/), the web UI in [`public/`](public/), the lab scenes in [`godot/`](godot/), and the harnesses in [`tools/`](tools/).
+
+## Published validation results
+
+Use the [benchmark explorer][forge-benchmarks] to find a study, compare the same case and model across pipelines, and open its protocol, scores, captures or delivered assets. The [full collection][forge-collection] keeps the historical reports and their measurements. This repository contains the landing page and manual under [`website/`](website/); the benchmark site, datasets and large artifacts are published separately. Hosted evidence is a snapshot, not a live view of local jobs.
+
+### Native pipelines: no ComfyUI
+
+The [first native review][forge-native-first] covered 16 versions of the same discarded cup and four versions of a 2D motorcycle sprite. Noct 3D led the cup study at **1.84/2**. Noct 2D was the only pipeline in the motorcycle cohort; its visual mean was **1.78/2**, not a win against a 3D pipeline.
+
+The [complex Overboard Tycoon review][forge-native-complex] tested **64 combinations** of four briefs, four pipeline variants and four models: GPT‑6.2‑Astra, GPT‑6.2‑SOL, Claude Fable 5.2 and Claude Opus 5.5. **55 deliveries** passed the technical gates and received **110 independent blind reviews** in total. A missing or failed delivery has no visual score.
+
+| Asset | Technical passes out of 4 (Noct 3D / Gamejam / Mixar text / Mixar + image) | Highest visual mean, 0–2 | Models with a pass in all four variants |
+| --- | --- | --- | ---: |
+| Panama-hat guest | 4 / 3 / 4 / 3 | Gamejam, 1.83 | 3 |
+| Modular waterslide | 4 / 4 / 4 / 4 | Mixar + image, 1.94 | 4 |
+| Classic Cruiser | 1 / 4 / 4 / 3 | Mixar text, 1.63 | 1 |
+| Modular pool deck | 4 / 2 / 4 / 3 | Mixar text, 2.00 | 2 |
+
+Visual means above use only models that passed in **all four variants within that case**. The ship's visual comparison therefore covers only Astra; Gamejam and Mixar text both delivered technically valid ships with all four models. Three Noct ship attempts exceeded the authoring deadline. Noct's lead on the cup did not generalize to these four cases. The Mixar arms used its free MCP modeling tools, not hosted generation; the image arm gave the official reference to the authoring agent. These are static GLBs judged on the brief and standardized views, not proof of animation, collision, modular assembly or gameplay integration.
+
+### Other verified workflows
+
+- **Playable 2D and audio:** the Godot relay room exercised tile collisions, atlas frame events, HUD, VFX and SFX in the same input path. The music loop ran in-engine; this does not measure listening quality or output latency.
+- **3D motion and import:** Godot checks covered GLB import and placement, FK versus foot IK on flat and uneven terrain, retargeted motions, and a root-motion controller that discarded movement blocked by a wall. The test terrain and rigs define the scope.
+- **3D render budgets:** batching the skinned biped reduced draw calls from **31 to 6** at **2,497 triangles**. LOD reduced geometry without a reliable FPS gain across crowd sizes. The BC1 chest test reduced texture memory in Godot at the measured quality cost; it was not a mobile test.
+- **Authoring and revisions:** the [BlenderMCP pairs][forge-blender] separate export, Godot import, pivot checks and blind review. In the [realism study][forge-realism], 21 deliveries imported; full technical approvals rose from **11 to 20** after the pivot check and correction. Feedback and added time were tested together, not independently.
+- **ComfyUI and prompt design:** the [3D pipeline studies][forge-pipelines] include resuming from the same ComfyUI prompt ID and keeping an older checkpoint when a technically valid revision looked worse. In the [prompt experiment][forge-prompts], expanded prompts improved **4 of 16** scored pairs, tied 7 and worsened 5. Use a measured failure to decide what to revise.
+
+See [`docs/validacao.md`](docs/validacao.md) for setups, measurements and limits, and [`docs/referencias.md`](docs/referencias.md) for upstream versions, evidence and license checks.
+
+[forge-site]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/
+[forge-manual]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/documentacao/
+[forge-benchmarks]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/
+[forge-collection]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/colecao/
+[forge-native-first]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/native-pipelines?review=overboard-moto-blind-01
+[forge-native-complex]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/native-pipelines?review=overboard-complex-blind-final-01
+[forge-blender]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/blender-mcp
+[forge-realism]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/realismo-3d
+[forge-pipelines]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/pipelines-3d
+[forge-prompts]: https://ultimate-assets-forge-site-2kfsxq-3c09f6-2-25-215-108.sslip.io/benchmarks/prompt-workflow
 
 ## Provenance and distribution
 
